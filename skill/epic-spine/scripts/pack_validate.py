@@ -52,7 +52,8 @@ def route(lc: dict, prev: str | None, to: str, kind: str | None, role: str | Non
     return None
 
 
-def check_section(schema: dict, s: dict, at: str, new: str, old: str | None, role: str | None, source, brief=None) -> list[str]:
+def check_section(schema: dict, s: dict, at: str, new: str, old: str | None, role: str | None, source, brief=None,
+                  touched_only: bool = False) -> list[str]:
     tag = f"{at} ## {s['heading']}" if s["heading"] else at
     text = md.body(new, s["heading"])
     if text is None:  # an optional section (Benefits, E71-S2) may be left out
@@ -90,6 +91,14 @@ def check_section(schema: dict, s: dict, at: str, new: str, old: str | None, rol
         say = lambda m: out.append(f"{tag} {rid}: {m}")  # noqa: E731
         if not rec[idk] or not re.fullmatch(flds[idk].get("pattern", ".+"), rec[idk]):
             say(f"{flds[idk]['column']} {rec[idk]!r} does not match {flds[idk].get('pattern')}")
+        prev = by_id.get(rec[idk])
+        if touched_only and prev is not None and rec == prev and rec[idk] not in seen:
+            # agent_team E48-S238: a commit is judged on the rows it adds or changes. A row already wrong in HEAD and left
+            # as it was is not this commit's doing; refusing it made every later write fail (the console's held-post
+            # expiry for days) and taught personas to commit with --no-verify, which let more bad rows in. `pack.py
+            # validate` without --staged still lists every bad row.
+            seen.add(rec[idk])
+            continue
         if rec[idk] in seen:
             say("duplicate id")
         seen.add(rec[idk])
@@ -97,7 +106,6 @@ def check_section(schema: dict, s: dict, at: str, new: str, old: str | None, rol
             vals = f.get("values") or (list(schema["lifecycles"][f["lifecycle"]]["states"]) if "lifecycle" in f else None)
             if vals and rec[k] and rec[k].lower() not in [v.lower() for v in vals]:
                 say(f"{f['column']} {rec[k]!r} not one of {', '.join(vals)}")
-        prev = by_id.get(rec[idk])
         if role and prev is None and role not in s.get("add_rows", []):
             say(f"{role} may not add rows")
         for x in s.get("refuse_new", []) if prev is None and not convert else []:  # e.g. a DM as a posts row
@@ -150,7 +158,8 @@ def at_key(schema: dict, s: dict) -> str:
 
 
 def validate(schema: dict, repo: Path, new, old, role: str | None = None, only: set[str] | None = None) -> list[str]:
-    """Issues in the pack files `new` reads (vs `old`); `only` limits it to those repo paths (the staged ones)."""
+    """Issues in the pack files `new` reads (vs `old`); `only` limits it to those repo paths (the staged ones) and to
+    the rows the change adds or edits (agent_team E48-S238: an untouched bad row never blocks someone else's commit)."""
     def source(addr: str) -> list:
         fk, sk = addr.split(".")
         s = schema["files"][fk]["sections"][sk]
@@ -167,7 +176,7 @@ def validate(schema: dict, repo: Path, new, old, role: str | None = None, only: 
                 else sorted(str(p.relative_to(repo)) for p in repo.glob(path.replace("{date}", "*"))) if f.get("many") else [path]
             for p in paths:
                 if (only is None or p in only) and (text := new(p)) is not None:
-                    out += check_section(schema, s, p, text, old(p), role, source, brief)
+                    out += check_section(schema, s, p, text, old(p), role, source, brief, touched_only=only is not None)
     return out
 
 

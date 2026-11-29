@@ -477,6 +477,21 @@ class Validate(unittest.TestCase):
         self.assertEqual("", self.after("Writer", {"text": "1/ a · 2/ b", "format": "thread (2 posts)"}))
         self.assertEqual("", self.after("Writer", {"format": "demo clip"}))
 
+    def test_a_bad_row_already_in_head_never_blocks_a_commit_that_leaves_it_alone(self) -> None:
+        # agent_team E48-S238: P-0768 in zenod-social held a Publisher note in its Status cell; every later commit to the
+        # ledger was refused for it (the console's held-post expiry for days) until personas used --no-verify.
+        note = "not sent 2026-11-26 19:5x UTC by Publisher: LinkedIn cap used today (12 of 12); stays scheduled"
+        bad = {"id": "P-0002", "status": note, "slot": "2026-10-29 09:00", "community": "r/other"}
+        self.repo.ledger({"status": "held"}, bad)
+        self.repo.commit()
+        self.repo.ledger({"status": "pulled"}, bad)
+        self.repo.git("add", "-A")
+        self.assertEqual([], pack_validate.run(self.repo.root, True, "Jordi"))  # the expiry lands
+        self.assertIn("P-0002: Status", "\n".join(pack_validate.run(self.repo.root, False)))  # a full lint still names it
+        self.repo.ledger({"status": "pulled"}, {**bad, "status": note + " again"})
+        self.repo.git("add", "-A")
+        self.assertIn("P-0002: Status", "\n".join(pack_validate.run(self.repo.root, True, "Jordi")))  # touching it is judged
+
     def test_a_removed_row(self) -> None:
         self.repo.ledger({})
         self.assertIn("P-0002: row removed", "\n".join(self.repo.issues()))
