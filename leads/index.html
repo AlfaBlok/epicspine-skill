@@ -94,13 +94,18 @@ p { margin: 0 0 1rem; }
 .cycle .mid2 { font-size: 12.5px; fill: var(--muted); }
 .cycle .dot { fill: var(--accent); }
 
-/* steps */
-.steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; border-top: 1px solid var(--ink); counter-reset: s; }
-.steps li { padding-top: 1.25rem; font: 400 0.97rem/1.5 var(--sans); color: var(--muted); counter-increment: s; }
-.steps li::before { content: counter(s); display: block; font: 500 0.85rem var(--sans); color: var(--accent); margin-bottom: 0.6rem; }
-.steps b { display: block; font: 500 1.25rem/1.2 var(--serif); color: var(--ink); margin-bottom: 0.4rem; }
-@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+/* steps: five boxes joined by arrows in one line, stacked on a phone */
+.steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; align-items: stretch; gap: 2.2rem; counter-reset: s; }
+.steps li { position: relative; flex: 1 1 0; min-width: 0; border: 1px solid var(--ink); border-radius: 14px; background: var(--bg); padding: 1.1rem 1rem 1.2rem; font: 400 0.93rem/1.45 var(--sans); color: var(--muted); counter-increment: s; }
+.steps li::before { content: counter(s); display: block; font: 500 0.85rem var(--sans); color: var(--accent); margin-bottom: 0.5rem; }
+.steps li + li::after { content: ""; position: absolute; left: -2.2rem; top: 50%; width: 2.2rem; height: 1px; background: var(--ink); }
+.steps li + li > b::before { content: ""; position: absolute; left: -9px; top: calc(50% - 4px); border: 4.5px solid transparent; border-left: 7px solid var(--ink); border-right: 0; }
+.steps b { display: block; font: 500 1.2rem/1.2 var(--serif); color: var(--ink); margin-bottom: 0.4rem; }
+@media (max-width: 900px) {
+  .steps { flex-direction: column; gap: 1.8rem; max-width: 30rem; }
+  .steps li + li::after { left: 50%; top: -1.8rem; width: 1px; height: 1.8rem; }
+  .steps li + li > b::before { left: calc(50% - 4px); top: -9px; border: 4.5px solid transparent; border-top: 7px solid var(--ink); border-bottom: 0; }
+}
 
 /* compare */
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
