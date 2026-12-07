@@ -141,6 +141,7 @@ def row_shape_notes(name: str, staged: str, before: str) -> list[str]:
 
 FOLD = re.compile(r"^\W*(?:done\s*\()?\s*folded into\s+`?([A-Za-z][\w.]*-[A-Za-z]?\d+)", re.I)
 ROW_NUM = re.compile(r"^([A-Za-z][\w.]*-[A-Za-z]?)(\d+)[a-z]?$")
+CLOSED_OR_PARKED = re.compile(r"^\W*(?:done|superseded|cancell?ed|moved|parked|dropped|dismissed|deferred|draft)\b", re.I)
 HIS_FOLD = re.compile(r"\bby (?:the owner|Jordi)\b|\(Jordi\b|\bhis press\b", re.I)
 
 
@@ -169,17 +170,17 @@ def row_statuses(text: str) -> dict[str, str]:
 
 
 def fold_notes(name: str, staged: str, before: str) -> tuple[list[str], list[str]]:
-    """agent_team E48-S278: a fold never closes the card he waits for; the newer ask stays open, the older folds into it.
+    """agent_team E48-S278: a merge keeps both cards in one; a fold never lands where his inbox cannot show it.
 
-    On 6 Dec one-offs OO-S22, the four-phone comparison he was waiting for, sat in review as his card; a worker folded
-    it into the older OO-S20 (the Milan phone list he had already answered). OO-S20 kept its old title, so his inbox
-    showed the old ask and he parked it without ever seeing the comparison (his chat 7 Dec 00:06Z: "I was looking
-    forward to this comparison between these four models and I didn't see it ... Was it merged like it was dropped
-    basically one of the two?"). Returns (blocking, advisory): a row that was in review and is now folded into an older
-    row of the same table series blocks; any other fold into an older row is advisory. His own fold never blocks.
+    On 6 Dec one-offs OO-S22, the four-phone comparison he was waiting for, was folded into OO-S20 and he saw only
+    OO-S20's old card. His word on it (7 Dec, vn_3b66bcc6): "A merge is a merge. It's not that we keep the newer or we
+    keep the older ... We are keeping both into one single card." The console now shows every folded row's card whole
+    inside the card that stays (review/face.ts `merged`), either way round. What still loses one is a fold into a row
+    that shows no card: closed or parked. Returns (blocking, advisory): a row the team folds into a row of this table
+    that is closed or parked blocks; his own fold never blocks.
     """
     was, now = row_statuses(before), row_statuses(staged)
-    block, warn = [], []
+    block: list[str] = []
     for rid, new in now.items():
         prev = was.get(rid)
         if prev is None or prev == new:
@@ -187,14 +188,14 @@ def fold_notes(name: str, staged: str, before: str) -> tuple[list[str], list[str
         m = FOLD.match(re.sub(r"[`*_]", "", new))
         if not m or FOLD.match(re.sub(r"[`*_]", "", prev)) or HIS_FOLD.search(new):
             continue
-        target, a, b = m.group(1), ROW_NUM.match(rid), ROW_NUM.match(m.group(1))
-        if not (a and b and a.group(1) == b.group(1) and int(b.group(2)) < int(a.group(2))):
+        target = m.group(1)
+        into = re.sub(r"[`*_]", "", now.get(target, ""))
+        if target == rid or not into or not CLOSED_OR_PARKED.match(into):
             continue
-        why = (f"{name}: {rid} folds into the older {target}: the newer ask stays his card. Fold {target} into {rid} "
-               f"instead (set {target} to `done (folded into {rid})` and carry its link on {rid}'s card), so his inbox "
-               "shows what he is waiting for (agent_team E48-S278)")
-        (block if re.match(r"\W*review\b", re.sub(r"[`*_]", "", prev), re.I) else warn).append(why)
-    return block, warn
+        block.append(f"{name}: {rid} folds into {target}, which is closed or parked, so the merged card never reaches him. "
+                     f"A merge keeps both in one card: fold into an open row, or set {target} back to `review` so its card "
+                     f"shows {rid}'s card inside it (agent_team E48-S278)")
+    return block, []
 
 
 def page_notes(names: list[str]) -> list[str]:
