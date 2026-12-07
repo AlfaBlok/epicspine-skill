@@ -139,6 +139,64 @@ def row_shape_notes(name: str, staged: str, before: str) -> list[str]:
     return out
 
 
+FOLD = re.compile(r"^\W*(?:done\s*\()?\s*folded into\s+`?([A-Za-z][\w.]*-[A-Za-z]?\d+)", re.I)
+ROW_NUM = re.compile(r"^([A-Za-z][\w.]*-[A-Za-z]?)(\d+)[a-z]?$")
+HIS_FOLD = re.compile(r"\bby (?:the owner|Jordi)\b|\(Jordi\b|\bhis press\b", re.I)
+
+
+def row_statuses(text: str) -> dict[str, str]:
+    """row id -> status cell, for every table whose header has a Status column and an id first column."""
+    out, col, fence = {}, None, False
+    for line in text.splitlines():
+        bare = line.strip()
+        if bare.startswith(FENCE):
+            fence = not fence
+            continue
+        if fence or not bare.startswith("|"):
+            col = None
+            continue
+        cells = [c.strip() for c in bare.strip("|").split("|")]
+        heads = [re.sub(r"[`*_]", "", c).strip().lower() for c in cells]
+        if "status" in heads and heads and heads[0] in ("issue", "row", "id", "ticket"):
+            col = heads.index("status")
+            continue
+        if col is None or col >= len(cells) or all(SEPARATOR_CELL.match(p) for p in cells):
+            continue
+        rid = re.sub(r"[`*_]", "", cells[0]).strip()
+        if ROW_NUM.match(rid) and rid not in out:
+            out[rid] = cells[col]
+    return out
+
+
+def fold_notes(name: str, staged: str, before: str) -> tuple[list[str], list[str]]:
+    """agent_team E48-S278: a fold never closes the card he waits for; the newer ask stays open, the older folds into it.
+
+    On 6 Dec one-offs OO-S22, the four-phone comparison he was waiting for, sat in review as his card; a worker folded
+    it into the older OO-S20 (the Milan phone list he had already answered). OO-S20 kept its old title, so his inbox
+    showed the old ask and he parked it without ever seeing the comparison (his chat 7 Dec 00:06Z: "I was looking
+    forward to this comparison between these four models and I didn't see it ... Was it merged like it was dropped
+    basically one of the two?"). Returns (blocking, advisory): a row that was in review and is now folded into an older
+    row of the same table series blocks; any other fold into an older row is advisory. His own fold never blocks.
+    """
+    was, now = row_statuses(before), row_statuses(staged)
+    block, warn = [], []
+    for rid, new in now.items():
+        prev = was.get(rid)
+        if prev is None or prev == new:
+            continue
+        m = FOLD.match(re.sub(r"[`*_]", "", new))
+        if not m or FOLD.match(re.sub(r"[`*_]", "", prev)) or HIS_FOLD.search(new):
+            continue
+        target, a, b = m.group(1), ROW_NUM.match(rid), ROW_NUM.match(m.group(1))
+        if not (a and b and a.group(1) == b.group(1) and int(b.group(2)) < int(a.group(2))):
+            continue
+        why = (f"{name}: {rid} folds into the older {target}: the newer ask stays his card. Fold {target} into {rid} "
+               f"instead (set {target} to `done (folded into {rid})` and carry its link on {rid}'s card), so his inbox "
+               "shows what he is waiting for (agent_team E48-S278)")
+        (block if re.match(r"\W*review\b", re.sub(r"[`*_]", "", prev), re.I) else warn).append(why)
+    return block, warn
+
+
 def page_notes(names: list[str]) -> list[str]:
     """Advisory: staged pages that look like an epic (intent belongs in an epic) or that no epic links (orphans)."""
     cwd = Path.cwd().resolve()
@@ -183,6 +241,12 @@ def main() -> int:
             for note in row_shape_notes(name, staged, before):
                 blocked = True
                 say(note)
+            stops, notes = fold_notes(name, staged, before)
+            for note in stops:
+                blocked = True
+                say(note)
+            for note in notes:
+                say(note + " (advisory)")
         if kind is None:
             continue
         result, hint = v.trackable(path), ""
