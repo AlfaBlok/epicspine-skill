@@ -31,6 +31,9 @@
 <link rel="stylesheet" href="../epic.css">
 <style>
 /* agent_team E43-S7 round 2: the inbox niceties, drawn from EpicTeam's one feature list by tools/feature_list.py */
+/* agent_team E48-S311: Log in and Get credits sit together top right, on a phone too */
+.nav-actions { display: flex; gap: var(--space-sm); flex-shrink: 0; }
+@media (max-width: 30rem) { .nav-actions .btn--primary { display: none; } }
 .nice { display: grid; gap: var(--space-xl); }
 .nice .say { display: grid; gap: var(--space-md); }
 .nice h2 { font-size: clamp(2rem, 2.2vw + 0.8rem, 3.25rem); max-width: 24ch; }
@@ -327,7 +330,8 @@
       <li class="hide-s"><a href="#screens">Screens</a></li>
       <li class="hide-s"><a href="#price">Price</a></li>
     </ul>
-    <a class="btn btn--primary btn--sm" href="#cr-form">Get credits</a>
+    <!-- agent_team E48-S311 (Jordi's voice note vn_de9e20f2, 8 Dec): a clear Log in, top right, to the app's sign-in -->
+    <div class="nav-actions"><a class="btn btn--sm" href="https://cloud.epicteam.app/login">Log in</a><a class="btn btn--primary btn--sm" href="#cr-form">Get credits</a></div>
   </div></nav>
 </header>
 
