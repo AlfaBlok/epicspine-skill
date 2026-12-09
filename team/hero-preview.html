@@ -1082,7 +1082,8 @@ window.replayBtn = function (btn, reset, play, ms) {
 (function () {
   if (!("IntersectionObserver" in window)) { return; }
   // agent_team E97-S50: the closing band (#try, its Apply for credits button) shows at once: the last screen never waits on a rise
-  var els = document.querySelectorAll(".band:not(#try) .say > *, .band .show, .band .pic, .ba-side");
+  // agent_team E48-S314: the product screen right under the layered hero shows at once, never waiting on a rise
+  var els = document.querySelectorAll(".band:not(#try) .say > *, .band:not(.hero-shot) .show, .band .pic, .ba-side");
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });
