@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EpicTeam: run 20+ agents aligned to your objective</title>
+<!-- EpicTeam's tab icon: logo C with the T (agent_team E65-S5, the same files as team.alpha9.io's) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Run 20+ agents automatically aligned to accomplish your objective. One objective fans out to a team of AI personas on up to 20 AI subscriptions; their work lands on its key results. Your AI subscription, our console: €49 a month on your own AI seats, vault, repo and cloud.">
+<!-- agent_team E46-S57 SEO pass: one address per page, a share picture and what the page is, for search engines -->
+<link rel="canonical" href="https://epicteam.app/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://epicteam.app/">
+<meta property="og:site_name" content="EpicTeam">
+<meta property="og:image" content="https://epicteam.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EpicTeam: run 20+ agents aligned to your objective">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EpicTeam","url":"https://epicteam.app/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Run 20+ agents automatically aligned to accomplish your objective. One objective fans out to a team of AI personas on up to 20 AI subscriptions; their work lands on its key results. Your AI subscription, our console: €49 a month on your own AI seats, vault, repo and cloud.","offers":{"@type":"Offer","price":"49","priceCurrency":"EUR"}}</script>
+<meta property="og:title" content="EpicTeam: run 20+ agents aligned to your objective">
+<meta property="og:description" content="One objective fans out to 20+ agents. Their results fan back in to its key results.">
+<meta name="theme-color" content="#f6f2e9">
+<!-- EpicTeam's public page (agent_team E43-S7). Every picture is a real production screen of team.alpha9.io in its dark
+     look, taken read-only on 18 November 2026 by agent_team E97-S21; private parts are left out. -->
+<link rel="preload" href="../paper/fonts/newsreader-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../paper/fonts/instrument-sans-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../epic.css">
+<style>
+/* agent_team E43-S7 round 2: the inbox niceties, drawn from EpicTeam's one feature list by tools/feature_list.py */
+/* agent_team E48-S311: Log in and Get credits sit together top right, on a phone too */
+.nav-actions { display: flex; gap: var(--space-sm); flex-shrink: 0; }
+@media (max-width: 30rem) { .nav-actions .btn--primary { display: none; } }
+.nice { display: grid; gap: var(--space-xl); }
+.nice .say { display: grid; gap: var(--space-md); }
+.nice h2 { font-size: clamp(2rem, 2.2vw + 0.8rem, 3.25rem); max-width: 24ch; }
+.nice .was { max-width: 52ch; }
+.nice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.nice-list li { display: grid; align-content: start; gap: var(--space-xs); padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.nice-list h3 { font-size: var(--text-md); }
+.nice-list p { color: var(--color-ink-2); font-size: var(--text-sm); }
+/* agent_team E97-S55 (Jordi's yes on E97-A11, 27 Nov): Run it yourself, free sits beside the €49 console, linking the open core */
+/* agent_team E97-S28, E97-S35: the locked model (Jordi, 24 Nov: "your AI subscription, our console"): the €49 console on your own AI, the seat bundles are retired; agent_team E97-S49 (his call_d70ea6cf, 28 Nov: "a 49 y un precio único ... Y no hay tramos"): the server sizes are gone, one price */
+.price { display: grid; gap: var(--space-xl); }
+.price .say { display: grid; gap: var(--space-md); }
+.price h2 { font-size: clamp(2rem, 2.2vw + 0.8rem, 3.25rem); max-width: 18ch; }
+.price .was { max-width: 52ch; }
+.bundles { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.plan-card { display: grid; gap: var(--space-sm); align-content: start; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.plan-card--lead { border-color: var(--color-accent); }
+.plan-card h3 { font-size: var(--text-md); }
+.plan-card .amt { font: var(--display-weight) clamp(2.5rem, 3vw + 1rem, 3.5rem)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.plan-card .amt small { font: 400 var(--text-md)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+.plan-card .who { color: var(--color-ink-2); }
+.plan-card .btn { justify-self: start; margin-top: var(--space-xs); }
+.plan-card .install { display: block; margin: 0; padding: var(--space-sm); border: 1px solid var(--color-rule); border-radius: 6px; font: 400 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-ink); overflow-wrap: anywhere; white-space: normal; user-select: all; }
+.plan-card .install-note { font-size: var(--text-sm, 0.875rem); color: var(--color-muted); }
+.included { display: grid; gap: var(--space-sm); max-width: 44rem; }
+.included h3 { font-size: var(--text-md); }
+.included ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-md); }
+.included li { display: flex; gap: var(--space-xs); }
+.included li svg { flex: none; width: 18px; height: 18px; margin-top: 0.25em; color: var(--color-accent); }
+.included .fine-print { color: var(--color-muted); font-size: var(--text-sm); }
+@media (max-width: 40rem) { .plan-card { padding: var(--space-lg) var(--space-md); } }
+/* agent_team E97-S21 (Jordi 18 Nov: "far shorter ... dark background for screenshots ... fan out, fan in"): the short page */
+.band.hero h1 { font-size: clamp(2.25rem, 4.6vw, 4.5rem); max-width: 20ch; }
+.band.hero .say { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.band.hero .lead { max-width: 40ch; }
+.dark-shot { margin: 0; background: #0b0b0c; border-radius: 18px; padding: clamp(10px, 1.6vw, 22px); }
+.dark-shot img, .screens img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.band.dark { background: #0b0b0c; color: #f3f1ec; }
+.band.dark h2 { color: #f3f1ec; font-size: clamp(2rem, 2.2vw + 0.8rem, 3.25rem); margin-bottom: var(--space-xl); }
+.screens { display: grid; gap: var(--space-lg); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screens figure { margin: 0; display: grid; gap: var(--space-sm); }
+.screens img { border: 1px solid #26262a; }
+.screens figcaption { color: #b9b5ac; font-size: var(--text-sm); }
+@media (max-width: 900px) { .screens { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .screens img { max-width: 22rem; margin-inline: auto; } }
+/* the fan-out, fan-in diagram */
+.ff-fig { padding: var(--space-lg) var(--space-lg) var(--space-md); }
+.ff { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+.ff--phone { display: none; max-width: 26rem; margin-inline: auto; }
+@media (max-width: 40rem) { .ff--wide { display: none; } .ff--phone { display: block; } }
+.ff-out, .ff-in { fill: none; stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ff-out { stroke: var(--color-muted-2); }
+.ff-in { stroke: var(--color-accent); opacity: 0.55; }
+.ff-obj rect { fill: var(--color-ink); }
+.ff-obj text { fill: var(--color-paper); }
+.ff-big { font-family: var(--font-display); font-size: 26px; }
+.ff-k { fill: var(--color-muted); font-size: 12px; letter-spacing: 0.08em; }
+.ff-obj .ff-k { fill: #c9c4b8; }
+.ff-p rect { fill: var(--color-paper-2); stroke: var(--color-rule); }
+.ff-p circle { fill: var(--color-accent); }
+.ff-p text { font-size: 12.5px; fill: var(--color-ink); }
+.ff--phone .ff-p text { font-size: 13px; }
+.ff-n { font-weight: 600; }
+.ff-j { fill: var(--color-muted); }
+.ff-kr rect { fill: var(--color-paper); stroke: var(--color-rule); }
+.ff-kr text { font-size: 15px; fill: var(--color-ink); }
+.ff-light { fill: var(--color-accent); }
+/* the play: out-lines draw (0 to 1 s), personas light up, in-lines draw (1.3 to 2.3 s), key results go green */
+.ff.wait .ff-out, .ff.wait .ff-in { stroke-dashoffset: 1; }
+.ff.wait .ff-p, .ff.wait .ff-light { opacity: 0.25; }
+.ff.play .ff-out { animation: ff-draw 0.6s ease-out both; animation-delay: calc(var(--i) * 25ms); }
+.ff.play .ff-p { animation: ff-on 0.3s ease-out both; animation-delay: calc(0.45s + var(--i) * 25ms); }
+.ff.play .ff-in { animation: ff-draw 0.7s ease-in-out both; animation-delay: calc(1.2s + var(--i) * 25ms); }
+.ff.play .ff-light { animation: ff-green 0.4s ease-out both; animation-delay: calc(1.9s + var(--i) * 0.12s); }
+@keyframes ff-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ff-on { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes ff-green { from { opacity: 0.25; fill: var(--color-muted-2); } to { opacity: 1; fill: var(--color-accent); } }
+/* the full feature list (tools/feature_list.py writes it) stays on the page, folded */
+.all-band { padding-block: var(--space-lg); }
+.all-features > summary { cursor: pointer; font: 400 var(--text-md)/1.4 var(--font-body); color: var(--color-ink-2); padding-block: var(--space-sm); }
+.all-features[open] > summary { margin-bottom: var(--space-lg); }
+
+/* agent_team E97-S25 it3 (Jordi 24 Nov: "why are we not pushing a little bit more the OKR part of it ... showing some diagrams about ... the life cycles"): the objectives tree, the three life cycles, credits for startups */
+.okr-fig { padding: var(--space-lg) var(--space-lg) var(--space-md); display: grid; gap: var(--space-sm); }
+.okr { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+.okr--phone { display: none; max-width: 26rem; margin-inline: auto; }
+@media (max-width: 40rem) { .okr--wide { display: none; } .okr--phone { display: block; } }
+.okr-cap { color: var(--color-muted); font-size: var(--text-sm); }
+.okr-k { fill: var(--color-muted); font-size: 12px; letter-spacing: 0.08em; }
+.okr-obj rect { fill: var(--color-ink); }
+.okr-obj text { fill: var(--color-paper); }
+.okr-obj .okr-k { fill: #c9c4b8; }
+.okr-big { font-family: var(--font-display); font-size: 30px; }
+.okr-sm { font-size: 13px; fill: var(--color-muted); }
+.okr-obj .okr-sm { fill: #d9d4c8; }
+.okr-kr rect { fill: var(--color-paper); stroke: var(--color-rule); }
+.okr-n { font-size: 16px; fill: var(--color-ink); font-weight: 600; }
+.okr-t rect { fill: var(--color-paper-2); stroke: var(--color-rule); }
+.okr-t text, .okr-w text { font-size: 13px; fill: var(--color-ink); }
+.okr-w circle { fill: var(--color-accent); }
+.okr-l, .okr-l2 { fill: none; stroke: var(--color-muted-2); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.okr-green { fill: #2f7d4f; } .okr-amber { fill: #c98a1b; } .okr-red { fill: #b3402f; }
+.okr.wait .okr-l, .okr.wait .okr-l2 { stroke-dashoffset: 1; }
+.okr.wait .okr-kr, .okr.wait .okr-t, .okr.wait .okr-w { opacity: 0.2; }
+.okr.wait .okr-light { fill: var(--color-muted-2); }
+.okr.play .okr-l { animation: ff-draw 0.5s ease-out both; animation-delay: calc(var(--i) * 0.15s); }
+.okr.play .okr-kr { animation: ff-on 0.35s ease-out both; animation-delay: calc(0.3s + var(--i) * 0.15s); }
+.okr.play .okr-l2 { animation: ff-draw 0.5s ease-out both; animation-delay: calc(1s + var(--i) * 0.15s); }
+.okr.play .okr-t, .okr.play .okr-w { animation: ff-on 0.35s ease-out both; animation-delay: calc(1.3s + var(--i) * 0.15s); }
+.okr.play .okr-light { animation: okr-lit 0.5s ease-out both; animation-delay: calc(2.1s + var(--i) * 0.25s); }
+@keyframes okr-lit { from { fill: var(--color-muted-2); } }
+.cy-fig { padding: var(--space-lg) var(--space-lg) var(--space-md); display: grid; gap: var(--space-md); }
+.cy { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+.cy-phones { display: none; }
+.cy-caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); text-align: center; }
+.cy-caps li, .cy-phones p { color: var(--color-ink-2); font-size: var(--text-sm); max-width: 30ch; margin-inline: auto; }
+.cy-caps b, .cy-phones b { color: var(--color-ink); display: block; font-size: var(--text-md); }
+@media (max-width: 40rem) { .cy--wide, .cy-caps { display: none; } .cy-phones { display: grid; gap: var(--space-xl); } .cy-phones p { text-align: center; } .cy--phone { max-width: 24rem; margin-inline: auto; } }
+.cy-ring { fill: none; stroke: var(--color-rule); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.cy-c1 { font-family: var(--font-display); font-size: 30px; fill: var(--color-ink); }
+.cy-c2 { font-size: 11px; fill: var(--color-muted); letter-spacing: 0.12em; }
+.cy-run circle { fill: var(--color-accent); }
+.cy-run { transform-box: view-box; animation: cy-turn 10s linear infinite; }
+.cy-node circle { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
+.cy-node { animation: cy-hi 10s linear infinite; animation-delay: calc(var(--i) * 2s - 10.3s); }
+.cy-node circle { animation: cy-dot 10s linear infinite; animation-delay: inherit; }
+.cy-n { font-size: 15px; font-weight: 600; fill: var(--color-ink); }
+.cy-s { font-size: 13px; fill: var(--color-muted); }
+@keyframes cy-turn { to { transform: rotate(360deg); } }
+@keyframes cy-hi { 0%, 18% { opacity: 1; } 24%, 96% { opacity: 0.45; } 100% { opacity: 1; } }
+@keyframes cy-dot { 0%, 18% { fill: var(--color-accent); stroke: var(--color-accent); } 24%, 96% { fill: var(--color-paper); } 100% { fill: var(--color-accent); stroke: var(--color-accent); } }
+.cy-fig:hover .cy-run, .cy-fig:hover .cy-node, .cy-fig:hover .cy-node circle { animation-play-state: paused; }
+.credits { display: grid; gap: var(--space-xl); }
+.credits .say { display: grid; gap: var(--space-md); }
+.credits h2 { font-size: clamp(2rem, 2.2vw + 0.8rem, 3.25rem); max-width: 20ch; }
+.credits .lead { max-width: 52ch; }
+/* agent_team E97-S49 round 2 (his review, 27 Nov: "At most you can have a modal and it should be more simple ... why you want this and the email and send ... more discreet"):
+   no form on the page; Apply for credits and a small Join the waitlist link open one modal with two fields */
+.cr-act { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.wl-line { color: var(--color-muted); font-size: var(--text-sm); scroll-margin-top: 6rem; }
+.wl-line a { color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.wl-line a:hover { color: var(--color-accent); }
+.ask { width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+.ask::backdrop { background: rgba(28, 26, 22, 0.35); }
+.ask-in { display: grid; gap: var(--space-md); padding: var(--space-lg); }
+.ask-f { display: grid; gap: var(--space-md); }
+.ask-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); }
+.ask-top h3 { font-size: var(--text-md); }
+.ask-x { border: 0; background: none; padding: 0.25rem 0; color: var(--color-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.ask-x:hover { color: var(--color-ink); }
+.ask .f { display: grid; gap: var(--space-2xs, 0.25rem); }
+.ask label { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
+.ask input, .ask textarea { width: 100%; min-height: 48px; padding: 0.7rem var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); font: inherit; box-sizing: border-box; }
+.ask textarea { min-height: 6rem; resize: vertical; }
+.ask [aria-invalid=true] { border-color: var(--color-error); }
+.ask-err { color: var(--color-error); font-size: var(--text-sm); }
+.ask-err:empty { display: none; }
+.ask .hp { position: absolute; left: -9999px; }
+.ask-note { color: var(--color-muted); font-size: var(--text-xs, 0.8rem); }
+.ask form[hidden], .ask-thanks[hidden] { display: none; }
+.ask-thanks p { color: var(--color-ink-2); }
+.ask-thanks:focus { outline: none; }
+.cr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: cr; }
+.cr-steps li { position: relative; display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); counter-increment: cr; }
+.cr-steps li::before { content: counter(cr); font: var(--display-weight) 2rem/1 var(--font-display); color: var(--color-accent); }
+.cr-steps li:not(:last-child)::after { content: ""; position: absolute; right: calc(-1 * var(--space-md)); top: 50%; width: var(--space-md); border-top: 1px solid var(--color-ink); }
+.cr-steps li:last-child { border-color: var(--color-accent); }
+.cr-steps h3 { font-size: var(--text-md); }
+.cr-steps p { color: var(--color-ink-2); font-size: var(--text-sm); }
+@media (max-width: 760px) { .cr-steps { grid-template-columns: minmax(0, 1fr); } .cr-steps li:not(:last-child)::after { right: auto; left: 50%; top: 100%; width: 0; height: var(--space-md); border-top: 0; border-left: 1px solid var(--color-ink); } }
+@media (prefers-reduced-motion: reduce) { .cy-run, .cy-node, .cy-node circle { animation: none; } .okr.wait .okr-l, .okr.wait .okr-l2 { stroke-dashoffset: 0; } .okr.wait .okr-kr, .okr.wait .okr-t, .okr.wait .okr-w { opacity: 1; } }
+.cy--phone .cy-n { font-size: 17px; } .cy--phone .cy-s { font-size: 15px; }
+.okr--phone .okr-n { font-size: 17px; } .okr--phone .okr-sm { font-size: 14px; } .okr--phone .okr-t text { font-size: 14px; }
+@media (max-width: 40rem) { .okr-fig, .cy-fig { padding: var(--space-md) var(--space-sm); } }
+
+/* agent_team E97-S36 (vn_b1eeb5e8, 25 Nov): the smart inbox, drawn: kinds, urgent first, then the owner's own order */
+.sinbox { --si-gap: clamp(12px, 2vw, 24px); }
+.sinbox .si-say { display: grid; gap: 16px; max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
+.sinbox .si-say h2 { max-width: 22ch; }
+.si-fig { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.15fr); gap: var(--si-gap); align-items: start; }
+.si-col { display: grid; gap: 10px; min-width: 0; }
+.si-h { margin: 0; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--si-muted); }
+.si-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.si-list li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--si-line); border-radius: var(--si-r); background: var(--si-card); font-size: 0.9375rem; line-height: 1.3; }
+.si-out .si-list li { grid-template-columns: minmax(0, 1fr) auto auto; }
+.si-t { color: var(--si-muted); font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+.si-n { min-width: 0; overflow-wrap: anywhere; }
+.si-o { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 6px; border-radius: 999px; border: 1px solid var(--si-accent); color: var(--si-accent); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.si-u { color: var(--si-warn); font-size: 0.75rem; font-weight: 600; }
+.si-list li.si-more { display: block; border-style: dashed; background: transparent; color: var(--si-muted); font-size: 0.875rem; }
+.si-arrow { align-self: center; color: var(--si-muted); }
+.si-arrow svg { display: block; width: 56px; height: 24px; }
+.si-sec { display: grid; gap: 6px; }
+.si-sec + .si-sec { margin-top: 8px; }
+.si-sh { margin: 0; display: flex; gap: 8px; align-items: baseline; font-weight: 600; font-size: 0.9375rem; }
+.si-sh b { font-weight: 500; color: var(--si-muted); font-variant-numeric: tabular-nums; }
+.si-urgent .si-sh { color: var(--si-warn); }
+.si-urgent .si-list li { border-color: var(--si-warn); }
+.si-key { grid-column: 1 / -1; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: var(--si-muted); font-size: 0.875rem; }
+.si-key span { display: inline-flex; gap: 6px; align-items: center; color: var(--si-ink); }
+.si-how { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--si-gap); }
+.si-how li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 1px solid var(--si-line); }
+.si-how h3 { margin: 0; font-size: 1.0625rem; }
+.si-how p { margin: 0; color: var(--si-muted); }
+.si-cap { margin: 16px 0 0; color: var(--si-muted); font-size: 0.8125rem; }
+@media (max-width: 820px) {
+  .si-fig { grid-template-columns: minmax(0, 1fr); }
+  .si-arrow { justify-self: center; transform: rotate(90deg); }
+  .si-how { grid-template-columns: minmax(0, 1fr); }
+}
+.sinbox { --si-ink: var(--ink); --si-muted: var(--muted); --si-line: var(--line); --si-card: var(--bg); --si-accent: var(--accent); --si-warn: var(--warn); --si-r: 6px; }
+.vision { --v-bg: var(--bg); --v-ink: var(--ink); --v-muted: var(--muted); --v-line: var(--line); --v-stage: var(--stage); --v-accent: var(--accent); --v-serif: var(--serif); --v-sans: var(--sans); }
+/* Vision (agent_team E97-S38, his 25 Nov 14:34Z voice note): the pitch in pictured frames, a headline, a little context and a takeaway each */
+.vision .v-head { max-width: 46rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.vision .v-head h2 { font-size: clamp(2rem, 2.2vw + 0.8rem, 3.25rem); max-width: 22ch; margin: 0 0 0.75rem; }
+.vision .v-head .lead { max-width: 40ch; margin: 0; }
+.vision .v-more, .v-back { margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; }
+.vision-page .v-head h1 { font-size: clamp(2.2rem, 2.6vw + 1rem, 3.6rem); max-width: 20ch; margin: 0 0 0.75rem; line-height: 1.08; }
+.v-frames { list-style: none; margin: 0; padding: 0; }
+.v-frame { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(2rem, 4.5vw, 3.5rem); border-top: 1px solid var(--v-line); scroll-margin-top: 80px; }
+.v-frame:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.v-frame:nth-child(even) .v-pic { order: 2; }
+.v-pic { margin: 0; background: var(--v-stage); border-radius: 6px; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.v-pic svg { width: 88%; height: auto; color: var(--v-ink); overflow: visible; }
+.v-pic .s { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.v-pic .s.fillpaper, .v-pic .fillpaper { fill: var(--v-bg); }
+.v-pic .af { fill: var(--v-accent); stroke: none; }
+.v-pic .paper { fill: var(--v-stage); }
+.v-pic .dot { fill: currentColor; opacity: .5; }
+.v-pic .beam { fill: currentColor; opacity: .07; }
+.v-pic .bar { fill: currentColor; opacity: .22; }
+.v-pic .chk { fill: none; stroke: var(--v-bg); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.v-pic text { font: 400 11px var(--v-sans); fill: currentColor; opacity: .7; }
+.v-pic text.lblb { font-weight: 600; opacity: .9; font-size: 12px; }
+.v-pic text.big { font: 400 40px var(--v-serif); opacity: 1; }
+.v-n { font: 500 0.9rem var(--v-sans); color: var(--v-muted); margin: 0 0 0.6rem; }
+.v-frame h3 { font: 400 clamp(1.6rem, 1.4vw + 1.1rem, 2.4rem)/1.12 var(--v-serif); letter-spacing: -0.015em; max-width: 22ch; margin: 0 0 0.8rem; text-wrap: balance; color: var(--v-ink); }
+.v-ctx { font: 400 1.02rem/1.55 var(--v-sans); color: var(--v-muted); max-width: 44ch; margin: 0 0 1.1rem; }
+.v-take { font: 500 1.05rem/1.45 var(--v-sans); color: var(--v-ink); border-left: 2px solid var(--v-accent); padding-left: 0.9rem; max-width: 44ch; margin: 0; }
+@media (max-width: 760px) {
+  .v-frame, .v-frame:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-block: 1.75rem; }
+  .v-frame:nth-child(even) .v-pic { order: 0; }
+  .v-pic { aspect-ratio: 16 / 11; }
+  .v-pic svg { width: 92%; }
+}
+
+/* agent_team E97-S43: his chat voice note vn_12365d18: "Why EpicTeam exists is more like a small title ... the big thing is from
+   one prompt at a time to one objective over time ... highlight one objective over time, and then over time underline ... a soft
+   background highlight ... maybe a certain animation". The label sits small above; the highlight fades in, then the underline. */
+.v-head .v-kicker { display: block; margin: 0 0 0.6rem; font: 600 0.8rem/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.v-head .v-line { display: block; }
+.v-head mark { color: inherit; background-color: var(--accent-soft); border-radius: 3px; padding: 0 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.v-head mark u { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 0.07em; text-underline-offset: 0.14em; }
+@media (prefers-reduced-motion: no-preference) {
+  .js-hl .v-head mark { background-color: transparent; transition: background-color 1.1s ease 0.25s; }
+  .js-hl .v-head mark u { text-decoration-color: transparent; transition: text-decoration-color 0.6s ease 1.3s; }
+  .js-hl .v-head.in mark { background-color: var(--accent-soft); }
+  .js-hl .v-head.in mark u { text-decoration-color: var(--accent); }
+}
+
+/* agent_team E97-S43: "I wish we could animate these illustrations a little bit": each vision drawing draws itself in once as it
+   comes into view, then its one coloured mark breathes slowly. Nothing moves under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .v-draw .s:not([stroke-dasharray]) { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .v-draw .af, .v-draw text { opacity: 0; }
+  .v-draw.in .s:not([stroke-dasharray]) { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.5,0,.2,1); }
+  .v-draw.in .af { opacity: 1; transition: opacity 0.6s ease 1s; }
+  .v-draw.in text { opacity: .7; transition: opacity 0.6s ease 0.9s; }
+  .v-draw.in text.lblb, .v-draw.in text.big { opacity: 1; }
+  .v-draw.on .af { transform-box: fill-box; transform-origin: center; animation: v-breathe 3.6s ease-in-out 2s infinite; }
+}
+@keyframes v-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+/* agent_team E97-S43: real screens mixed in beside the ideas they prove (vn_12365d18), not all at the end */
+.inline-shot { display: grid; gap: var(--space-sm); max-width: 60rem; margin: clamp(1.5rem, 3vw, 2.5rem) auto 0; }
+.inline-shot img { border: 1px solid #26262a; }
+.inline-shot figcaption { color: #b9b5ac; font-size: var(--text-sm); padding-inline: 4px; }
+.si-real { margin: 0 auto clamp(1.5rem, 3vw, 2.5rem); max-width: 52rem; }
+@media (max-width: 560px) { .inline-shot img { max-width: 22rem; margin-inline: auto; } }
+
+/* agent_team E48-S314: the layered scroll hero, round 2 (his note 9 Dec: "Improve it before we can go live").
+   One photo, three layers (sky, hills, the lantern ridge), framed as one calm panel that fills the first screen with
+   the fire in view; on scroll the ridge comes toward you, the words lift away, the fire breathes. Still for reduced motion. */
+main section.band.hero.hero--scene { --inset: clamp(8px, 1.1vw, 16px); position: relative; overflow: hidden; isolation: isolate;
+  margin: var(--inset) var(--inset) 0; border-radius: clamp(14px, 1.6vw, 24px); background: #8aa3b3;
+  min-height: clamp(560px, calc(100svh - 104px - var(--inset)), 900px); padding: clamp(2.25rem, 5.5vh, 4.5rem) 0 0;
+  display: flex; flex-direction: column; }
+.band.hero.hero--scene .scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.band.hero.hero--scene .layer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; will-change: transform; }
+.band.hero.hero--scene .wash { position: absolute; inset: 0; background: url(hero/wash.webp) center / 100% 100% no-repeat; }
+.band.hero.hero--scene .glow { position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: url(hero/glow.webp) center / contain no-repeat; mix-blend-mode: screen; opacity: 0; }
+.band.hero.hero--scene .scene-say { display: grid; gap: clamp(0.9rem, 2vh, 1.4rem); justify-items: center; text-align: center; will-change: transform, opacity; }
+.band.hero.hero--scene h1 { color: #121518; font-size: clamp(2.1rem, 3.6vw, 3.6rem); line-height: 1.04; max-width: 24ch; text-wrap: balance; }
+.band.hero.hero--scene .lead { color: #1b2125; max-width: min(36rem, 100%); font-size: clamp(1.02rem, 1.25vw, 1.25rem); text-wrap: balance; }
+.band.hero.hero--scene .actions { justify-content: center; }
+.band.hero.hero--scene .btn:not(.btn--primary) { background: rgba(250, 247, 240, 0.92); }
+main > section.band.hero-shot { border-top: 0; padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.hero-shot .dark-shot { max-width: 64rem; margin-inline: auto; }
+@media (max-width: 40rem) {
+  main section.band.hero.hero--scene { min-height: clamp(600px, calc(100svh - 150px), 760px); padding-top: 2rem; }
+  .band.hero.hero--scene .layer { object-position: 50% 100%; }
+  .band.hero.hero--scene .wash { background-size: 190% 100%; }
+  .band.hero.hero--scene h1 { font-size: clamp(1.95rem, 8.4vw, 2.4rem); }
+  .band.hero.hero--scene .lead { font-size: 1rem; }
+}
+/* the first look: the scene settles and the words rise in, once */
+@media (prefers-reduced-motion: no-preference) {
+  .band.hero.hero--scene .scene { animation: scene-in 1.8s cubic-bezier(.2, .7, .2, 1) both; transform-origin: 50% 100%; }
+  .band.hero.hero--scene .scene-say > * { animation: say-in 0.9s cubic-bezier(.2, .7, .2, 1) both; }
+  .band.hero.hero--scene .scene-say > :nth-child(2) { animation-delay: 0.12s; }
+  .band.hero.hero--scene .scene-say > :nth-child(3) { animation-delay: 0.24s; }
+  .band.hero.hero--scene .glow { animation: fire 3.2s ease-in-out 1.2s infinite; }
+}
+@keyframes scene-in { from { transform: scale(1.06); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@keyframes say-in { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fire { 0%, 100% { opacity: 0.55; } 30% { opacity: 0.9; } 55% { opacity: 0.65; } 75% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .band.hero.hero--scene .layer, .band.hero.hero--scene .scene-say { will-change: auto; } .band.hero.hero--scene .glow { opacity: 0.7; } }
+</style>
+<!-- agent_team E43-S13: the whole page on paper (Jordi 2026-11-10 on the navy look: "I thought we had moved on from it");
+     ../epic.css stays the layout underneath, paper.css maps its tokens onto the shared paper brand. -->
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header class="top">
+  <div class="family" aria-label="The Epic family"><div class="container"><a href="../">EpicSpine</a><a href="./" aria-current="page">EpicTeam</a><a href="../social/">EpicSocial</a></div></div>
+  <nav class="nav" aria-label="Main"><div class="container">
+    <a class="wordmark" href="#top" aria-label="EpicTeam, back to the start"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="tile" width="32" height="32" rx="7"/><g transform="translate(3.40 0) skewX(-12)"><path class="g" d="M8 6H24V10H19V26H13V10H8Z"/></g></svg>EpicTeam</a>
+    <ul class="links">
+      <li><a href="vision/">Vision</a></li>
+      <li class="hide-s"><a href="#okr">Objectives</a></li>
+      <li class="hide-s"><a href="#fan">20+ agents</a></li>
+      <li class="hide-s"><a href="#cycles">Life cycles</a></li>
+      <li class="hide-s"><a href="#screens">Screens</a></li>
+      <li class="hide-s"><a href="#price">Price</a></li>
+    </ul>
+    <!-- agent_team E48-S311 (Jordi's voice note vn_de9e20f2, 8 Dec): a clear Log in, top right, to the app's sign-in -->
+    <div class="nav-actions"><a class="btn btn--sm" href="https://cloud.epicteam.app/login">Log in</a><a class="btn btn--primary btn--sm" href="#cr-form">Get credits</a></div>
+  </div></nav>
+</header>
+
+<main>
+  <!-- agent_team E48-S314 (his X link, 9 Dec): one photo split into three layers by Gemini image, each moving at its own speed on scroll -->
+  <section class="band hero hero--scene" id="top" aria-labelledby="h-top">
+    <div class="scene" aria-hidden="true">
+      <img class="layer l-sky" data-depth="0.5" data-zoom="0" src="hero/sky.webp" alt="" width="1376" height="768" fetchpriority="high">
+      <img class="layer l-hills" data-depth="0.28" data-zoom="0.04" src="hero/hills.webp" alt="" width="1376" height="768">
+      <span class="wash"></span>
+      <img class="layer l-ridge" data-depth="0" data-zoom="0.14" src="hero/ridge.webp" alt="" width="1376" height="768">
+      <span class="glow"></span>
+    </div>
+    <div class="container scene-say" data-depth="0.35" data-fade="1">
+      <h1 id="h-top">Run 20+ agents automatically aligned to accomplish your objective.</h1>
+      <p class="lead">Set one objective and its key results. The team wakes, works and reports to them. Credits for startups and builders.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#cr-form">Apply for credits</a>
+        <a class="btn" href="#fan">See how</a>
+      </div>
+    </div>
+  </section>
+  <section class="band hero-shot" aria-label="EpicTeam's objective screen">
+    <div class="container">
+      <figure class="show dark-shot"><picture><source media="(max-width: 560px)" srcset="shots/objective-phone-v2611.webp" width="780" height="1688"><img src="shots/objective-v2611.webp" width="1440" height="1143" alt="EpicTeam in its dark look: the objective Get multi-tenant working, its tabs, and its key results table, each with a target and where it stands now in green, amber or red."></picture></figure>
+    </div>
+  </section>
+
+<!-- Vision: why EpicTeam exists, told like a pitch in seven pictured frames (agent_team E97-S38, his 25 Nov 14:34Z voice note) -->
+<section class="band vision" id="vision" aria-labelledby="h-vision"><div class="container">
+  <div class="v-head"><p class="v-kicker">Why EpicTeam exists</p><h2 id="h-vision"><span class="v-line">From one prompt at a time</span> <span class="v-line">to <mark>one objective <u>over time</u></mark>.</span></h2><p class="lead">Two of the seven frames of our vision. The whole story is on its own page.</p></div>
+  <ol class="v-frames">
+    <li class="v-frame" id="vision-3"><figure class="v-pic"><svg viewBox="0 0 320 240" role="img" aria-label="A line of many small prompts climbing over time to a key result that turns green."><line class="s" x1="26" y1="206" x2="296" y2="206"/><line class="s" x1="34" y1="200" x2="34" y2="206" opacity=".35"/><line class="s" x1="41" y1="200" x2="41" y2="206" opacity=".35"/><line class="s" x1="48" y1="200" x2="48" y2="206" opacity=".35"/><line class="s" x1="55" y1="200" x2="55" y2="206" opacity=".35"/><line class="s" x1="62" y1="200" x2="62" y2="206" opacity=".35"/><line class="s" x1="69" y1="200" x2="69" y2="206" opacity=".35"/><line class="s" x1="76" y1="200" x2="76" y2="206" opacity=".35"/><line class="s" x1="83" y1="200" x2="83" y2="206" opacity=".35"/><line class="s" x1="90" y1="200" x2="90" y2="206" opacity=".35"/><line class="s" x1="97" y1="200" x2="97" y2="206" opacity=".35"/><line class="s" x1="104" y1="200" x2="104" y2="206" opacity=".35"/><line class="s" x1="111" y1="200" x2="111" y2="206" opacity=".35"/><line class="s" x1="118" y1="200" x2="118" y2="206" opacity=".35"/><line class="s" x1="125" y1="200" x2="125" y2="206" opacity=".35"/><line class="s" x1="132" y1="200" x2="132" y2="206" opacity=".35"/><line class="s" x1="139" y1="200" x2="139" y2="206" opacity=".35"/><line class="s" x1="146" y1="200" x2="146" y2="206" opacity=".35"/><line class="s" x1="153" y1="200" x2="153" y2="206" opacity=".35"/><line class="s" x1="160" y1="200" x2="160" y2="206" opacity=".35"/><line class="s" x1="167" y1="200" x2="167" y2="206" opacity=".35"/><line class="s" x1="174" y1="200" x2="174" y2="206" opacity=".35"/><line class="s" x1="181" y1="200" x2="181" y2="206" opacity=".35"/><line class="s" x1="188" y1="200" x2="188" y2="206" opacity=".35"/><line class="s" x1="195" y1="200" x2="195" y2="206" opacity=".35"/><line class="s" x1="202" y1="200" x2="202" y2="206" opacity=".35"/><line class="s" x1="209" y1="200" x2="209" y2="206" opacity=".35"/><line class="s" x1="216" y1="200" x2="216" y2="206" opacity=".35"/><line class="s" x1="223" y1="200" x2="223" y2="206" opacity=".35"/><line class="s" x1="230" y1="200" x2="230" y2="206" opacity=".35"/><line class="s" x1="237" y1="200" x2="237" y2="206" opacity=".35"/><line class="s" x1="244" y1="200" x2="244" y2="206" opacity=".35"/><line class="s" x1="251" y1="200" x2="251" y2="206" opacity=".35"/><line class="s" x1="258" y1="200" x2="258" y2="206" opacity=".35"/><line class="s" x1="265" y1="200" x2="265" y2="206" opacity=".35"/><line class="s" x1="272" y1="200" x2="272" y2="206" opacity=".35"/><line class="s" x1="279" y1="200" x2="279" y2="206" opacity=".35"/><line class="s" x1="286" y1="200" x2="286" y2="206" opacity=".35"/><polyline class="s" points="36,190 51,188 63,182 73,181 91,180 106,171 116,163 129,163 140,157 156,156 169,155 187,149 197,140 208,137 218,128 234,128 247,128 266,62"/><circle class="af" cx="272" cy="56" r="11"/><circle class="s" cx="36" cy="190" r="4"/><text x="36" y="226" text-anchor="start" class="lbl">start</text><text x="296" y="226" text-anchor="end" class="lbl">green</text><text x="272" y="32" text-anchor="middle" class="lbl">key result</text></svg></figure><div class="v-say"><h3>Now set one objective, and keep it over time.</h3><p class="v-ctx">An objective is ongoing. Hundreds of prompts serve it, each one changed to fit the moment, until its key results turn green.</p><p class="v-take">You move up from operator to decision maker.</p></div></li>
+    <li class="v-frame" id="vision-5"><figure class="v-pic"><svg viewBox="0 0 320 240" role="img" aria-label="Left, lanterns shine in every direction. Right, every lantern points at one spot and lights a fire."><line class="s" x1="160" y1="22" x2="160" y2="218" opacity=".3"/><path class="beam" d="M30 50 L42 91 L60 81Z"/><rect class="s fillpaper" x="25" y="41" width="10" height="13" rx="2"/><path class="s" d="M27 41q3-6 6 0"/><path class="beam" d="M70 40 L31 59 L44 75Z"/><rect class="s fillpaper" x="65" y="31" width="10" height="13" rx="2"/><path class="s" d="M67 31q3-6 6 0"/><path class="beam" d="M110 60 L134 24 L115 17Z"/><rect class="s fillpaper" x="105" y="51" width="10" height="13" rx="2"/><path class="s" d="M107 51q3-6 6 0"/><path class="beam" d="M40 120 L83 123 L80 103Z"/><rect class="s fillpaper" x="35" y="111" width="10" height="13" rx="2"/><path class="s" d="M37 111q3-6 6 0"/><path class="beam" d="M90 110 L64 75 L51 91Z"/><rect class="s fillpaper" x="85" y="101" width="10" height="13" rx="2"/><path class="s" d="M87 101q3-6 6 0"/><path class="beam" d="M125 150 L144 189 L160 176Z"/><rect class="s fillpaper" x="120" y="141" width="10" height="13" rx="2"/><path class="s" d="M122 141q3-6 6 0"/><path class="beam" d="M50 180 L45 137 L26 144Z"/><rect class="s fillpaper" x="45" y="171" width="10" height="13" rx="2"/><path class="s" d="M47 171q3-6 6 0"/><path class="beam" d="M105 195 L62 192 L65 212Z"/><rect class="s fillpaper" x="100" y="186" width="10" height="13" rx="2"/><path class="s" d="M102 186q3-6 6 0"/><path class="beam" d="M186 48 L231 192 L249 184Z"/><rect class="s fillpaper" x="181" y="39" width="10" height="13" rx="2"/><path class="s" d="M183 39q3-6 6 0"/><path class="beam" d="M214 36 L230 190 L250 186Z"/><rect class="s fillpaper" x="209" y="27" width="10" height="13" rx="2"/><path class="s" d="M211 27q3-6 6 0"/><path class="beam" d="M244 32 L230 188 L250 188Z"/><rect class="s fillpaper" x="239" y="23" width="10" height="13" rx="2"/><path class="s" d="M241 23q3-6 6 0"/><path class="beam" d="M274 38 L230 186 L250 190Z"/><rect class="s fillpaper" x="269" y="29" width="10" height="13" rx="2"/><path class="s" d="M271 29q3-6 6 0"/><path class="beam" d="M300 52 L231 184 L249 192Z"/><rect class="s fillpaper" x="295" y="43" width="10" height="13" rx="2"/><path class="s" d="M297 43q3-6 6 0"/><path class="beam" d="M196 96 L231 192 L249 184Z"/><rect class="s fillpaper" x="191" y="87" width="10" height="13" rx="2"/><path class="s" d="M193 87q3-6 6 0"/><path class="beam" d="M290 100 L231 183 L249 193Z"/><rect class="s fillpaper" x="285" y="91" width="10" height="13" rx="2"/><path class="s" d="M287 91q3-6 6 0"/><path class="af" d="M240 174c8 10 14 16 12 24c-1 6-6 9-12 9s-11-3-12-9c-2-8 4-12 6-18c2 4 4 4 6-6z"/><text x="80" y="232" text-anchor="middle" class="lbl">scattered</text><text x="240" y="232" text-anchor="middle" class="lbl">one spot</text></svg></figure><div class="v-say"><h3>A thousand lanterns, pointed at one spot.</h3><p class="v-ctx">Start many agents with no shared aim and their light scatters. Point every one at the same objective and the light becomes fire.</p><p class="v-take">EpicTeam concentrates every agent's work on your objective.</p></div></li>
+  </ol>
+  <p class="v-more"><a class="btn" href="vision/">Learn more: our vision</a></p>
+</div></section>
+  <section class="band" id="okr" aria-labelledby="h-okr">
+    <div class="container proof proof--wide">
+      <div class="say">
+        <h2 id="h-okr">Objectives and key results, worked by agents.</h2>
+        <p class="was">Write what you want as one objective with a few key results. Each key result has a target, today&rsquo;s number and a light. Every ticket hangs under one key result, so all the work points at what you asked for.</p>
+      </div>
+      <figure class="pic okr-fig">
+<svg class="okr okr--wide" viewBox="0 0 1200 470" role="img" aria-labelledby="okrw-t okrw-d"><title id="okrw-t">One objective, its key results, the tickets under each and who works them</title><desc id="okrw-d">The objective Get 5 testers has four key results, each with a target, where it stands and a light: testers sign up, 3 of 5, amber; sign-up works end to end, proven, green; testers connect WhatsApp, 1 of 3, red; testers send voice notes, 0 of 3, red. Every ticket hangs under one key result and one agent works it.</desc><text class="okr-k" x="0" y="18">OBJECTIVE</text><text class="okr-k" x="300" y="18">KEY RESULTS</text><text class="okr-k" x="690" y="18">TICKETS UNDER EACH</text><text class="okr-k" x="1010" y="18">WHO WORKS IT</text><g class="okr-obj"><rect x="0" y="170" width="240" height="140" rx="4"/><text class="okr-k" x="20" y="200">ZENOD</text><text class="okr-big" x="20" y="240">Get 5 testers</text><text class="okr-sm" x="20" y="272">2 of 6 key results green</text><text class="okr-sm" x="20" y="292">by 30 November</text></g><path class="okr-l" style="--i:0" pathLength="1" d="M240 240C275 240 265 84 300 84"/><g class="okr-kr" style="--i:0"><rect x="300" y="44" width="340" height="80" rx="4"/><circle class="okr-light okr-amber" style="--i:0" cx="326" cy="84" r="9"/><text class="okr-n" x="348" y="78">Testers sign up</text><text class="okr-sm" x="348" y="100">now 3 of 5</text></g><path class="okr-l2" style="--i:0" pathLength="1" d="M640 84C665 84 665 69 690 69"/><g class="okr-t" style="--i:0"><rect x="690" y="52" width="270" height="34" rx="17"/><text x="708" y="74">Testers page link in every post</text></g><path class="okr-l2" style="--i:0" pathLength="1" d="M640 84C665 84 665 107 690 107"/><g class="okr-t" style="--i:0"><rect x="690" y="90" width="270" height="34" rx="17"/><text x="708" y="112">MCP directory listings</text></g><path class="okr-l2" style="--i:0" pathLength="1" d="M960 84H1010"/><g class="okr-w" style="--i:0"><circle cx="1026" cy="84" r="7"/><text x="1042" y="89">Ticket worker</text></g><path class="okr-l" style="--i:1" pathLength="1" d="M240 240C275 240 265 190 300 190"/><g class="okr-kr" style="--i:1"><rect x="300" y="150" width="340" height="80" rx="4"/><circle class="okr-light okr-green" style="--i:1" cx="326" cy="190" r="9"/><text class="okr-n" x="348" y="184">Sign-up works end to end</text><text class="okr-sm" x="348" y="206">now proven</text></g><path class="okr-l2" style="--i:1" pathLength="1" d="M640 190C665 190 665 189 690 189"/><g class="okr-t" style="--i:1"><rect x="690" y="172" width="270" height="34" rx="17"/><text x="708" y="194">Sign-up test, three real people</text></g><path class="okr-l2" style="--i:1" pathLength="1" d="M960 190H1010"/><g class="okr-w" style="--i:1"><circle cx="1026" cy="190" r="7"/><text x="1042" y="195">Tester</text></g><path class="okr-l" style="--i:2" pathLength="1" d="M240 240C275 240 265 296 300 296"/><g class="okr-kr" style="--i:2"><rect x="300" y="256" width="340" height="80" rx="4"/><circle class="okr-light okr-red" style="--i:2" cx="326" cy="296" r="9"/><text class="okr-n" x="348" y="290">Testers connect WhatsApp</text><text class="okr-sm" x="348" y="312">now 1 of 3</text></g><path class="okr-l2" style="--i:2" pathLength="1" d="M640 296C665 296 665 295 690 295"/><g class="okr-t" style="--i:2"><rect x="690" y="278" width="270" height="34" rx="17"/><text x="708" y="300">One-tap WhatsApp link</text></g><path class="okr-l2" style="--i:2" pathLength="1" d="M960 296H1010"/><g class="okr-w" style="--i:2"><circle cx="1026" cy="296" r="7"/><text x="1042" y="301">Ticket worker</text></g><path class="okr-l" style="--i:3" pathLength="1" d="M240 240C275 240 265 402 300 402"/><g class="okr-kr" style="--i:3"><rect x="300" y="362" width="340" height="80" rx="4"/><circle class="okr-light okr-red" style="--i:3" cx="326" cy="402" r="9"/><text class="okr-n" x="348" y="396">Testers send voice notes</text><text class="okr-sm" x="348" y="418">now 0 of 3</text></g><path class="okr-l2" style="--i:3" pathLength="1" d="M640 402C665 402 665 401 690 401"/><g class="okr-t" style="--i:3"><rect x="690" y="384" width="270" height="34" rx="17"/><text x="708" y="406">Voice feedback link per tester</text></g><path class="okr-l2" style="--i:3" pathLength="1" d="M960 402H1010"/><g class="okr-w" style="--i:3"><circle cx="1026" cy="402" r="7"/><text x="1042" y="407">Campaign manager</text></g></svg>
+<svg class="okr okr--phone" viewBox="0 0 360 650" role="img" aria-labelledby="okrp-t"><title id="okrp-t">The objective Get 5 testers, its four key results with their lights, and the ticket and agent under each</title><g class="okr-obj"><rect x="0" y="0" width="360" height="96" rx="4"/><text class="okr-k" x="16" y="26">OBJECTIVE · ZENOD</text><text class="okr-big" x="16" y="62">Get 5 testers</text><text class="okr-sm" x="16" y="84">2 of 6 key results green, by 30 November</text></g><path class="okr-l" style="--i:0" pathLength="1" d="M14 96V150H24"/><g class="okr-kr" style="--i:0"><rect x="24" y="120" width="336" height="60" rx="4"/><circle class="okr-light okr-amber" style="--i:0" cx="46" cy="150" r="8"/><text class="okr-n" x="64" y="146">Testers sign up</text><text class="okr-sm" x="64" y="166">now 3 of 5</text></g><g class="okr-t" style="--i:0"><rect x="48" y="188" width="312" height="30" rx="15"/><text x="64" y="208">Testers page link in every post</text></g><path class="okr-l" style="--i:1" pathLength="1" d="M14 150V290H24"/><g class="okr-kr" style="--i:1"><rect x="24" y="260" width="336" height="60" rx="4"/><circle class="okr-light okr-green" style="--i:1" cx="46" cy="290" r="8"/><text class="okr-n" x="64" y="286">Sign-up works end to end</text><text class="okr-sm" x="64" y="306">now proven</text></g><g class="okr-t" style="--i:1"><rect x="48" y="328" width="312" height="30" rx="15"/><text x="64" y="348">Sign-up test, three real people</text></g><path class="okr-l" style="--i:2" pathLength="1" d="M14 290V430H24"/><g class="okr-kr" style="--i:2"><rect x="24" y="400" width="336" height="60" rx="4"/><circle class="okr-light okr-red" style="--i:2" cx="46" cy="430" r="8"/><text class="okr-n" x="64" y="426">Testers connect WhatsApp</text><text class="okr-sm" x="64" y="446">now 1 of 3</text></g><g class="okr-t" style="--i:2"><rect x="48" y="468" width="312" height="30" rx="15"/><text x="64" y="488">One-tap WhatsApp link</text></g><path class="okr-l" style="--i:3" pathLength="1" d="M14 430V570H24"/><g class="okr-kr" style="--i:3"><rect x="24" y="540" width="336" height="60" rx="4"/><circle class="okr-light okr-red" style="--i:3" cx="46" cy="570" r="8"/><text class="okr-n" x="64" y="566">Testers send voice notes</text><text class="okr-sm" x="64" y="586">now 0 of 3</text></g><g class="okr-t" style="--i:3"><rect x="48" y="608" width="312" height="30" rx="15"/><text x="64" y="628">Voice feedback link per tester</text></g></svg>
+        <figcaption class="okr-cap">Our own Zenod objective on 24 November, its tickets in short. The lights move as the work lands.</figcaption>
+      </figure>
+      <figure class="inline-shot dark-shot"><picture><source media="(max-width: 560px)" srcset="shots/plan-phone-v2611.webp" width="780" height="1688"><img src="shots/plan-v2611.webp" width="1200" height="900" loading="lazy" alt="The Plan tab: one key result's plan to green, five dated steps on a line, who does each, what each changes, when it counts as green and what happens if it stalls."></picture><figcaption>The real app: each key result gets a plan to green.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band" id="fan" aria-labelledby="h-fan">
+    <div class="container proof proof--wide">
+      <div class="say">
+        <h2 id="h-fan">One objective fans out. Results fan back in.</h2>
+        <p class="was">Up to 20 AI subscriptions in one pool, so one usage limit never stops the work.</p>
+      </div>
+      <figure class="pic ff-fig">
+<svg class="ff ff--wide" viewBox="0 0 1200 600" role="img" aria-labelledby="ffw-t ffw-d">
+<title id="ffw-t">One objective fans out to 20 agents and their results fan back in to its key results</title>
+<desc id="ffw-d">Your objective goes to 20 personas, each on its own AI subscription: Delivery Manager, Strategist, Senior advisor, Prioritizer, Unblocker, Gap finder, Watcher, Diagnostician, Performance, Video Maker, Briefer, Learning harvester, Books, Team desk and 6 ticket workers. Their work lands on the objective's five key results, each turning green.</desc>
+<path class="ff-out" style="--i:0" pathLength="1" d="M250 300.0C370 300.0 350 49.0 470 49.0"/>
+<path class="ff-in" style="--i:0" pathLength="1" d="M720 49.0C810 49.0 810 116.0 900 116.0"/>
+<path class="ff-out" style="--i:1" pathLength="1" d="M250 300.0C370 300.0 350 75.5 470 75.5"/>
+<path class="ff-in" style="--i:1" pathLength="1" d="M720 75.5C810 75.5 810 116.0 900 116.0"/>
+<path class="ff-out" style="--i:2" pathLength="1" d="M250 300.0C370 300.0 350 102.0 470 102.0"/>
+<path class="ff-in" style="--i:2" pathLength="1" d="M720 102.0C810 102.0 810 116.0 900 116.0"/>
+<path class="ff-out" style="--i:3" pathLength="1" d="M250 300.0C370 300.0 350 128.5 470 128.5"/>
+<path class="ff-in" style="--i:3" pathLength="1" d="M720 128.5C810 128.5 810 116.0 900 116.0"/>
+<path class="ff-out" style="--i:4" pathLength="1" d="M250 300.0C370 300.0 350 155.0 470 155.0"/>
+<path class="ff-in" style="--i:4" pathLength="1" d="M720 155.0C810 155.0 810 208.0 900 208.0"/>
+<path class="ff-out" style="--i:5" pathLength="1" d="M250 300.0C370 300.0 350 181.5 470 181.5"/>
+<path class="ff-in" style="--i:5" pathLength="1" d="M720 181.5C810 181.5 810 208.0 900 208.0"/>
+<path class="ff-out" style="--i:6" pathLength="1" d="M250 300.0C370 300.0 350 208.0 470 208.0"/>
+<path class="ff-in" style="--i:6" pathLength="1" d="M720 208.0C810 208.0 810 208.0 900 208.0"/>
+<path class="ff-out" style="--i:7" pathLength="1" d="M250 300.0C370 300.0 350 234.5 470 234.5"/>
+<path class="ff-in" style="--i:7" pathLength="1" d="M720 234.5C810 234.5 810 208.0 900 208.0"/>
+<path class="ff-out" style="--i:8" pathLength="1" d="M250 300.0C370 300.0 350 261.0 470 261.0"/>
+<path class="ff-in" style="--i:8" pathLength="1" d="M720 261.0C810 261.0 810 300.0 900 300.0"/>
+<path class="ff-out" style="--i:9" pathLength="1" d="M250 300.0C370 300.0 350 287.5 470 287.5"/>
+<path class="ff-in" style="--i:9" pathLength="1" d="M720 287.5C810 287.5 810 300.0 900 300.0"/>
+<path class="ff-out" style="--i:10" pathLength="1" d="M250 300.0C370 300.0 350 314.0 470 314.0"/>
+<path class="ff-in" style="--i:10" pathLength="1" d="M720 314.0C810 314.0 810 300.0 900 300.0"/>
+<path class="ff-out" style="--i:11" pathLength="1" d="M250 300.0C370 300.0 350 340.5 470 340.5"/>
+<path class="ff-in" style="--i:11" pathLength="1" d="M720 340.5C810 340.5 810 300.0 900 300.0"/>
+<path class="ff-out" style="--i:12" pathLength="1" d="M250 300.0C370 300.0 350 367.0 470 367.0"/>
+<path class="ff-in" style="--i:12" pathLength="1" d="M720 367.0C810 367.0 810 392.0 900 392.0"/>
+<path class="ff-out" style="--i:13" pathLength="1" d="M250 300.0C370 300.0 350 393.5 470 393.5"/>
+<path class="ff-in" style="--i:13" pathLength="1" d="M720 393.5C810 393.5 810 392.0 900 392.0"/>
+<path class="ff-out" style="--i:14" pathLength="1" d="M250 300.0C370 300.0 350 420.0 470 420.0"/>
+<path class="ff-in" style="--i:14" pathLength="1" d="M720 420.0C810 420.0 810 392.0 900 392.0"/>
+<path class="ff-out" style="--i:15" pathLength="1" d="M250 300.0C370 300.0 350 446.5 470 446.5"/>
+<path class="ff-in" style="--i:15" pathLength="1" d="M720 446.5C810 446.5 810 392.0 900 392.0"/>
+<path class="ff-out" style="--i:16" pathLength="1" d="M250 300.0C370 300.0 350 473.0 470 473.0"/>
+<path class="ff-in" style="--i:16" pathLength="1" d="M720 473.0C810 473.0 810 484.0 900 484.0"/>
+<path class="ff-out" style="--i:17" pathLength="1" d="M250 300.0C370 300.0 350 499.5 470 499.5"/>
+<path class="ff-in" style="--i:17" pathLength="1" d="M720 499.5C810 499.5 810 484.0 900 484.0"/>
+<path class="ff-out" style="--i:18" pathLength="1" d="M250 300.0C370 300.0 350 526.0 470 526.0"/>
+<path class="ff-in" style="--i:18" pathLength="1" d="M720 526.0C810 526.0 810 484.0 900 484.0"/>
+<path class="ff-out" style="--i:19" pathLength="1" d="M250 300.0C370 300.0 350 552.5 470 552.5"/>
+<path class="ff-in" style="--i:19" pathLength="1" d="M720 552.5C810 552.5 810 484.0 900 484.0"/>
+<g class="ff-obj"><rect x="30" y="238.0" width="220" height="124" rx="14"/><text class="ff-k" x="54" y="276.0">YOUR OBJECTIVE</text><text class="ff-big" x="54" y="308.0">Multi-tenant</text><text class="ff-big" x="54" y="336.0">working</text></g>
+<g class="ff-p" style="--i:0"><rect x="470" y="40.0" width="250" height="20" rx="10"/><circle cx="482" cy="50.0" r="4"/><text x="494" y="54.5"><tspan class="ff-n">Delivery Manager</tspan><tspan class="ff-j" dx="6">runs the plan</tspan></text></g>
+<g class="ff-p" style="--i:1"><rect x="470" y="66.5" width="250" height="20" rx="10"/><circle cx="482" cy="76.5" r="4"/><text x="494" y="81.0"><tspan class="ff-n">Strategist</tspan><tspan class="ff-j" dx="6">sets the path</tspan></text></g>
+<g class="ff-p" style="--i:2"><rect x="470" y="93.0" width="250" height="20" rx="10"/><circle cx="482" cy="103.0" r="4"/><text x="494" y="107.5"><tspan class="ff-n">Senior advisor</tspan><tspan class="ff-j" dx="6">names the moves</tspan></text></g>
+<g class="ff-p" style="--i:3"><rect x="470" y="119.5" width="250" height="20" rx="10"/><circle cx="482" cy="129.5" r="4"/><text x="494" y="134.0"><tspan class="ff-n">Prioritizer</tspan><tspan class="ff-j" dx="6">orders your inbox</tspan></text></g>
+<g class="ff-p" style="--i:4"><rect x="470" y="146.0" width="250" height="20" rx="10"/><circle cx="482" cy="156.0" r="4"/><text x="494" y="160.5"><tspan class="ff-n">Unblocker</tspan><tspan class="ff-j" dx="6">answers what it can</tspan></text></g>
+<g class="ff-p" style="--i:5"><rect x="470" y="172.5" width="250" height="20" rx="10"/><circle cx="482" cy="182.5" r="4"/><text x="494" y="187.0"><tspan class="ff-n">Gap finder</tspan><tspan class="ff-j" dx="6">catches lost asks</tspan></text></g>
+<g class="ff-p" style="--i:6"><rect x="470" y="199.0" width="250" height="20" rx="10"/><circle cx="482" cy="209.0" r="4"/><text x="494" y="213.5"><tspan class="ff-n">Watcher</tspan><tspan class="ff-j" dx="6">spots new problems</tspan></text></g>
+<g class="ff-p" style="--i:7"><rect x="470" y="225.5" width="250" height="20" rx="10"/><circle cx="482" cy="235.5" r="4"/><text x="494" y="240.0"><tspan class="ff-n">Diagnostician</tspan><tspan class="ff-j" dx="6">finds the cause</tspan></text></g>
+<g class="ff-p" style="--i:8"><rect x="470" y="252.0" width="250" height="20" rx="10"/><circle cx="482" cy="262.0" r="4"/><text x="494" y="266.5"><tspan class="ff-n">Performance</tspan><tspan class="ff-j" dx="6">kills delays</tspan></text></g>
+<g class="ff-p" style="--i:9"><rect x="470" y="278.5" width="250" height="20" rx="10"/><circle cx="482" cy="288.5" r="4"/><text x="494" y="293.0"><tspan class="ff-n">Video Maker</tspan><tspan class="ff-j" dx="6">cuts the clips</tspan></text></g>
+<g class="ff-p" style="--i:10"><rect x="470" y="305.0" width="250" height="20" rx="10"/><circle cx="482" cy="315.0" r="4"/><text x="494" y="319.5"><tspan class="ff-n">Briefer</tspan><tspan class="ff-j" dx="6">picks what to show</tspan></text></g>
+<g class="ff-p" style="--i:11"><rect x="470" y="331.5" width="250" height="20" rx="10"/><circle cx="482" cy="341.5" r="4"/><text x="494" y="346.0"><tspan class="ff-n">Learning harvester</tspan><tspan class="ff-j" dx="6">keeps the lessons</tspan></text></g>
+<g class="ff-p" style="--i:12"><rect x="470" y="358.0" width="250" height="20" rx="10"/><circle cx="482" cy="368.0" r="4"/><text x="494" y="372.5"><tspan class="ff-n">Books</tspan><tspan class="ff-j" dx="6">files the invoices</tspan></text></g>
+<g class="ff-p" style="--i:13"><rect x="470" y="384.5" width="250" height="20" rx="10"/><circle cx="482" cy="394.5" r="4"/><text x="494" y="399.0"><tspan class="ff-n">Team desk</tspan><tspan class="ff-j" dx="6">hears your voice</tspan></text></g>
+<g class="ff-p" style="--i:14"><rect x="470" y="411.0" width="250" height="20" rx="10"/><circle cx="482" cy="421.0" r="4"/><text x="494" y="425.5"><tspan class="ff-n">Ticket worker</tspan><tspan class="ff-j" dx="6">builds and ships</tspan></text></g>
+<g class="ff-p" style="--i:15"><rect x="470" y="437.5" width="250" height="20" rx="10"/><circle cx="482" cy="447.5" r="4"/><text x="494" y="452.0"><tspan class="ff-n">Ticket worker</tspan><tspan class="ff-j" dx="6">builds and ships</tspan></text></g>
+<g class="ff-p" style="--i:16"><rect x="470" y="464.0" width="250" height="20" rx="10"/><circle cx="482" cy="474.0" r="4"/><text x="494" y="478.5"><tspan class="ff-n">Ticket worker</tspan><tspan class="ff-j" dx="6">builds and ships</tspan></text></g>
+<g class="ff-p" style="--i:17"><rect x="470" y="490.5" width="250" height="20" rx="10"/><circle cx="482" cy="500.5" r="4"/><text x="494" y="505.0"><tspan class="ff-n">Ticket worker</tspan><tspan class="ff-j" dx="6">builds and ships</tspan></text></g>
+<g class="ff-p" style="--i:18"><rect x="470" y="517.0" width="250" height="20" rx="10"/><circle cx="482" cy="527.0" r="4"/><text x="494" y="531.5"><tspan class="ff-n">Ticket worker</tspan><tspan class="ff-j" dx="6">builds and ships</tspan></text></g>
+<g class="ff-p" style="--i:19"><rect x="470" y="543.5" width="250" height="20" rx="10"/><circle cx="482" cy="553.5" r="4"/><text x="494" y="558.0"><tspan class="ff-n">Ticket worker</tspan><tspan class="ff-j" dx="6">builds and ships</tspan></text></g>
+<g class="ff-kr" style="--i:0"><rect x="900" y="84.0" width="280" height="64" rx="12"/><circle class="ff-light" cx="924" cy="116.0" r="8"/><text x="944" y="121.0">Sign-up is open</text></g>
+<g class="ff-kr" style="--i:1"><rect x="900" y="176.0" width="280" height="64" rx="12"/><circle class="ff-light" cx="924" cy="208.0" r="8"/><text x="944" y="213.0">Each account, its own world</text></g>
+<g class="ff-kr" style="--i:2"><rect x="900" y="268.0" width="280" height="64" rx="12"/><circle class="ff-light" cx="924" cy="300.0" r="8"/><text x="944" y="305.0">Paying turns the plan on</text></g>
+<g class="ff-kr" style="--i:3"><rect x="900" y="360.0" width="280" height="64" rx="12"/><circle class="ff-light" cx="924" cy="392.0" r="8"/><text x="944" y="397.0">First wake in 10 minutes</text></g>
+<g class="ff-kr" style="--i:4"><rect x="900" y="452.0" width="280" height="64" rx="12"/><circle class="ff-light" cx="924" cy="484.0" r="8"/><text x="944" y="489.0">You own your workspace</text></g>
+<text class="ff-k" x="470" y="588">20 AI SUBSCRIPTIONS, ONE POOL</text>
+<text class="ff-k" x="900" y="70.0">KEY RESULTS</text>
+</svg>
+<svg class="ff ff--phone" viewBox="0 0 360 850" role="img" aria-labelledby="ffp-t ffp-d">
+<title id="ffp-t">One objective fans out to 20 agents and their results fan back in to its key results</title>
+<desc id="ffp-d">Your objective goes to 20 personas, each on its own AI subscription. Their work lands on five key results.</desc>
+<path class="ff-out" style="--i:0" pathLength="1" d="M180 94C180 130 92.5 110 92.5 150"/>
+<path class="ff-in" style="--i:0" pathLength="1" d="M10 165H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:1" pathLength="1" d="M180 94C180 130 267.5 110 267.5 150"/>
+<path class="ff-in" style="--i:1" pathLength="1" d="M350 165H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:2" pathLength="1" d="M180 94C180 130 92.5 150 92.5 190"/>
+<path class="ff-in" style="--i:2" pathLength="1" d="M10 205H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:3" pathLength="1" d="M180 94C180 130 267.5 150 267.5 190"/>
+<path class="ff-in" style="--i:3" pathLength="1" d="M350 205H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:4" pathLength="1" d="M180 94C180 130 92.5 190 92.5 230"/>
+<path class="ff-in" style="--i:4" pathLength="1" d="M10 245H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:5" pathLength="1" d="M180 94C180 130 267.5 190 267.5 230"/>
+<path class="ff-in" style="--i:5" pathLength="1" d="M350 245H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:6" pathLength="1" d="M180 94C180 130 92.5 230 92.5 270"/>
+<path class="ff-in" style="--i:6" pathLength="1" d="M10 285H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:7" pathLength="1" d="M180 94C180 130 267.5 230 267.5 270"/>
+<path class="ff-in" style="--i:7" pathLength="1" d="M350 285H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:8" pathLength="1" d="M180 94C180 130 92.5 270 92.5 310"/>
+<path class="ff-in" style="--i:8" pathLength="1" d="M10 325H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:9" pathLength="1" d="M180 94C180 130 267.5 270 267.5 310"/>
+<path class="ff-in" style="--i:9" pathLength="1" d="M350 325H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:10" pathLength="1" d="M180 94C180 130 92.5 310 92.5 350"/>
+<path class="ff-in" style="--i:10" pathLength="1" d="M10 365H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:11" pathLength="1" d="M180 94C180 130 267.5 310 267.5 350"/>
+<path class="ff-in" style="--i:11" pathLength="1" d="M350 365H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:12" pathLength="1" d="M180 94C180 130 92.5 350 92.5 390"/>
+<path class="ff-in" style="--i:12" pathLength="1" d="M10 405H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:13" pathLength="1" d="M180 94C180 130 267.5 350 267.5 390"/>
+<path class="ff-in" style="--i:13" pathLength="1" d="M350 405H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:14" pathLength="1" d="M180 94C180 130 92.5 390 92.5 430"/>
+<path class="ff-in" style="--i:14" pathLength="1" d="M10 445H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:15" pathLength="1" d="M180 94C180 130 267.5 390 267.5 430"/>
+<path class="ff-in" style="--i:15" pathLength="1" d="M350 445H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:16" pathLength="1" d="M180 94C180 130 92.5 430 92.5 470"/>
+<path class="ff-in" style="--i:16" pathLength="1" d="M10 485H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:17" pathLength="1" d="M180 94C180 130 267.5 430 267.5 470"/>
+<path class="ff-in" style="--i:17" pathLength="1" d="M350 485H357V580Q357 596 180 596"/>
+<path class="ff-out" style="--i:18" pathLength="1" d="M180 94C180 130 92.5 470 92.5 510"/>
+<path class="ff-in" style="--i:18" pathLength="1" d="M10 525H3V580Q3 596 180 596"/>
+<path class="ff-out" style="--i:19" pathLength="1" d="M180 94C180 130 267.5 470 267.5 510"/>
+<path class="ff-in" style="--i:19" pathLength="1" d="M350 525H357V580Q357 596 180 596"/>
+<g class="ff-obj"><rect x="40" y="20" width="280" height="74" rx="14"/><text class="ff-k" x="180" y="44" text-anchor="middle">YOUR OBJECTIVE</text><text class="ff-big" x="180" y="76" text-anchor="middle">Multi-tenant working</text></g>
+<g class="ff-p" style="--i:0"><rect x="10" y="150" width="165" height="30" rx="15"/><circle cx="24" cy="165" r="4"/><text x="36" y="169.5"><tspan class="ff-n">Delivery Manager</tspan></text></g>
+<g class="ff-p" style="--i:1"><rect x="185" y="150" width="165" height="30" rx="15"/><circle cx="199" cy="165" r="4"/><text x="211" y="169.5"><tspan class="ff-n">Strategist</tspan></text></g>
+<g class="ff-p" style="--i:2"><rect x="10" y="190" width="165" height="30" rx="15"/><circle cx="24" cy="205" r="4"/><text x="36" y="209.5"><tspan class="ff-n">Senior advisor</tspan></text></g>
+<g class="ff-p" style="--i:3"><rect x="185" y="190" width="165" height="30" rx="15"/><circle cx="199" cy="205" r="4"/><text x="211" y="209.5"><tspan class="ff-n">Prioritizer</tspan></text></g>
+<g class="ff-p" style="--i:4"><rect x="10" y="230" width="165" height="30" rx="15"/><circle cx="24" cy="245" r="4"/><text x="36" y="249.5"><tspan class="ff-n">Unblocker</tspan></text></g>
+<g class="ff-p" style="--i:5"><rect x="185" y="230" width="165" height="30" rx="15"/><circle cx="199" cy="245" r="4"/><text x="211" y="249.5"><tspan class="ff-n">Gap finder</tspan></text></g>
+<g class="ff-p" style="--i:6"><rect x="10" y="270" width="165" height="30" rx="15"/><circle cx="24" cy="285" r="4"/><text x="36" y="289.5"><tspan class="ff-n">Watcher</tspan></text></g>
+<g class="ff-p" style="--i:7"><rect x="185" y="270" width="165" height="30" rx="15"/><circle cx="199" cy="285" r="4"/><text x="211" y="289.5"><tspan class="ff-n">Diagnostician</tspan></text></g>
+<g class="ff-p" style="--i:8"><rect x="10" y="310" width="165" height="30" rx="15"/><circle cx="24" cy="325" r="4"/><text x="36" y="329.5"><tspan class="ff-n">Performance</tspan></text></g>
+<g class="ff-p" style="--i:9"><rect x="185" y="310" width="165" height="30" rx="15"/><circle cx="199" cy="325" r="4"/><text x="211" y="329.5"><tspan class="ff-n">Video Maker</tspan></text></g>
+<g class="ff-p" style="--i:10"><rect x="10" y="350" width="165" height="30" rx="15"/><circle cx="24" cy="365" r="4"/><text x="36" y="369.5"><tspan class="ff-n">Briefer</tspan></text></g>
+<g class="ff-p" style="--i:11"><rect x="185" y="350" width="165" height="30" rx="15"/><circle cx="199" cy="365" r="4"/><text x="211" y="369.5"><tspan class="ff-n">Learning harvester</tspan></text></g>
+<g class="ff-p" style="--i:12"><rect x="10" y="390" width="165" height="30" rx="15"/><circle cx="24" cy="405" r="4"/><text x="36" y="409.5"><tspan class="ff-n">Books</tspan></text></g>
+<g class="ff-p" style="--i:13"><rect x="185" y="390" width="165" height="30" rx="15"/><circle cx="199" cy="405" r="4"/><text x="211" y="409.5"><tspan class="ff-n">Team desk</tspan></text></g>
+<g class="ff-p" style="--i:14"><rect x="10" y="430" width="165" height="30" rx="15"/><circle cx="24" cy="445" r="4"/><text x="36" y="449.5"><tspan class="ff-n">Ticket worker</tspan></text></g>
+<g class="ff-p" style="--i:15"><rect x="185" y="430" width="165" height="30" rx="15"/><circle cx="199" cy="445" r="4"/><text x="211" y="449.5"><tspan class="ff-n">Ticket worker</tspan></text></g>
+<g class="ff-p" style="--i:16"><rect x="10" y="470" width="165" height="30" rx="15"/><circle cx="24" cy="485" r="4"/><text x="36" y="489.5"><tspan class="ff-n">Ticket worker</tspan></text></g>
+<g class="ff-p" style="--i:17"><rect x="185" y="470" width="165" height="30" rx="15"/><circle cx="199" cy="485" r="4"/><text x="211" y="489.5"><tspan class="ff-n">Ticket worker</tspan></text></g>
+<g class="ff-p" style="--i:18"><rect x="10" y="510" width="165" height="30" rx="15"/><circle cx="24" cy="525" r="4"/><text x="36" y="529.5"><tspan class="ff-n">Ticket worker</tspan></text></g>
+<g class="ff-p" style="--i:19"><rect x="185" y="510" width="165" height="30" rx="15"/><circle cx="199" cy="525" r="4"/><text x="211" y="529.5"><tspan class="ff-n">Ticket worker</tspan></text></g>
+<g class="ff-kr" style="--i:0"><rect x="10" y="610" width="340" height="40" rx="12"/><circle class="ff-light" cx="40" cy="630" r="7"/><text x="58" y="635">Sign-up is open</text></g>
+<g class="ff-kr" style="--i:1"><rect x="10" y="656" width="340" height="40" rx="12"/><circle class="ff-light" cx="40" cy="676" r="7"/><text x="58" y="681">Each account, its own world</text></g>
+<g class="ff-kr" style="--i:2"><rect x="10" y="702" width="340" height="40" rx="12"/><circle class="ff-light" cx="40" cy="722" r="7"/><text x="58" y="727">Paying turns the plan on</text></g>
+<g class="ff-kr" style="--i:3"><rect x="10" y="748" width="340" height="40" rx="12"/><circle class="ff-light" cx="40" cy="768" r="7"/><text x="58" y="773">First wake in 10 minutes</text></g>
+<g class="ff-kr" style="--i:4"><rect x="10" y="794" width="340" height="40" rx="12"/><circle class="ff-light" cx="40" cy="814" r="7"/><text x="58" y="819">You own your workspace</text></g>
+</svg>
+        <figcaption class="fan-foot"><span>Real personas of our own team, one AI subscription each.</span> <button class="btn btn--sm ff-replay" type="button" hidden>Play it again</button></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band alt band--slide" id="voice" aria-labelledby="h-voice">
+    <div class="container proof proof--wide proof--slide">
+      <div class="say">
+        <h2 id="h-voice">One voice note in. One inbox out.</h2>
+        <p class="was">30 minutes of talk became 35 items. Only two kinds of card come back to you.</p>
+      </div>
+      <figure class="pic pic--fan">
+        <div class="fan-wrap">
+<!-- goal-tree:fan begin (tools/goal_tree.py writes this) -->
+<svg class="fan fan--wide" viewBox="0 0 1200 520" width="1200" height="520" style="--ar:2.308" role="img" aria-labelledby="fan-wide-title fan-wide-desc"><title id="fan-wide-title">One voice note fans out into many threads and back into one inbox</title><desc id="fan-wide-desc">One 30-minute voice note of 7 November 2026 became 35 items placed in the goal tree, 3 of them in two places: 10 built, each in its own thread, 3 questions only you can answer, 7 ideas kept as drafts, 6 already in the plan, 12 passed to two other teams. Everything that needs its owner comes back to one inbox, as two kinds of card: blocked on you, or done and waiting for your approval.</desc><path class="fan-line" pathLength="1" d="M188 260H212" data-s="2" style="--d:400ms"/><path class="fan-line" pathLength="1" d="M408 220.0H416Q424 220.0 424 212.0V80.0Q424 72.0 432 72.0H464" data-s="3" style="--d:850ms"/><path class="fan-line" pathLength="1" d="M408 240.0H424Q432 240.0 432 232.0V174.0Q432 166.0 440 166.0H464" data-s="3" style="--d:960ms"/><path class="fan-line" pathLength="1" d="M408 260H464" data-s="3" style="--d:1070ms"/><path class="fan-line" pathLength="1" d="M408 280.0H424Q432 280.0 432 288.0V346.0Q432 354.0 440 354.0H464" data-s="3" style="--d:1180ms"/><path class="fan-line" pathLength="1" d="M408 300.0H416Q424 300.0 424 308.0V440.0Q424 448.0 432 448.0H464" data-s="3" style="--d:1290ms"/><path class="fan-line" pathLength="1" d="M754 72.0H790Q798 72.0 798 80.0V212.0Q798 220.0 806 220.0H800" data-s="4" style="--d:1700ms"/><path class="fan-line" pathLength="1" d="M754 166.0H782Q790 166.0 790 174.0V232.0Q790 240.0 798 240.0H800" data-s="4" style="--d:1760ms"/><path class="fan-line" pathLength="1" d="M754 260H800" data-s="4" style="--d:1820ms"/><path class="fan-line" pathLength="1" d="M754 354.0H782Q790 354.0 790 346.0V288.0Q790 280.0 798 280.0H800" data-s="4" style="--d:1880ms"/><path class="fan-line" pathLength="1" d="M754 448.0H790Q798 448.0 798 440.0V308.0Q798 300.0 806 300.0H800" data-s="4" style="--d:1940ms"/><path class="fan-line" pathLength="1" d="M964 240.0H968Q976 240.0 976 232.0V126.2Q976 118.2 984 118.2H990" data-s="5" style="--d:2300ms"/><path class="fan-line" pathLength="1" d="M964 280.0H968Q976 280.0 976 288.0V341.5Q976 349.5 984 349.5H990" data-s="5" style="--d:2460ms"/><g class="fan-box " data-s="1" style="--d:0ms"><rect x="0" y="200" width="188" height="120" rx="2"/><text class="fan-name" x="16" y="230">One voice note</text><text class="fan-sub" x="16" y="254">30 minutes, 7 November</text></g><g class="fan-wave-g"><rect class="fan-wave" x="16" y="289" width="3" height="6" rx="1.5" style="--i:0"/><rect class="fan-wave" x="23" y="285" width="3" height="14" rx="1.5" style="--i:1"/><rect class="fan-wave" x="30" y="281" width="3" height="22" rx="1.5" style="--i:2"/><rect class="fan-wave" x="37" y="286" width="3" height="12" rx="1.5" style="--i:3"/><rect class="fan-wave" x="44" y="279" width="3" height="26" rx="1.5" style="--i:4"/><rect class="fan-wave" x="51" y="283" width="3" height="18" rx="1.5" style="--i:5"/><rect class="fan-wave" x="58" y="288" width="3" height="8" rx="1.5" style="--i:6"/><rect class="fan-wave" x="65" y="282" width="3" height="20" rx="1.5" style="--i:7"/><rect class="fan-wave" x="72" y="278" width="3" height="28" rx="1.5" style="--i:8"/><rect class="fan-wave" x="79" y="285" width="3" height="14" rx="1.5" style="--i:9"/><rect class="fan-wave" x="86" y="289" width="3" height="6" rx="1.5" style="--i:10"/><rect class="fan-wave" x="93" y="284" width="3" height="16" rx="1.5" style="--i:11"/><rect class="fan-wave" x="100" y="280" width="3" height="24" rx="1.5" style="--i:12"/><rect class="fan-wave" x="107" y="287" width="3" height="10" rx="1.5" style="--i:13"/><rect class="fan-wave" x="114" y="283" width="3" height="18" rx="1.5" style="--i:14"/><rect class="fan-wave" x="121" y="289" width="3" height="6" rx="1.5" style="--i:15"/></g><g class="fan-box fan-tree" data-s="2" style="--d:500ms"><rect x="212" y="200" width="196" height="120" rx="2"/><text class="fan-name" x="228" y="230">Placed in the tree</text><text class="fan-sub" x="228" y="254">35 items, each under</text></g><text class="fan-sub" x="228" y="276" data-s="2" style="--d:500ms">its own goal</text><g class="fan-group " data-s="3" style="--d:1000ms"><rect x="464" y="32" width="290" height="80" rx="2"/><text class="fan-gname" x="480" y="60">10 built, each in its own thread</text><circle class="fan-dot " cx="484" cy="84" r="4.5"/><circle class="fan-dot " cx="498" cy="84" r="4.5"/><circle class="fan-dot " cx="512" cy="84" r="4.5"/><circle class="fan-dot " cx="526" cy="84" r="4.5"/><circle class="fan-dot " cx="540" cy="84" r="4.5"/><circle class="fan-dot " cx="554" cy="84" r="4.5"/><circle class="fan-dot " cx="568" cy="84" r="4.5"/><circle class="fan-dot " cx="582" cy="84" r="4.5"/><circle class="fan-dot " cx="596" cy="84" r="4.5"/><circle class="fan-dot " cx="610" cy="84" r="4.5"/></g><g class="fan-group fan-ask" data-s="3" style="--d:1110ms"><rect x="464" y="126" width="290" height="80" rx="2"/><text class="fan-gname" x="480" y="154">3 questions only you can answer</text><circle class="fan-dot fan-ask" cx="484" cy="178" r="4.5"/><circle class="fan-dot fan-ask" cx="498" cy="178" r="4.5"/><circle class="fan-dot fan-ask" cx="512" cy="178" r="4.5"/></g><g class="fan-group " data-s="3" style="--d:1220ms"><rect x="464" y="220" width="290" height="80" rx="2"/><text class="fan-gname" x="480" y="248">7 ideas kept as drafts</text><circle class="fan-dot " cx="484" cy="272" r="4.5"/><circle class="fan-dot " cx="498" cy="272" r="4.5"/><circle class="fan-dot " cx="512" cy="272" r="4.5"/><circle class="fan-dot " cx="526" cy="272" r="4.5"/><circle class="fan-dot " cx="540" cy="272" r="4.5"/><circle class="fan-dot " cx="554" cy="272" r="4.5"/><circle class="fan-dot " cx="568" cy="272" r="4.5"/></g><g class="fan-group " data-s="3" style="--d:1330ms"><rect x="464" y="314" width="290" height="80" rx="2"/><text class="fan-gname" x="480" y="342">6 already in the plan</text><circle class="fan-dot " cx="484" cy="366" r="4.5"/><circle class="fan-dot " cx="498" cy="366" r="4.5"/><circle class="fan-dot " cx="512" cy="366" r="4.5"/><circle class="fan-dot " cx="526" cy="366" r="4.5"/><circle class="fan-dot " cx="540" cy="366" r="4.5"/><circle class="fan-dot " cx="554" cy="366" r="4.5"/></g><g class="fan-group " data-s="3" style="--d:1440ms"><rect x="464" y="408" width="290" height="80" rx="2"/><text class="fan-gname" x="480" y="436">12 passed to two other teams</text><circle class="fan-dot " cx="484" cy="460" r="4.5"/><circle class="fan-dot " cx="498" cy="460" r="4.5"/><circle class="fan-dot " cx="512" cy="460" r="4.5"/><circle class="fan-dot " cx="526" cy="460" r="4.5"/><circle class="fan-dot " cx="540" cy="460" r="4.5"/><circle class="fan-dot " cx="554" cy="460" r="4.5"/><circle class="fan-dot " cx="568" cy="460" r="4.5"/><circle class="fan-dot " cx="582" cy="460" r="4.5"/><circle class="fan-dot " cx="596" cy="460" r="4.5"/><circle class="fan-dot " cx="610" cy="460" r="4.5"/><circle class="fan-dot " cx="624" cy="460" r="4.5"/><circle class="fan-dot " cx="638" cy="460" r="4.5"/></g><g class="fan-box fan-inbox" data-s="4" style="--d:2050ms"><rect x="800" y="200" width="164" height="120" rx="2"/><text class="fan-name" x="816" y="230">One inbox</text><text class="fan-sub" x="816" y="254">only what needs you</text></g><a class="fan-card-link" href="shots/ask-e73.webp" aria-label="Blocked on you: open the real card full size"><g class="fan-box fan-kind fan-ask" data-s="5" style="--d:2400ms"><rect x="990" y="40" width="210" height="156" rx="2"/><text class="fan-name" x="1002" y="66">Blocked on you</text><text class="fan-sub" x="1002" y="87">Pay $8 to verify our X account</text><clipPath id="fan-wide-clip0"><rect x="998" y="100" width="194" height="88"/></clipPath><rect class="fan-paper" x="998" y="100" width="194" height="88"/><image href="shots/ask-e73.webp" x="998" y="100" width="194" height="88" clip-path="url(#fan-wide-clip0)" preserveAspectRatio="xMidYMin meet"/></g></a><a class="fan-card-link" href="shots/review-card.webp" aria-label="Done, for your approval: open the real card full size"><g class="fan-box fan-kind " data-s="5" style="--d:2560ms"><rect x="990" y="220" width="210" height="259" rx="2"/><text class="fan-name" x="1002" y="246">Done, for your approval</text><text class="fan-sub" x="1002" y="267">Daily numbers on the home page</text><clipPath id="fan-wide-clip1"><rect x="998" y="280" width="194" height="191"/></clipPath><rect class="fan-paper" x="998" y="280" width="194" height="191"/><image href="shots/review-card.webp" x="998" y="280" width="194" height="191" clip-path="url(#fan-wide-clip1)" preserveAspectRatio="xMidYMin meet"/></g></a></svg>
+<svg class="fan fan--phone" viewBox="0 0 360 638" width="360" height="638" style="--ar:0.564" role="img" aria-labelledby="fan-phone-title fan-phone-desc"><title id="fan-phone-title">One voice note fans out into many threads and back into one inbox</title><desc id="fan-phone-desc">One 30-minute voice note of 7 November 2026 became 35 items placed in the goal tree, 3 of them in two places: 10 built, each in its own thread, 3 questions only you can answer, 7 ideas kept as drafts, 6 already in the plan, 12 passed to two other teams. Everything that needs its owner comes back to one inbox, as two kinds of card: blocked on you, or done and waiting for your approval.</desc><path class="fan-line" pathLength="1" d="M166 36H194" data-s="2" style="--d:400ms"/><path class="fan-line" pathLength="1" d="M277 72V84Q277 88 273 88H16Q8 88 8 96V324" data-s="3" style="--d:850ms"/><path class="fan-line" pathLength="1" d="M8 116Q8 122 14 122H24" data-s="3" style="--d:950ms"/><path class="fan-line" pathLength="1" d="M8 168Q8 174 14 174H24" data-s="3" style="--d:1060ms"/><path class="fan-line" pathLength="1" d="M8 220Q8 226 14 226H24" data-s="3" style="--d:1170ms"/><path class="fan-line" pathLength="1" d="M8 272Q8 278 14 278H24" data-s="3" style="--d:1280ms"/><path class="fan-line" pathLength="1" d="M8 324Q8 330 14 330H24" data-s="3" style="--d:1390ms"/><path class="fan-line" pathLength="1" d="M192 352V380" data-s="4" style="--d:1800ms"/><path class="fan-line" pathLength="1" d="M86 444V468" data-s="5" style="--d:2300ms"/><path class="fan-line" pathLength="1" d="M274 444V468" data-s="5" style="--d:2460ms"/><g class="fan-box " data-s="1" style="--d:0ms"><rect x="0" y="0" width="166" height="72" rx="2"/><text class="fan-name" x="16" y="30">One voice note</text><text class="fan-sub" x="16" y="54">30 minutes</text></g><g class="fan-box fan-tree" data-s="2" style="--d:500ms"><rect x="194" y="0" width="166" height="72" rx="2"/><text class="fan-name" x="210" y="30">In the tree</text><text class="fan-sub" x="210" y="54">35 items</text></g><g class="fan-group " data-s="3" style="--d:1000ms"><rect x="24" y="100" width="336" height="44" rx="2"/><text class="fan-count" x="40" y="130">10</text><text class="fan-gname" x="80" y="128">built in their own threads</text></g><g class="fan-group fan-ask" data-s="3" style="--d:1110ms"><rect x="24" y="152" width="336" height="44" rx="2"/><text class="fan-count" x="40" y="182">3</text><text class="fan-gname" x="80" y="180">questions only you can answer</text></g><g class="fan-group " data-s="3" style="--d:1220ms"><rect x="24" y="204" width="336" height="44" rx="2"/><text class="fan-count" x="40" y="234">7</text><text class="fan-gname" x="80" y="232">ideas kept as drafts</text></g><g class="fan-group " data-s="3" style="--d:1330ms"><rect x="24" y="256" width="336" height="44" rx="2"/><text class="fan-count" x="40" y="286">6</text><text class="fan-gname" x="80" y="284">already in the plan</text></g><g class="fan-group " data-s="3" style="--d:1440ms"><rect x="24" y="308" width="336" height="44" rx="2"/><text class="fan-count" x="40" y="338">12</text><text class="fan-gname" x="80" y="336">passed to two other teams</text></g><g class="fan-box fan-inbox" data-s="4" style="--d:2050ms"><rect x="0" y="380" width="360" height="64" rx="2"/><text class="fan-name" x="16" y="410">One inbox</text><text class="fan-sub" x="16" y="434">only what needs you</text></g><a class="fan-card-link" href="shots/ask-e73.webp" aria-label="Blocked on you: open the real card full size"><g class="fan-box fan-kind fan-ask" data-s="5" style="--d:2400ms"><rect x="0" y="468" width="172" height="168" rx="2"/><text class="fan-name" x="12" y="494">Blocked on you</text><clipPath id="fan-phone-clip0"><rect x="8" y="506" width="156" height="71"/></clipPath><rect class="fan-paper" x="8" y="506" width="156" height="71"/><image href="shots/ask-e73.webp" x="8" y="506" width="156" height="71" clip-path="url(#fan-phone-clip0)" preserveAspectRatio="xMidYMin meet"/></g></a><a class="fan-card-link" href="shots/review-card.webp" aria-label="Done for review: open the real card full size"><g class="fan-box fan-kind " data-s="5" style="--d:2560ms"><rect x="188" y="468" width="172" height="168" rx="2"/><text class="fan-name" x="200" y="494">Done for review</text><clipPath id="fan-phone-clip1"><rect x="196" y="506" width="156" height="122"/></clipPath><rect class="fan-paper" x="196" y="506" width="156" height="122"/><image href="shots/review-card.webp" x="196" y="506" width="156" height="154" clip-path="url(#fan-phone-clip1)" preserveAspectRatio="xMidYMin meet"/></g></a></svg>
+<!-- goal-tree:fan end -->
+        </div>
+        <figcaption class="fan-foot"><span>A real voice note, 7 November 2026.<span class="hide-s"> Open a card to see it full size.</span></span> <button class="btn btn--sm fan-replay" type="button" hidden>Play it again</button></figcaption>
+      </figure>
+      <figure class="inline-shot dark-shot"><picture><source media="(max-width: 560px)" srcset="shots/inbox-phone-v2611.webp" width="780" height="1688"><img src="shots/inbox-v2611.webp" width="1200" height="900" loading="lazy" alt="The inbox: one card for one topic, with where it came from, the team's recommendation and an answer button for each choice."></picture><figcaption>The real app: the card that comes back to you, with one button per answer.</figcaption></figure>
+    </div>
+  </section>
+
+
+  <!-- agent_team E97-S36: his chat voice note vn_b1eeb5e8 (25 Nov 11:57Z): "this is like a smart inbox ... broken down into
+       categories ... even within there, they are actually sorted by priority ... it doesn't matter if it arrived yesterday,
+       if it's the most urgent, it will still show up first." A drawing with example cards; the sections are the live inbox's. -->
+  <section class="band sinbox" id="smart-inbox" aria-labelledby="h-smart-inbox">
+    <div class="container">
+      <div class="si-say">
+        <h2 id="h-smart-inbox">Eighty cards in your inbox. The one that matters is on top.</h2>
+        <p class="lead">Email sorts by time. Your EpicTeam inbox holds what your agents need from you: decisions, answers and finished work to check. It sorts them by what matters to you, so an older card on your top objective sits above a newer card on your fourth.</p>
+      </div>
+      <!-- agent_team E97-S43: "we need to show the inbox, the real-life inbox" (vn_12365d18): the live inbox, read only, 26 Nov, every section folded so no card's words show -->
+      <figure class="inline-shot dark-shot si-real"><picture><source media="(max-width: 560px)" srcset="shots/inbox-real-phone-2611.webp" width="780" height="1653"><img src="shots/inbox-real-2611.webp" width="1200" height="922" loading="lazy" alt="The real EpicTeam inbox on 26 November: Urgent 3, Blocked on you 6, Decisions waiting on you 26, Goals to set 5, Done and waiting for your review 41, Ideas and digests 27, then Everything else and Snoozed reviews."></picture><figcaption>The real inbox this morning, each section folded: urgent first, then by kind.</figcaption></figure>
+      <figure class="si-fig" aria-label="80 asks in arrival order become an inbox sorted by kind, urgent first, then by your objectives">
+        <div class="si-col si-in"><p class="si-h">As they arrive</p><ol class="si-list"><li><span class="si-t">09:41</span><span class="si-n">Check the new waitlist page</span><span></span><span class="si-o" title="Your objective 3">3</span></li><li><span class="si-t">09:12</span><span class="si-n">Pick the beta date</span><span class=si-u>Urgent</span><span class="si-o" title="Your objective 1">1</span></li><li><span class="si-t">08:30</span><span class="si-n">Answer: which bank?</span><span></span><span class="si-o" title="Your objective 4">4</span></li><li><span class="si-t">08:05</span><span class="si-n">Answer: which country first?</span><span></span><span class="si-o" title="Your objective 1">1</span></li><li><span class="si-t">Yesterday</span><span class="si-n">Pick a logo</span><span></span><span class="si-o" title="Your objective 2">2</span></li><li><span class="si-t">Yesterday</span><span class="si-n">Send the beta email?</span><span></span><span class="si-o" title="Your objective 1">1</span></li><li class="si-more">+ 74 more, newest on top</li></ol></div>
+        <div class="si-arrow" aria-hidden="true"><svg viewBox="0 0 56 24"><path d="M2 12H50M40 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="si-col si-out"><p class="si-h">In your inbox</p><div class="si-sec si-urgent"><p class="si-sh">Urgent <b>1</b></p><ol class="si-list"><li><span class="si-n">Pick the beta date</span><span class=si-u>Urgent</span><span class="si-o" title="Your objective 1">1</span></li></ol></div><div class="si-sec "><p class="si-sh">Blocked on you <b>2</b></p><ol class="si-list"><li><span class="si-n">Answer: which country first?</span><span class="si-o" title="Your objective 1">1</span></li><li><span class="si-n">Answer: which bank?</span><span class="si-o" title="Your objective 4">4</span></li></ol></div><div class="si-sec "><p class="si-sh">Decisions waiting on you <b>2</b></p><ol class="si-list"><li><span class="si-n">Send the beta email?</span><span class="si-o" title="Your objective 1">1</span></li><li><span class="si-n">Pick a logo</span><span class="si-o" title="Your objective 2">2</span></li></ol></div><div class="si-sec "><p class="si-sh">Done, waiting for your review <b>75</b></p><ol class="si-list"><li><span class="si-n">Check the new waitlist page</span><span class="si-o" title="Your objective 3">3</span></li><li class="si-more">+ 74 more, folded</li></ol></div></div>
+        <p class="si-key">Your objectives, in your order: <span><span class="si-o" title="Your objective 1">1</span> Launch the beta</span><span><span class="si-o" title="Your objective 2">2</span> Refresh the brand</span><span><span class="si-o" title="Your objective 3">3</span> Grow the waitlist</span><span><span class="si-o" title="Your objective 4">4</span> Open the company</span></p>
+      </figure>
+      <ol class="si-how"><li><h3>Urgent goes first</h3><p>Anything marked urgent, or that you asked for again, gets its own section at the very top.</p></li><li><h3>Then split by kind</h3><p>Blocked on you, decisions to make, finished work to check. Each kind folds, so you open one at a time.</p></li><li><h3>Then your order</h3><p>Inside each kind, cards follow the order you gave your objectives. Move an objective up and its cards move up with it.</p></li></ol>
+      <p class="si-cap">A drawing of the inbox with example cards. The sections and their order are the real app&#x27;s.</p>
+    </div>
+  </section>
+
+  <!-- agent_team E43-S11 round 2. Jordi on round 1's navy steps (2026-11-10): "I dislike this design very much, I thought we
+       had moved on from it". So this section stands on paper (paper-deck, the shared paper brand) and plays the whole-loop
+       scenes he agreed one by one on E84-A2 ("yes, I love this diagram... it's on the money"): the zoom-out view he asked for
+       there, then the seven stops. loop/scenes.js is a copy of agent_team docs/proposals/e84-s12-whole-loop-video; the two
+       phone screens in it are real, taken read-only by E84-S12. Since E43-S13 the rest of the page is on paper too. -->
+  <section class="loopp" id="flow" aria-labelledby="h-flow">
+    <link rel="stylesheet" href="loop/loop.css">
+    <div class="loopp-in">
+      <div class="loopp-say">
+        <p class="loopp-num">The wheel</p>
+        <h2 id="h-flow">An organization that turns like a wheel.</h2>
+        <p class="loopp-lede">One objective and the whole machine that moves it, until every key result is green.</p>
+        <blockquote><p>&ldquo;It&rsquo;s pure voice. You talk your mind and it turns into a ticketing system. It gets things executed.&rdquo;</p><footer>From the voice note that asked for this section, 9 November 2026.</footer></blockquote>
+      </div>
+      <ol class="loopp-steps" aria-label="The loop, step by step">
+          <li><button type="button" data-s="machine"><span class="n"></span><span>Zoom out: one machine</span></button></li>
+          <li><button type="button" data-s="say"><span class="n">1</span><span>I say it<span class=me>on my phone</span></span></button></li>
+          <li><button type="button" data-s="keep"><span class="n">2</span><span>Zenod keeps it</span></button></li>
+          <li><button type="button" data-s="hear"><span class="n">3</span><span>My team hears it</span></button></li>
+          <li><button type="button" data-s="tickets"><span class="n">4</span><span>The desk writes tickets</span></button></li>
+          <li><button type="button" data-s="work"><span class="n">5</span><span>Agents work</span></button></li>
+          <li><button type="button" data-s="ready"><span class="n">6</span><span>WhatsApp: ready<span class=me>on my phone</span></span></button></li>
+          <li><button type="button" data-s="unblock"><span class="n">7</span><span>One tap to unblock<span class=me>on my phone</span></span></button></li>
+      </ol>
+      <figure class="loopp-stage">
+        <div class="loopp-scene"></div>
+        <figcaption class="loopp-cap"><p><b>Unstructured ideas in. Delivered work out.</b><span>Zoom out from the wheel and it is one machine.</span></p><button type="button" class="loopp-play" hidden>Pause</button></figcaption>
+        <div class="loopp-bar" aria-hidden="true"><i></i></div>
+      </figure>
+    </div>
+    <script src="loop/paper.js" defer></script>
+    <script src="loop/scenes.js" defer></script>
+    <script src="loop/loop.js" defer></script>
+  </section>
+
+  <section class="band alt" id="cycles" aria-labelledby="h-cycles">
+    <div class="container proof proof--wide">
+      <div class="say">
+        <h2 id="h-cycles">Three life cycles run the whole team.</h2>
+        <p class="was">Every request, every agent and every persona goes round the same loop. That is why nothing gets lost and nothing drifts from your objective.</p>
+      </div>
+      <figure class="pic cy-fig">
+<svg class="cy cy--wide" viewBox="0 0 1200 360" role="img" aria-labelledby="cyw-t"><title id="cyw-t">Three life cycles. Life of a ticket: You say it voice, chat or card, then One ticket per request, then Under a key result, then A worker builds it, then A card in your inbox, then round again. Life of an agent: Wakes with the map, then Reads where we are, first, then Your newest word wins, then Does the work, then Writes where we are, last, then round again. Life of a persona: Joins switched off, then You switch it on, then Wakes on its schedule, then Logs real outcomes, then Kept or switched off, then round again.</title><circle class="cy-ring" cx="200" cy="190" r="84"/><text class="cy-c1" x="200" y="192" text-anchor="middle">Ticket</text><text class="cy-c2" x="200" y="216" text-anchor="middle">LIFE CYCLE</text><g class="cy-node" style="--i:0"><circle cx="200.0" cy="106.0" r="7"/><text x="200.0" y="66.0" text-anchor="middle"><tspan class="cy-n">You say it</tspan><tspan class="cy-s" x="200.0" dy="17">voice, chat or card</tspan></text></g><g class="cy-node" style="--i:1"><circle cx="279.9" cy="164.0" r="7"/><text x="295.9" y="158.0" text-anchor="start"><tspan class="cy-n">One ticket</tspan><tspan class="cy-s" x="295.9" dy="17">per request</tspan></text></g><g class="cy-node" style="--i:2"><circle cx="249.4" cy="258.0" r="7"/><text x="265.4" y="272.0" text-anchor="start"><tspan class="cy-n">Under a</tspan><tspan class="cy-s" x="265.4" dy="17">key result</tspan></text></g><g class="cy-node" style="--i:3"><circle cx="150.6" cy="258.0" r="7"/><text x="134.6" y="272.0" text-anchor="end"><tspan class="cy-n">A worker</tspan><tspan class="cy-s" x="134.6" dy="17">builds it</tspan></text></g><g class="cy-node" style="--i:4"><circle cx="120.1" cy="164.0" r="7"/><text x="104.1" y="158.0" text-anchor="end"><tspan class="cy-n">A card</tspan><tspan class="cy-s" x="104.1" dy="17">in your inbox</tspan></text></g><g class="cy-run" style="transform-origin:200px 190px"><circle cx="200" cy="106" r="5"/></g><circle class="cy-ring" cx="600" cy="190" r="84"/><text class="cy-c1" x="600" y="192" text-anchor="middle">Agent</text><text class="cy-c2" x="600" y="216" text-anchor="middle">LIFE CYCLE</text><g class="cy-node" style="--i:0"><circle cx="600.0" cy="106.0" r="7"/><text x="600.0" y="66.0" text-anchor="middle"><tspan class="cy-n">Wakes</tspan><tspan class="cy-s" x="600.0" dy="17">with the map</tspan></text></g><g class="cy-node" style="--i:1"><circle cx="679.9" cy="164.0" r="7"/><text x="695.9" y="158.0" text-anchor="start"><tspan class="cy-n">Reads where</tspan><tspan class="cy-s" x="695.9" dy="17">we are, first</tspan></text></g><g class="cy-node" style="--i:2"><circle cx="649.4" cy="258.0" r="7"/><text x="665.4" y="272.0" text-anchor="start"><tspan class="cy-n">Your newest</tspan><tspan class="cy-s" x="665.4" dy="17">word wins</tspan></text></g><g class="cy-node" style="--i:3"><circle cx="550.6" cy="258.0" r="7"/><text x="534.6" y="272.0" text-anchor="end"><tspan class="cy-n">Does</tspan><tspan class="cy-s" x="534.6" dy="17">the work</tspan></text></g><g class="cy-node" style="--i:4"><circle cx="520.1" cy="164.0" r="7"/><text x="504.1" y="158.0" text-anchor="end"><tspan class="cy-n">Writes where</tspan><tspan class="cy-s" x="504.1" dy="17">we are, last</tspan></text></g><g class="cy-run" style="transform-origin:600px 190px"><circle cx="600" cy="106" r="5"/></g><circle class="cy-ring" cx="1000" cy="190" r="84"/><text class="cy-c1" x="1000" y="192" text-anchor="middle">Persona</text><text class="cy-c2" x="1000" y="216" text-anchor="middle">LIFE CYCLE</text><g class="cy-node" style="--i:0"><circle cx="1000.0" cy="106.0" r="7"/><text x="1000.0" y="66.0" text-anchor="middle"><tspan class="cy-n">Joins</tspan><tspan class="cy-s" x="1000.0" dy="17">switched off</tspan></text></g><g class="cy-node" style="--i:1"><circle cx="1079.9" cy="164.0" r="7"/><text x="1095.9" y="158.0" text-anchor="start"><tspan class="cy-n">You switch</tspan><tspan class="cy-s" x="1095.9" dy="17">it on</tspan></text></g><g class="cy-node" style="--i:2"><circle cx="1049.4" cy="258.0" r="7"/><text x="1065.4" y="272.0" text-anchor="start"><tspan class="cy-n">Wakes on</tspan><tspan class="cy-s" x="1065.4" dy="17">its schedule</tspan></text></g><g class="cy-node" style="--i:3"><circle cx="950.6" cy="258.0" r="7"/><text x="934.6" y="272.0" text-anchor="end"><tspan class="cy-n">Logs real</tspan><tspan class="cy-s" x="934.6" dy="17">outcomes</tspan></text></g><g class="cy-node" style="--i:4"><circle cx="920.1" cy="164.0" r="7"/><text x="904.1" y="158.0" text-anchor="end"><tspan class="cy-n">Kept or</tspan><tspan class="cy-s" x="904.1" dy="17">switched off</tspan></text></g><g class="cy-run" style="transform-origin:1000px 190px"><circle cx="1000" cy="106" r="5"/></g></svg>
+      <div class="cy-phones"><div><svg class="cy cy--phone" viewBox="-12 34 424 300" role="img" aria-labelledby="cyp-ticket-t"><title id="cyp-ticket-t">Life of a ticket: You say it voice, chat or card, then One ticket per request, then Under a key result, then A worker builds it, then A card in your inbox, then round again.</title><circle class="cy-ring" cx="200" cy="190" r="84"/><text class="cy-c1" x="200" y="192" text-anchor="middle">Ticket</text><text class="cy-c2" x="200" y="216" text-anchor="middle">LIFE CYCLE</text><g class="cy-node" style="--i:0"><circle cx="200.0" cy="106.0" r="7"/><text x="200.0" y="66.0" text-anchor="middle"><tspan class="cy-n">You say it</tspan><tspan class="cy-s" x="200.0" dy="17">voice, chat or card</tspan></text></g><g class="cy-node" style="--i:1"><circle cx="279.9" cy="164.0" r="7"/><text x="295.9" y="158.0" text-anchor="start"><tspan class="cy-n">One ticket</tspan><tspan class="cy-s" x="295.9" dy="17">per request</tspan></text></g><g class="cy-node" style="--i:2"><circle cx="249.4" cy="258.0" r="7"/><text x="265.4" y="272.0" text-anchor="start"><tspan class="cy-n">Under a</tspan><tspan class="cy-s" x="265.4" dy="17">key result</tspan></text></g><g class="cy-node" style="--i:3"><circle cx="150.6" cy="258.0" r="7"/><text x="134.6" y="272.0" text-anchor="end"><tspan class="cy-n">A worker</tspan><tspan class="cy-s" x="134.6" dy="17">builds it</tspan></text></g><g class="cy-node" style="--i:4"><circle cx="120.1" cy="164.0" r="7"/><text x="104.1" y="158.0" text-anchor="end"><tspan class="cy-n">A card</tspan><tspan class="cy-s" x="104.1" dy="17">in your inbox</tspan></text></g><g class="cy-run" style="transform-origin:200px 190px"><circle cx="200" cy="106" r="5"/></g></svg><p><b>Life of a ticket</b> Nothing you say gets lost: it can only end in your inbox.</p></div><div><svg class="cy cy--phone" viewBox="-12 34 424 300" role="img" aria-labelledby="cyp-agent-t"><title id="cyp-agent-t">Life of an agent: Wakes with the map, then Reads where we are, first, then Your newest word wins, then Does the work, then Writes where we are, last, then round again.</title><circle class="cy-ring" cx="200" cy="190" r="84"/><text class="cy-c1" x="200" y="192" text-anchor="middle">Agent</text><text class="cy-c2" x="200" y="216" text-anchor="middle">LIFE CYCLE</text><g class="cy-node" style="--i:0"><circle cx="200.0" cy="106.0" r="7"/><text x="200.0" y="66.0" text-anchor="middle"><tspan class="cy-n">Wakes</tspan><tspan class="cy-s" x="200.0" dy="17">with the map</tspan></text></g><g class="cy-node" style="--i:1"><circle cx="279.9" cy="164.0" r="7"/><text x="295.9" y="158.0" text-anchor="start"><tspan class="cy-n">Reads where</tspan><tspan class="cy-s" x="295.9" dy="17">we are, first</tspan></text></g><g class="cy-node" style="--i:2"><circle cx="249.4" cy="258.0" r="7"/><text x="265.4" y="272.0" text-anchor="start"><tspan class="cy-n">Your newest</tspan><tspan class="cy-s" x="265.4" dy="17">word wins</tspan></text></g><g class="cy-node" style="--i:3"><circle cx="150.6" cy="258.0" r="7"/><text x="134.6" y="272.0" text-anchor="end"><tspan class="cy-n">Does</tspan><tspan class="cy-s" x="134.6" dy="17">the work</tspan></text></g><g class="cy-node" style="--i:4"><circle cx="120.1" cy="164.0" r="7"/><text x="104.1" y="158.0" text-anchor="end"><tspan class="cy-n">Writes where</tspan><tspan class="cy-s" x="104.1" dy="17">we are, last</tspan></text></g><g class="cy-run" style="transform-origin:200px 190px"><circle cx="200" cy="106" r="5"/></g></svg><p><b>Life of an agent</b> Every agent reads where things stand first and writes it back last.</p></div><div><svg class="cy cy--phone" viewBox="-12 34 424 300" role="img" aria-labelledby="cyp-persona-t"><title id="cyp-persona-t">Life of a persona: Joins switched off, then You switch it on, then Wakes on its schedule, then Logs real outcomes, then Kept or switched off, then round again.</title><circle class="cy-ring" cx="200" cy="190" r="84"/><text class="cy-c1" x="200" y="192" text-anchor="middle">Persona</text><text class="cy-c2" x="200" y="216" text-anchor="middle">LIFE CYCLE</text><g class="cy-node" style="--i:0"><circle cx="200.0" cy="106.0" r="7"/><text x="200.0" y="66.0" text-anchor="middle"><tspan class="cy-n">Joins</tspan><tspan class="cy-s" x="200.0" dy="17">switched off</tspan></text></g><g class="cy-node" style="--i:1"><circle cx="279.9" cy="164.0" r="7"/><text x="295.9" y="158.0" text-anchor="start"><tspan class="cy-n">You switch</tspan><tspan class="cy-s" x="295.9" dy="17">it on</tspan></text></g><g class="cy-node" style="--i:2"><circle cx="249.4" cy="258.0" r="7"/><text x="265.4" y="272.0" text-anchor="start"><tspan class="cy-n">Wakes on</tspan><tspan class="cy-s" x="265.4" dy="17">its schedule</tspan></text></g><g class="cy-node" style="--i:3"><circle cx="150.6" cy="258.0" r="7"/><text x="134.6" y="272.0" text-anchor="end"><tspan class="cy-n">Logs real</tspan><tspan class="cy-s" x="134.6" dy="17">outcomes</tspan></text></g><g class="cy-node" style="--i:4"><circle cx="120.1" cy="164.0" r="7"/><text x="104.1" y="158.0" text-anchor="end"><tspan class="cy-n">Kept or</tspan><tspan class="cy-s" x="104.1" dy="17">switched off</tspan></text></g><g class="cy-run" style="transform-origin:200px 190px"><circle cx="200" cy="106" r="5"/></g></svg><p><b>Life of a persona</b> A persona keeps its seat by the outcomes it logs.</p></div></div>
+      <ul class="cy-caps"><li><b>Life of a ticket</b> Nothing you say gets lost: it can only end in your inbox.</li><li><b>Life of an agent</b> Every agent reads where things stand first and writes it back last.</li><li><b>Life of a persona</b> A persona keeps its seat by the outcomes it logs.</li></ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band dark" id="screens" aria-labelledby="h-screens">
+    <div class="container">
+      <h2 id="h-screens">More of the real app, today.</h2>
+      <div class="screens">
+        <figure><picture><source media="(max-width: 560px)" srcset="shots/search-phone-v2611.webp" width="780" height="1688"><img src="shots/search-v2611.webp" width="1200" height="900" loading="lazy" alt="Search: one word finds every objective, key result and ticket, each with where it stands."></picture><figcaption>Find any objective, result or ticket</figcaption></figure>
+        <figure><picture><source media="(max-width: 560px)" srcset="shots/seats-phone-v2611.webp" width="780" height="1688"><img src="shots/seats-v2611.webp" width="1200" height="900" loading="lazy" alt="Seats: 16 AI subscriptions in one pool, how many are working now, and each seat's 5-hour, weekly and credit usage."></picture><figcaption>16 subscriptions, one pool</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band all-band" id="all" aria-label="Everything it does">
+    <details class="all-features"><summary class="container">Everything it does</summary>
+  <!-- features:team begin (tools/feature_list.py writes this) -->
+  <section class="band" id="main" aria-labelledby="h-main">
+    <div class="container nice">
+      <div class="say">
+        <h2 id="h-main">What it does.</h2>
+      </div>
+      <ul class="nice-list">
+        <li><h3>Every site counts its own visitors</h3><p>Each of your sites shows its daily visits and sign-ups on its own row, named and linked, with test visits kept apart.</p></li>
+        <li><h3>Steps you do by hand come as one page.</h3><p>When only you can do something, you get one page of steps. Tick Done or Stuck on each, add a note, and the waiting work starts.</p></li>
+        <li><h3>Open EpicTeam at cloud.epicteam.app</h3><p>EpicTeam answers on its own address from anywhere, in its own look, and asks for a login before anything else. Old app.epicteam.app links still land there.</p></li>
+        <li><h3>Sign up or sign in with Google or GitHub</h3><p>Press Continue with Google or Continue with GitHub on EpicTeam or EpicSocial. A new account gets its own world, an existing one signs straight in.</p></li>
+        <li><h3>The team emails you. Your reply finds its ticket.</h3><p>The team writes to you from its own mailbox about one task, with its code in the subject. Reply from any mail app and your words land on that task by themselves.</p></li>
+        <li><h3>Your agents send from their own addresses</h3><p>The team mails from dm@epicteam.app and hello@epicsocial.app, and mail to those addresses reaches you. No paid mailboxes and no clicks per address.</p></li>
+        <li><h3>Your AI subscription, our console</h3><p>EpicTeam is 49 euros a month for the console. Your team runs on your own AI seats, vault, repo and cloud, all in your name. You bring the server and the AI; there is one price and no tiers.</p></li>
+        <li><h3>Projects, not milestones.</h3><p>The screens say project wherever they used to say milestone, so each project reads as the thing you are building.</p></li>
+        <li><h3>Your goals as a scorecard.</h3><p>Each pursuit you care about shows as one row with its deck, kit and value proposition one click away, and a mark for moving or stalled when nothing changed in three days.</p></li>
+        <li><h3>One-time jobs, followed to done.</h3><p>A job that belongs to none of your goals, like a letter about a dispute, still runs from your voice note to a card you answer, and shows on the One-offs page in the side menu until it is done.</p></li>
+        <li><h3>What every teammate got done, one line each.</h3><p>Each teammate ends its shift by logging every real outcome, delivered, a learning added, two merged, on one Outcomes page you filter by day, teammate, product or task. Each teammate is held to its own plain line of what counts, shown beside its name, and a line that only says it checked or started something is turned away. Two teammates never start the same task: the second is turned away and every task shows who holds it.</p></li>
+        <li><h3>Priority mode.</h3><p>One action asks every running session to save its place and stop, runs only the one or two tickets you name, then wakes the others where they left off.</p></li>
+        <li><h3>Your marketing team asks your build team</h3><p>When a campaign needs something built, EpicSocial writes one request to your inbox. On your yes it goes to EpicTeam's desk, which builds it and reports back.</p></li>
+        <li><h3>See the engine your team runs on</h3><p>The EpicSpine home page draws the five kinds of node in the middle of every team, from your words to your card, and what each product hangs off them.</p></li>
+        <li><h3>Your whole company on one map</h3><p>Every product you run, each goal drawn as a wheel under it: its key results in colour, reds, ambers and greens each kept together, its work in flight and who works it, kept current by itself.</p></li>
+        <li><h3>What it is most worth it for, ranked</h3><p>The eight things EpicTeam is most valuable for, ranked by what each saves or wins you, kept current as features ship.</p></li>
+        <li><h3>Sign up with just an email, and reset a forgotten password</h3><p>Type your email and a password, press the link in the mail and your own world opens. Forgot it? A one-time link sets a new one.</p></li>
+        <li><h3>What has a deadline comes first.</h3><p>A task with a deadline sits at the top of its inbox section, with the time left counting down, and turns red once it is overdue.</p></li>
+        <li><h3>When what you waited for is ready, you hear about it.</h3><p>Anything you asked for, marked urgent or gave a deadline goes to the top of its own inbox section, which opens by itself, marked Ready for you with where it is and one button to open it, and a WhatsApp or mail tells you once.</p></li>
+        <li><h3>Your workspace opens on one objective: Get set up</h3><p>A new account's workspace opens on one objective, Get set up, with five key results and a light on each: connect GitHub, create a goal, attach a persona, run it, and, if you want it, connect MCP for WhatsApp. The chat beside it works to turn them green. A second workspace you make from your account starts empty, for the objectives you choose.</p></li>
+        <li><h3>Connect GitHub and pick your repo</h3><p>Press Connect GitHub on Home or under Settings, Connections, and say yes on GitHub's page. Then pick the repo your team works in. A repo that already holds your workspace opens with its goals and key results as they are. Or make a new private repo in your account and your workspace moves into it.</p></li>
+        <li><h3>Every goal keeps its shortlists</h3><p>Each goal has a Trackers tab: small tables with names, a status and notes, like the influencers you mean to invite. Some come with every goal, empty until your team fills them, and your team asks you before adding a new one. Press a column to sort it, each status shows in colour, and the people proposed for the first message sit on top under the exact messages they would get.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band" id="talk" aria-labelledby="h-talk">
+    <div class="container nice">
+      <div class="say">
+        <h2 id="h-talk">Talk to your team, by voice or chat.</h2>
+        <p class="was">Speak when it is easier than typing. The team hears every word, once.</p>
+      </div>
+      <ul class="nice-list">
+        <li><h3>Call your team</h3><p>Press Call and talk. A voice line answers, passes the work on, and the whole call lands in Chat with what it cost.</p></li>
+        <li><h3>It listens while you think aloud</h3><p>While you talk the voice says a word or two and waits. It answers when you say you are done, warmly and at once.</p></li>
+        <li><h3>A call picks up where you left off</h3><p>The voice remembers the last day of chat and calls, and knows your goals in their order.</p></li>
+        <li><h3>Chat and Call on every goal</h3><p>Each goal on your home page has its own Chat and Call, with a voice that knows that goal.</p></li>
+        <li><h3>Calls never run on for nothing</h3><p>After a minute of silence the call warns you and hangs up, or ends when you say goodbye, with the transcript and cost kept.</p></li>
+        <li><h3>A locked phone keeps the call and the note</h3><p>Calls and voice notes keep going when the screen locks, with big buttons that are easy to hit outdoors.</p></li>
+        <li><h3>A voice note follows you around</h3><p>Keep recording while you move between pages. A small pill takes you back, the mic is ready at once and a phone call never loses the note.</p></li>
+        <li><h3>Every voice note lands in your memory</h3><p>Notes from Chat and WhatsApp are kept once in shared memory, where every agent can find them.</p></li>
+        <li><h3>One note, every part handled</h3><p>Answer one card by voice and anything else your words touch reaches the rest of the team too.</p></li>
+        <li><h3>Replies read aloud only when you ask</h3><p>Nothing plays by itself. Press Play for a calm voice, and stop it whenever you like.</p></li>
+        <li><h3>Send screenshots and files in Chat</h3><p>Attach or paste images and files, several at once from the phone's photo picker or the file dialog, and the team sees them with your message.</p></li>
+        <li><h3>Chat opens in under a second</h3><p>The latest messages show at once and older ones load as you scroll.</p></li>
+        <li><h3>Chat is one tap away</h3><p>A Chat icon sits in the top bar on every page, laid out for the phone, with tables shown as tables.</p></li>
+        <li><h3>Your red line sits on top</h3><p>The team reads your recent voice notes, proposes the one thing that moves you forward most, and keeps what blocks it at the top of your inbox once you agree.</p></li>
+        <li><h3>A voice note from any page</h3><p>Tap the microphone in the top bar to send your team a voice note without leaving the page you are on.</p></li>
+        <li><h3>Talk once, both desks hear it</h3><p>Say it to either desk, and the part meant for the other desk reaches it at once, in your own words.</p></li>
+        <li><h3>One report a day from your desk.</h3><p>Every evening your desks send one WhatsApp and one email together: what each got done, the numbers that moved, and the one thing each needs from you.</p></li>
+        <li><h3>Your morning briefing on WhatsApp at 6:00.</h3><p>Every morning at 6:00 your time one WhatsApp brings what to start with, what went out yesterday and what goes out today, with four pictures: your objectives, the team's last day, each channel's week and the campaign plan. A briefing that does not arrive alerts you in 15 minutes. The last briefings' pictures also wait on Home under the Briefing button, earlier ones one tap away.</p></li>
+        <li><h3>A strategist for each big project</h3><p>Three times a week a strategist reads all the open work of one project and its numbers, names what you are really after, says what moves it and what is busywork, and brings you a few recommendations with why.</p></li>
+        <li><h3>Speak once on a card, both desks hear</h3><p>A voice note you leave on a card that also speaks to your other team reaches that desk once, and you get one line saying so.</p></li>
+        <li><h3>Say it twice and the team checks it is live</h3><p>When you ask for the same thing twice, by voice or typed in the chat, the team opens the live screen on a phone and a laptop and checks it against your words. If it is not there, you get one red message saying what is missing. A typed message can also mark a card stale, not only a voice note.</p></li>
+        <li><h3>Point back and the desk finds what you mean</h3><p>When your note points at something from before, like "the flats he suggested" or "testers", the desk looks through every project, your recent words and past chats first. If it is still not sure, it asks you one open question you answer by voice note, never a choice, and keeps asking until it can say what you mean in one sentence. Once you say yes, that sentence becomes a rule every agent reads.</p></li>
+        <li><h3>The desk reads every message against all your objectives</h3><p>Each message you send the desk comes with every one of your objectives beside it, straight from your objectives list and in your order: its lights, what is next and your newest words on it. Add or drop an objective and the desk follows by itself. It answers with what your message changes for them, and if it cannot tell, it asks you one open question.</p></li>
+        <li><h3>Voice notes up to two hours</h3><p>Record up to two hours in one voice note, and you are told before anything is cut.</p></li>
+        <li><h3>Three things to start your morning</h3><p>Each morning your Team desk sends you one short message: the three things that matter after a night of reading your objectives, your newest words and the day's work, with the full read linked.</p></li>
+        <li><h3>A seat kept for you</h3><p>One seat is always kept for you, so your Team desk answers even when the team has used every other seat.</p></li>
+        <li><h3>Talk as long as you like on a card</h3><p>A long voice note on any card is taken whole, every word, and reaches the team that owns it.</p></li>
+        <li><h3>Your evening brief is one picture of all your lights</h3><p>At 19:40 one WhatsApp picture shows every objective in your order with its lights, today's changes ringed, and the brief's words as its caption.</p></li>
+        <li><h3>Your daily social digest shows what worked, best first</h3><p>At 20:00 one WhatsApp picture lists the last 24 hours of posts, best to worst by impressions and replies, so you see what works at a glance.</p></li>
+        <li><h3>A voice note is never lost</h3><p>Every recorder keeps your audio on the device until the server confirms it, retries for days and shows waiting to send. A bad connection never costs you a note.</p></li>
+        <li><h3>Sent in seconds, with a clear Sent mark</h3><p>Tap stop and your voice note says Sent as soon as your audio is safe on the server, then your words appear in the chat by themselves. A slow send alerts the team.</p></li>
+        <li><h3>Ask for a briefing and talk through your objectives</h3><p>Press Briefing or say brief me, in the chat or on a call: your team takes each objective and its key results one by one, with each number and when it was measured, and you answer by voice. What you say is kept on that objective for the team.</p></li>
+        <li><h3>Go through your inbox on a call</h3><p>Call your team and say next: the voice already knows your inbox and your objectives, reads each card and what it asks you, and keeps track of which card you are on.</p></li>
+        <li><h3>Call about one part of your inbox</h3><p>A phone button beside each inbox section, like Goals to set, starts a call that already holds those cards. It guides you one by one with each card and its evidence on your screen, asks what you want, presses your own button only after your spoken yes, and hands everything else to your team.</p></li>
+        <li><h3>Every call is kept and checked like a voice note</h3><p>Each call with your team goes whole into your memory: your words, the voice's and everything the call did. A minute after you hang up, a check lists what you asked, what landed and anything that did not, and your team turns each gap into work.</p></li>
+        <li><h3>The call does what you say, and says done only when it is</h3><p>Say yes on a card and the call presses it, even when you ask for something else in the same breath. It says it landed only once the change is saved in your project, tells you each answer from your team on the question you asked, and when you give feedback or ask it not to interrupt, it listens until you are done.</p></li>
+        <li><h3>Your desk tells you what it sent where, and asks you nothing in the chat</h3><p>Speak or type as much as you like. Your desk answers with each point you made and where it went, with a link. Its own advice goes to the teammate doing the work, and any question for you waits on your inbox, so nothing gets lost in the chat.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band" id="inbox-focus" aria-labelledby="h-inbox-focus">
+    <div class="container nice">
+      <div class="say">
+        <h2 id="h-inbox-focus">Keeps your inbox focused, no context overload.</h2>
+        <p class="was">Small things the team does so your list holds only what needs you, once, in words you can judge.</p>
+      </div>
+      <ul class="nice-list">
+        <li><h3>An inbox of a few clear sections</h3><p>Your inbox opens folded on what is blocked on you, goals to set, and finished work waiting for your review. You open only what you want to look at.</p></li>
+        <li><h3>One page, one card</h3><p>When several tasks change the same page, you get one card for it, never one per task.</p></li>
+        <li><h3>Folded tasks close themselves</h3><p>A task folded into another task's card closes on its own, so it never asks you twice.</p></li>
+        <li><h3>Answered questions leave your list</h3><p>Answer a question once, in the inbox or in the repo, and it drops off for good.</p></li>
+        <li><h3>Snooze what can wait</h3><p>Hide anything for three hours, three days, a week or a month. It comes back by itself, and a count shows what is snoozed.</p></li>
+        <li><h3>Vague work never reaches you</h3><p>Finished work reaches you only as a clear card with a live link to check. Anything vaguer goes back to the agent first.</p></li>
+        <li><h3>The Gap finder skips what already shipped</h3><p>Each day it lists what you asked for more than once and still lack, after checking what was delivered since its last run.</p></li>
+        <li><h3>Proposals never repeat</h3><p>The two personas that suggest new goals check what exists and each other first, and never suggest a turned-down idea again.</p></li>
+        <li><h3>Every button answers at once</h3><p>A press is saved within a second and the slow repo write runs after, so you never wait or press twice.</p></li>
+        <li><h3>One answer closes every repeat</h3><p>Answer a question once and every other open question it settles closes too, quoting your words. Money and access questions only get flagged.</p></li>
+        <li><h3>What still needs you, ranked</h3><p>One page lists every task that still needs your hands, ranked by the minutes it costs you each week, with how each one leaves your hands.</p></li>
+        <li><h3>Your inbox sorts by what you said matters</h3><p>A helper reads your recent voice notes and ranks every card high, normal or low, with your own words as the reason. When it cannot tell, it asks you once.</p></li>
+        <li><h3>Three clear buttons on every card</h3><p>A question gets one Answer. Finished work gets Approve, Changes wanted or Decline, and changes wanted reopen the work by themselves.</p></li>
+        <li><h3>Answer any card with a voice note</h3><p>Record your answer on the card itself. It is written out and sent as your reply.</p></li>
+        <li><h3>The next card lands where you were</h3><p>When a card closes, the page scrolls so the next card's top sits where the old one was, on the phone too.</p></li>
+        <li><h3>Add a last thought, or bring a card back</h3><p>After a card closes, a short note offers to add a last thought, by voice or text, to the same owner, or to bring the card back. Every card you closed stays findable with Add comment, even to change your decision.</p></li>
+        <li><h3>Every card says how old it is</h3><p>Each card shows when it was raised, like 5 min ago or 3 days ago, next to its kind.</p></li>
+        <li><h3>One card per task</h3><p>A task that reports twice still reaches you as one card, never two copies.</p></li>
+        <li><h3>Sort each list your way</h3><p>Lists open in priority order. Switch a list to most recent or longest waiting and it remembers.</p></li>
+        <li><h3>A home page that stays tidy</h3><p>Answered and in-progress lists fold away and scroll in their own pane, every section looks the same and cards never scroll sideways.</p></li>
+        <li><h3>Counts you can read at a glance</h3><p>A red count for what is blocked on you, a green one for work to check, and an unread count on Chat, on every milestone too.</p></li>
+        <li><h3>One inbox for every project</h3><p>Finished work from every project lands in the same inbox, whatever repo it lives in.</p></li>
+        <li><h3>Every voice note gets a second look</h3><p>A day later each note is read again, ask by ask, and anything that never became a task is offered to you.</p></li>
+        <li><h3>Questions go to the right person</h3><p>Bring in other people. Each gets their own inbox, and a question goes to whoever knows, not always to you.</p></li>
+        <li><h3>Your laptop tasks, one sitting.</h3><p>Say you are on your laptop and the tasks only your Mac can do come first, each one text to paste into the Claude app. Each task opens into one card per thing you do, with its own Done, Stuck and note. No terminal steps.</p></li>
+        <li><h3>Laptop tasks that name every step.</h3><p>Each laptop task reads the team's rules first, names the exact address, account and button for every step, follows what you decided and does the rest by itself, so you only press what only you can.</p></li>
+        <li><h3>Your long voice notes update the cards they touch</h3><p>After a long voice note, every card in your inbox it speaks about shows Updated or Stale with your words, and its owner hears you at once.</p></li>
+        <li><h3>Live tester counts on your red line</h3><p>Your red line shows how many testers applied, signed up and pay, read live from the product, with a link to its testers page.</p></li>
+        <li><h3>Red lines as one slim row each.</h3><p>Each red line at the top of your inbox takes one slim row. Tap the pencil to change it by typing or by voice, or the bin to remove it.</p></li>
+        <li><h3>Accept an adviser's whole set at once.</h3><p>Press Accept all on a persona's recommendations, or accept one, ask a question back or say no. Every one you accept becomes a task the team delivers.</p></li>
+        <li><h3>Everything the team asks of you, and why.</h3><p>One live page lists every task the team gives you, in every project, each with one line on why the team cannot do it itself. What the team can do, it takes back, and the count shows week by week. A new task with no reason never reaches your inbox.</p></li>
+        <li><h3>One quiet design for the Inbox and every card.</h3><p>Every card has the same frame, a short heading, one grey line saying why and two buttons. The Inbox shows what is blocked on you, then finished work to check.</p></li>
+        <li><h3>Settings holds only what you change.</h3><p>Settings shows your red lines and the pages you set things on. The dashboard panels you did not use are gone, and one switch brings them back.</p></li>
+        <li><h3>Every card says where it came from and what you decide.</h3><p>Each card opens with where it came from, your own words and their date or who raised it and why, and ends with the one decision asked of you and what the team recommends. A card without both never reaches your inbox.</p></li>
+        <li><h3>Every card is checked against your own words first.</h3><p>Before a card reaches you, the team opens what it made on a phone and on a laptop and sets your own words beside it, point by point. A card that missed what you said, or looks squashed or broken, goes back to the team, and a card that passes shows you the live screen.</p></li>
+        <li><h3>Your inbox opens in under 2 seconds on a phone, and nothing jumps.</h3><p>The inbox sends only what the screen shows, and each part fills in its own place from the top down, so a card never moves away while you read it.</p></li>
+        <li><h3>Find anything in your inbox with one word.</h3><p>Type a word at the top of the inbox and every section, blocked, to review and done, shows only what matches, including your own notes.</p></li>
+        <li><h3>Pictures shaped like the idea</h3><p>Every page the team sends draws its idea in the shape it has: a cycle as a wheel, a sequence as one line, a hierarchy as a tree, a comparison side by side. A big decision comes as one page with the bottom line at the top and the bottom.</p></li>
+        <li><h3>Your inbox tells you how each goal is doing, and what to try next.</h3><p>Every day each scorecard sends one short digest, greener or redder and why. The team adds up to three ideas to get there faster, and asks you to set a goal where none is set. You answer by voice, text or one tap, and you can show one kind at a time.</p></li>
+        <li><h3>Home shows how every goal is doing, with your inbox one tap away.</h3><p>Home opens on all your goal sets, each row green, amber or red. The Inbox button sits in the top bar beside Chat and the microphone, with its counts, on any screen and on a phone.</p></li>
+        <li><h3>A decision is answered by its next step.</h3><p>A card that asks you to decide shows its options as its buttons, each saying what happens next, like Yes: plan it or No: park it, plus room for your own words. One table lists every card type and its buttons.</p></li>
+        <li><h3>The button says how many follow-ups start.</h3><p>Every card with follow-ups, switched On or Off or set to Start now or Park, says Start 6 on its button, Start 5 when you switch one off, and Close, start nothing when every one is off. Mark complete is left only on a task with nothing to start.</p></li>
+        <li><h3>Park any card you are not ready to decide.</h3><p>Every card that waits on you, decisions included, has a Park button beside its own buttons. Park decides nothing: the card leaves your inbox for a month and comes back by itself, and Bring it back returns it at once.</p></li>
+        <li><h3>Every card you answer stays in place as one green Sent row.</h3><p>Paste a key, press a button, pick a decision's option, park it or send a note or a voice note, on any kind of card: the card shrinks where it was to one green Sent row, so you see it landed and the page does not move. Only your last answer keeps its row: answer the next card and the earlier row leaves the inbox. Swipe the row away on your phone or close it with its x on a laptop. Add comment on that row reopens a note box on the same card. Each section's heading stays at the top while you scroll its cards. A spoken answer that covers a card's asks counts as your answer, and the card stays answered after you reload.</p></li>
+        <li><h3>The card you talk to stays where you left it.</h3><p>While you record a voice note or type on a card, new and reordered cards wait: your card does not move and gets a dark frame. When you send or clear it, the inbox updates.</p></li>
+        <li><h3>The Senior advisor's week, as one set.</h3><p>Your Senior advisor's suggestions for the week arrive in your Inbox as one marked set: accept all with one button, or accept, decline or answer each one. An accepted one becomes a ready task.</p></li>
+        <li><h3>Sort what waits for your review</h3><p>Sort finished work waiting for your review by priority, newest or longest waiting, and each inbox section remembers its own choice.</p></li>
+        <li><h3>Connect an account with one button.</h3><p>When the team needs one of your accounts, like a YouTube channel, a card in your inbox names the exact Google account and channel. One tap opens Google's own Allow page in the browser you are in, and the card says Connected.</p></li>
+        <li><h3>See every time the team asked you to act.</h3><p>Each time the team needs you, it is logged: what it asked, why only you could do it, how many tries and minutes it took, and whether you found it clear. One page counts the asks by week, a number the team works to bring to zero.</p></li>
+        <li><h3>Every ask is tried by a fresh agent first</h3><p>Before a request reaches you, an agent that sees only the card opens its links and walks each step. If it would have to ask which one or where, the request goes back to the team to be rewritten.</p></li>
+        <li><h3>Sort the combined inbox</h3><p>The combined inbox on your objectives home sorts by highest priority, most recent or longest standing, like your own inbox.</p></li>
+        <li><h3>Every alert says real or test</h3><p>Each message the team sends you says plainly whether it is real or a test, and you get a short alert when one of your goals' results turns green or red.</p></li>
+        <li><h3>A link on every ask</h3><p>Every question that needs you to act carries the link to where you act. One without is held back and fixed before you see it.</p></li>
+        <li><h3>See the thing, then answer in one place</h3><p>Every card reads the same way, in about half the words: what was done, the link to check, then one decisions row where your answer, Park, Snooze and the feedback box sit together. While you speak a note, its red bar stays on screen as you scroll.</p></li>
+        <li><h3>What frustrates you comes first</h3><p>Say something frustrates you, or ask for it again, and its card moves to the top of your inbox until you answer it, with your words on it.</p></li>
+        <li><h3>Your inbox follows your objectives</h3><p>Your inbox sorts itself by your objectives in your order: work on your first objective leads, and each card says which objective puts it there.</p></li>
+        <li><h3>Plans arrive as a picture first</h3><p>Every plan the team sends you opens with one diagram of the idea and few words, so you get it at a glance.</p></li>
+        <li><h3>Key results you read at a glance</h3><p>Each key result shows a short status and target, with the full text one tap away, on your phone too.</p></li>
+        <li><h3>Decisions apart from finished work.</h3><p>Cards that need your choice wait in their own section above finished work, every card starts with one plain word, and a card that does not say plainly what it asks never reaches you.</p></li>
+        <li><h3>A question on what comes first sits at the top of your inbox</h3><p>When your note names a new first thing, the team asks one line: put it first in your objectives? It sits above everything else. Yes reorders your objectives, No leaves them.</p></li>
+        <li><h3>Goals to set are cards like every other card</h3><p>Each goal the team cannot set alone shows as a card: your decision, the team's pick as the dark button, Park, and your words or voice under it.</p></li>
+        <li><h3>Blocked on you holds only what you can act on</h3><p>A line that asks you nothing, like a check that ran late, leaves your inbox and goes back to its team, which asks you one real question or clears it.</p></li>
+        <li><h3>Every card says how long it has waited for you.</h3><p>Each card in your inbox shows its age, from 12 minutes to weeks, counted from when it reached you, not from a later touch.</p></li>
+        <li><h3>A calm menu: your objectives first, the rest folded</h3><p>The menu shows your Inbox, Chat and your pinned objectives in your order. Every other objective sits in one More objectives fold, and Tools and Settings fold away until you open them.</p></li>
+        <li><h3>Every link you see opens with one tap</h3><p>Any web address on a card, a question for you, a page or a chat message is a link you tap, on phone and laptop, and the team's cards are checked so none shows one you cannot open.</p></li>
+        <li><h3>Every card answers with its buttons, then Voice or Text.</h3><p>Each card shows its own answer buttons in one even row, then Voice and Text. Voice records with one tap and sends with the next. Text opens a box for words and screenshots only when you want it, so no empty box fills the card. On a phone the buttons sit in even pairs.</p></li>
+        <li><h3>Switch an objective off without losing it</h3><p>Each objective has a Switch off button. It stays in your list, greyed under Inactive with the day you switched it off, and leaves your goals to set, your counts, your inbox and your team's work until you switch it back on.</p></li>
+        <li><h3>Mark an objective done and keep it</h3><p>Each objective has a Mark done button. A reached objective moves under Done with its day, out of your goals to set, your counts, your inbox and your team's work, and Undo brings it back.</p></li>
+        <li><h3>Every choice shows its options</h3><p>A card that asks you to pick between options shows the link or picture of those options above its buttons, and every link looks like a link.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band" id="team-at-work" aria-labelledby="h-team-at-work">
+    <div class="container nice">
+      <div class="say">
+        <h2 id="h-team-at-work">See your team at work.</h2>
+        <p class="was">Where your goals stand, what the agents are doing and what they made, each in one place.</p>
+      </div>
+      <ul class="nice-list">
+        <li><h3>Every goal comes with its manager</h3><p>A new goal gets its Delivery Manager the moment you make it, ready to switch on, and your objectives mark in red any goal nobody runs, because a wheel without a persona does not turn.</p></li>
+        <li><h3>One objective, one screen</h3><p>Everything about an objective lives on its own screen: key results, board, inbox, chat, context, personas and social kit. You switch its personas on or off right there, and every old link lands on it.</p></li>
+        <li><h3>Each objective keeps its own pages</h3><p>Every page the team makes for a goal sits in that objective's Pages tab, and the Pages list still shows them all together, grouped by objective.</p></li>
+        <li><h3>Every goal opens the same way</h3><p>Every entry in the sidebar is a goal: your objectives, then the other goals, each with its circle and inbox numbers. Each opens on the same screen and tabs, and tapping a number opens the Inbox tab that shows it.</p></li>
+        <li><h3>See whose each objective is at a glance</h3><p>Each objective's product shows as a small label in its own colour on a soft background above the goal, and every objective is named the same way, so two products with the same goal never read as one name twice.</p></li>
+        <li><h3>See why each key result has its colour</h3><p>Open a key result and one link takes you to what its colour is read from, a live page, a counter or a ledger, with when it was last read. A colour nothing readable backs says so plainly.</p></li>
+        <li><h3>Your goals in your order</h3><p>Goals list in the order you set, pinned from their own page. Say something matters more and the team reorders them.</p></li>
+        <li><h3>A deck for every big goal</h3><p>Each big goal has a short deck at a fixed address, with your own words in it, and it reaches you when it changes.</p></li>
+        <li><h3>Every deliverable in one place</h3><p>Each goal's page links everything made for it, from mockups to live pages, so nothing gets lost.</p></li>
+        <li><h3>See your agents over the day</h3><p>The Runs page charts how many agents worked at each moment, and on which server.</p></li>
+        <li><h3>One project at a time</h3><p>Switch between your products and the whole home page follows the one you picked.</p></li>
+        <li><h3>Skills you can add</h3><p>Your team starts with ready skills, and you can add your own and choose which agents use them.</p></li>
+        <li><h3>Everything it makes looks like yours</h3><p>Decks, diagrams, screenshots and clips share one house style and carry each product's own logo.</p></li>
+        <li><h3>Your team has its own mailbox</h3><p>Write to the team by email. It sends mail within set limits, and every send is logged.</p></li>
+        <li><h3>Sign-ins are checked every hour</h3><p>If a site signs the team out, you hear within the hour with the one step that fixes it.</p></li>
+        <li><h3>Send a tool, get a verdict</h3><p>Spot a tool you like and the team tries it, compares it with similar ones and says if it is worth using.</p></li>
+        <li><h3>Your home lists what you build</h3><p>Each product you build gets its own list on your home, with its campaigns and how many answers and checks wait on you there.</p></li>
+        <li><h3>A stable product while the team builds fast</h3><p>Every change runs on a staging copy first. Your product moves to a new release only when one ran well there, and one step puts the previous release back. The Releases page shows what runs where and every move.</p></li>
+        <li><h3>A persona that turns your repeats into rules.</h3><p>It reads your asks and voice notes, finds what should have become a standing rule and did not, then adds or merges the rule and logs each change.</p></li>
+        <li><h3>A daily review of every wheel's goals.</h3><p>A persona checks each wheel's rows for the vague, the unmeasurable and the stalled, and leaves its suggestions as cards in your inbox.</p></li>
+        <li><h3>A daily speed log with predicted gains.</h3><p>A persona reads the logs every day, reports how long your asks take to deliver and where the time goes, and proposes fixes with the gain each should bring, then checks the gain happened.</p></li>
+        <li><h3>What shipped, kept in your memory</h3><p>Every evening the day's list of what your team shipped goes into your own memory, grouped by goal, so you can ask what happened on any day.</p></li>
+        <li><h3>Every page has a home</h3><p>Summaries, reports and mockups the team makes are listed on Pages by repo and epic, with a search, reached from the sidebar, and each page has a bar back up to it.</p></li>
+        <li><h3>Key results that check themselves.</h3><p>Is the team's browser signing in and posting? Is your social running on every channel? Each key result is read live every hour and shows green, amber or red with the reason.</p></li>
+        <li><h3>Every key result shows when it was measured</h3><p>Every key result of every objective measures itself once a day and shows its time. One that has not been measured for a day greys out, so you never read an old number as today's.</p></li>
+        <li><h3>Effort follows your order</h3><p>Goals you put on top get more agents and faster wakes, low ones fewer, parked ones none, all on one scorecard you can click through.</p></li>
+        <li><h3>Every login lands in your Bitwarden</h3><p>Each account the team makes for you is saved in your own Bitwarden the moment it is made, and shows on your phone.</p></li>
+        <li><h3>Every agent rereads your objectives before it works</h3><p>Each agent's work opens with your objectives in your order, their lights and whether each moved today. Every plan and report starts by naming the objective it moves, so work that moves none waits.</p></li>
+        <li><h3>A WhatsApp the moment a real tester signs up, for every product.</h3><p>When someone applies to test any of your products, you get one WhatsApp at once, marked real: who it is, the product, and the post or social that brought them.</p></li>
+        <li><h3>Every goal keeps moving until it is all green.</h3><p>Each of your goals has a team member who wakes on a schedule. While a goal is below green, with nothing waiting on you or in review, it starts the next step at once.</p></li>
+        <li><h3>Every agent rereads your objectives before it works.</h3><p>Your goals, in your order with their lights and your words, open every wake and every task the team starts. Each plan and report begins with the goal it moves.</p></li>
+        <li><h3>Pinned pages with a name</h3><p>Pin any page from Pages and give it a plain name you will know it by, like Scorecard. It sits at the top of Pages and in the menu, with its own short address, a Refresh button, and Rename or Unpin.</p></li>
+        <li><h3>Priority mode from your phone</h3><p>Give one task the whole team from the menu, or by holding its card.</p></li>
+        <li><h3>Every card opens with the goal it moves</h3><p>Each card and the evening brief start with the goal they serve, its lights and whether it moved today, so you read progress against your own list.</p></li>
+        <li><h3>Your brief opens with each tester</h3><p>The morning message and the evening brief start with how many testers you have and one line on each: emailed, replied, what they are doing. Then only what moved and what is stuck.</p></li>
+        <li><h3>Every morning starts from what answers you</h3><p>Overnight the team reads what is going on with each of your goals several times over, and a last reader judges whether the work answers your newest words.</p></li>
+        <li><h3>Small goals fold into bigger ones</h3><p>A small goal that belongs to a bigger one is shown inside it, so your goal tree stays short without losing any work.</p></li>
+        <li><h3>Every X link you send reaches the agents who need it</h3><p>Send the team a link from X and it writes down the lesson, tags its topics and places it on the product, goal or campaign it informs. Every agent working there gets it in its brief, and one page shows them all on the map.</p></li>
+        <li><h3>Each product written once, every goal and campaign on it reads it.</h3><p>A Products page says what each product is: the problem it solves, who it is for, how it works and what it does for you, with its social kit. Every goal and every campaign names its product and shows those same words and that same kit.</p></li>
+        <li><h3>Every objective has its plan, one tab away</h3><p>Open an objective and press Plan: the same eight sections as its campaign's marketing plan, read from the campaign that carries it. An objective with no plan yet shows every section empty, so you see what is missing.</p></li>
+        <li><h3>Each product keeps one map, and its key pages are tabs</h3><p>Every product has a fixed set of key pages, like its marketing plan, pricing and launch board. Each one is a tab on its goal, and every teammate reads them before working and updates them after.</p></li>
+        <li><h3>Each objective reads plainly: its priority, its product, every status in a word</h3><p>Your objectives are numbered in your order. Each one says its priority, opens its product in its own tab, shows every target in full and says each key result's status in a word: at target, on its way, behind or not measured.</p></li>
+        <li><h3>Your team works on servers of its own</h3><p>Each wake of your workspace's team runs on a fresh server made for you alone, and its Delivery Manager starts its workers there too. Your keys are read from your own vault and your repo is cloned for that one job, then wiped.</p></li>
+        <li><h3>Your team runs on your own AI</h3><p>Paste your own Anthropic API key or Claude login on the Your AI page. It goes into your own team vault, and every job of your team uses it. We never lend you our seats.</p></li>
+        <li><h3>Chat and call your team on your own AI</h3><p>Your team's chat answers on your own server with your own AI. Its Call uses your browser's own listening and voice, so every word stays on your AI.</p></li>
+        <li><h3>See every AI subscription your team runs on</h3><p>One screen shows each AI subscription, the agent working on it now, who used it today and how close it is to its limit.</p></li>
+      </ul>
+    </div>
+  </section>
+<!-- features:team end -->
+    </details>
+  </section>
+
+  <section class="band" id="credits" aria-labelledby="h-credits">
+    <div class="container credits">
+      <div class="say">
+        <h2 id="h-credits">The credits we give startups and builders.</h2>
+        <p class="lead">We give EpicTeam credits to startups and small B2B teams that build. Tell us who you are and the objective you want to work on. We read every one, and we may accept you.</p>
+      </div>
+      <ol class="cr-steps" aria-label="How to get the credits we give">
+        <li><h3>Write your objective</h3><p>Who you are, and the one objective you want your team to work on.</p></li>
+        <li><h3>We read it</h3><p>Every application is read by us, and every one gets an answer by email.</p></li>
+        <li><h3>We may accept you</h3><p>If it fits, your team runs on our credits and starts on your objective.</p></li>
+      </ol>
+      <div class="cr-act">
+        <a class="btn btn--primary" href="#cr-form">Apply for credits</a>
+        <a class="btn" href="#price">Or start for €49 a month</a>
+      </div>
+      <p class="wl-line" id="waitlist">Not ready yet? <a href="#waitlist" data-ask="waitlist">Join the waitlist</a></p>
+    </div>
+  </section>
+  <dialog class="ask" id="ask" aria-labelledby="ask-h">
+    <div class="ask-in">
+      <div class="ask-top"><h3 id="ask-h">Join the waitlist</h3><button type="button" class="ask-x" id="ask-x">Close</button></div>
+      <form id="ask-form" method="post" action="https://signup.alpha9.io/api/public/testers" novalidate class="ask-f">
+        <div class="f"><label for="ask-why">Why do you want this?</label><textarea id="ask-why" name="useCase" required maxlength="1000"></textarea></div>
+        <div class="f"><label for="ask-email">Email</label><input type="email" id="ask-email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@yourteam.com"></div>
+        <input type="hidden" name="offer" value="waitlist-team">
+        <input type="hidden" name="source" value="epicteam.app waitlist">
+        <input type="hidden" name="back" value="https://epicteam.app/">
+        <div class="hp" aria-hidden="true"><label for="ask-website">Leave this empty</label><input id="ask-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="ask-err" id="ask-err" role="alert"></p>
+        <div><button class="btn btn--primary" type="submit">Send</button></div>
+        <p class="ask-note">We keep it on our own list, only to answer you. Ask us and we delete it.</p>
+      </form>
+      <div class="ask-thanks" id="ask-thanks" role="status" tabindex="-1" hidden><p id="ask-thanks-p">Thank you. We write to you when there is a place.</p></div>
+    </div>
+  </dialog>
+
+  <section class="band" id="price" aria-labelledby="h-price">
+    <div class="container price">
+      <div class="say">
+        <h2 id="h-price">Your AI subscription. Our console.</h2>
+        <p class="was">Your team runs on your own AI seats, in your own name, with your own vault, repo and cloud. We host the console that turns your objective into their work.</p>
+      </div>
+      <div class="bundles">
+        <div class="plan-card plan-card--lead">
+          <h3>The console</h3>
+          <div class="amt">€49 <small>a month</small></div>
+          <p class="who">Objectives, key results, inbox and every persona, on your own AI.</p>
+          <a class="btn btn--primary" href="https://cloud.epicteam.app/login?next=%2F%3Fplan%3Down">Start for €49 a month</a>
+        </div>
+        <div class="plan-card" id="run-it-yourself">
+          <h3>Run it yourself, free</h3>
+          <div class="amt">€0</div>
+          <p class="who">The open core for one team, on your own server and your own AI. Free under the AGPL.</p>
+          <pre class="install" id="install-command" aria-label="The install command">curl -fsSL https://raw.githubusercontent.com/AlfaBlok/epic-team-core/main/install.sh | sudo bash</pre>
+          <p class="install-note">One command on a fresh Ubuntu or Debian server. It asks for your AI key in a hidden prompt and ends with your team&rsquo;s first wake.</p>
+          <a class="btn" href="https://github.com/AlfaBlok/epic-team-core#install-on-your-server">Get the code</a>
+        </div>
+      </div>
+      <div class="included">
+        <h3>The console includes</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Your own team page, inbox, goals and review cards, on phone and laptop</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Every persona, on its own schedule</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Your own GitHub repo: the console needs access to that one repo only</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Your keys read from your own Bitwarden, never stored by us</li>
+        </ul>
+        <p class="fine-print">You bring the AI: your own Claude seats or API key, paid to Anthropic in your name. Billed monthly, cancel any time. Prices before VAT.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="try" aria-labelledby="h-try">
+    <div class="container split">
+      <div class="say">
+        <h2 id="h-try">Want it for your team?</h2>
+        <p class="lead">Building a startup? Apply for the credits we give and tell us your objective. Or start the €49 console on your own AI and sign up with Google, GitHub or email.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#cr-form">Apply for credits</a>
+          <a class="btn" href="https://cloud.epicteam.app/login?next=%2F%3Fplan%3Down">Start for €49 a month</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+// agent_team E97-S49 round 2: no form on the page. Apply for credits (#cr-form, offer team-credits) and the small
+// Join the waitlist link (#waitlist, offer waitlist-team) open one modal: why you want this, email, Send. It posts to
+// the console's sign-up list, which answers 303 back here with ?signed=1 or ?error=<code> and #waitlist or #credits.
+(function () {
+  var dlg = document.getElementById('ask'); if (!dlg || !dlg.showModal) return;
+  var form = document.getElementById('ask-form'), why = document.getElementById('ask-why'), email = document.getElementById('ask-email');
+  var err = document.getElementById('ask-err'), thanks = document.getElementById('ask-thanks'), head = document.getElementById('ask-h');
+  var MODES = {
+    waitlist: { h: 'Join the waitlist', offer: 'waitlist-team', source: 'epicteam.app waitlist', hint: 'What would your team work on?', done: 'You are on the waitlist. We write to you when there is a place.' },
+    credits: { h: 'Apply for the credits we give', offer: 'team-credits', source: 'epicteam.app credits', hint: 'Who you are and the objective you want your team to work on', done: 'Your application is in. We read it ourselves and answer you by email.' }
+  };
+  var mode = 'waitlist';
+  function open(m, state) {
+    mode = m; var M = MODES[m];
+    head.textContent = M.h; why.placeholder = M.hint;
+    form.querySelector('input[name=offer]').value = M.offer; form.querySelector('input[name=source]').value = M.source;
+    form.hidden = state === 'done'; thanks.hidden = state !== 'done';
+    if (state === 'done') { head.textContent = 'Thank you'; document.getElementById('ask-thanks-p').textContent = M.done; }
+    if (!dlg.open) dlg.showModal();
+    (state === 'done' ? thanks : why).focus();
+  }
+  form.querySelector('input[name=back]').value = location.origin + location.pathname;
+  form.addEventListener('submit', function (e) {
+    var okW = why.value.trim().length > 2, okE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+    why.setAttribute('aria-invalid', okW ? 'false' : 'true'); email.setAttribute('aria-invalid', okE ? 'false' : 'true');
+    err.textContent = !okW ? 'Please tell us in a few words why you want it.' : !okE ? 'Please enter a valid email.' : '';
+    if (!okW || !okE) { e.preventDefault(); (okW ? email : why).focus(); }
+  });
+  document.getElementById('ask-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (location.hash === '#cr-form' || location.hash === '#waitlist') history.replaceState(null, '', location.pathname); });
+  document.querySelectorAll('a[href="#cr-form"], a[href="#waitlist"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(a.getAttribute('href') === '#waitlist' ? 'waitlist' : 'credits'); });
+  });
+  var h = location.hash, q = new URLSearchParams(location.search);
+  var m = h === '#waitlist' ? 'waitlist' : (h === '#credits' || h === '#cr-form') ? 'credits' : null;
+  if (!m) return;
+  if (q.get('signed') === '1') open(m, 'done');
+  else if (q.get('error')) { open(m); err.textContent = q.get('error') === 'email' ? 'Please enter a valid email.' : 'That did not go through. Please try again in a moment.'; }
+  else if (h !== '#credits') open(m);
+})();
+</script>
+
+<footer class="foot">
+  <div class="container">
+    <div class="cols">
+      <div><h2>EpicTeam</h2><ul>
+        <li><a href="#fan">20+ agents, one objective</a></li>
+        <li><a href="#voice">Voice note to inbox</a></li>
+        <li><a href="#flow">The wheel</a></li>
+        <li><a href="#price">Console, €49 a month</a></li>
+      </ul></div>
+      <div><h2>The family</h2><ul>
+        <li><a href="../">EpicSpine</a></li>
+        <li><a href="../social/">EpicSocial</a></li>
+        <li><a href="../book/">The Book</a></li>
+      </ul></div>
+      <div><h2>Source</h2><ul>
+        <li><a href="https://github.com/AlfaBlok/epicspine-skill">github.com/AlfaBlok/epicspine-skill</a></li>
+        <li>AGPL-3.0</li>
+      </ul></div>
+    </div>
+    <p class="fine">Screens taken on team.alpha9.io, 18 November 2026. Set in Newsreader and Instrument Sans (SIL OFL 1.1).</p>
+  </div>
+</footer>
+<script>
+// agent_team E88-S65: "Play it again" always shows it worked: the drawing goes back to its start, plays over two frames,
+// and the button says Playing… until it ends.
+window.replayBtn = function (btn, reset, play, ms) {
+  btn.addEventListener("click", function () {
+    reset();
+    btn.disabled = true; btn.textContent = "Playing…";
+    requestAnimationFrame(function () { requestAnimationFrame(play); });
+    setTimeout(function () { btn.disabled = false; btn.textContent = "Play it again"; }, ms);
+  });
+};
+</script>
+<script>
+// E97-S21: the fan-out, fan-in diagram plays once as it comes into view (about 3 s); "Play it again" replays it.
+(function () {
+  var fig = document.querySelector(".ff-fig");
+  if (!fig || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var svgs = fig.querySelectorAll(".ff"), again = fig.querySelector(".ff-replay");
+  svgs.forEach(function (s) { s.classList.add("wait"); });
+  function play() { svgs.forEach(function (s) { s.classList.remove("play"); s.getBoundingClientRect(); s.classList.remove("wait"); s.classList.add("play"); }); }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.35 });
+  io.observe(fig);
+  again.hidden = false;
+  replayBtn(again, function () { svgs.forEach(function (s) { s.classList.remove("play"); s.classList.add("wait"); }); }, function () { svgs.forEach(function (s) { s.classList.remove("wait"); s.classList.add("play"); }); }, 3200);
+})();
+</script>
+<script>
+// The entrance (E43-S6): the parts of each section rise once as it enters, as on the EpicSpine page.
+// Without script, or without IntersectionObserver, everything simply shows.
+(function () {
+  if (!("IntersectionObserver" in window)) { return; }
+  // agent_team E97-S50: the closing band (#try, its Apply for credits button) shows at once: the last screen never waits on a rise
+  var els = document.querySelectorAll(".band:not(#try) .say > *, .band .show, .band .pic, .ba-side");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (el) { el.classList.add("rise"); io.observe(el); });
+  document.documentElement.classList.add("js");
+})();
+// The voice note slide (E43-S9 round 2) plays once as it comes into view: the note, the tree, the five groups, the
+// inbox, the two cards. "Play it again" replays it. Under reduced motion or without script it is simply all there.
+(function () {
+  var wrap = document.querySelector(".fan-wrap");
+  if (!wrap || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var svgs = wrap.querySelectorAll(".fan"), again = document.querySelector(".fan-replay");
+  function play() {
+    svgs.forEach(function (s) { s.classList.remove("play"); s.getBoundingClientRect(); s.classList.add("play"); });
+  }
+  var io = new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { play(); io.disconnect(); }
+  }, { threshold: 0.4 });
+  io.observe(wrap);
+  again.hidden = false;
+  replayBtn(again, function () { svgs.forEach(function (s) { s.classList.remove("play"); }); }, function () { svgs.forEach(function (s) { s.classList.add("play"); }); }, 3200);
+})();
+</script>
+<script>
+/* agent_team E97-S25 it3: the objectives tree plays once when it scrolls into view */
+(function () {
+  var svgs = [].slice.call(document.querySelectorAll(".okr"));
+  if (!svgs.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  svgs.forEach(function (s) { s.classList.add("wait"); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("wait"); e.target.classList.add("play"); io.unobserve(e.target); } });
+  }, { threshold: 0.35 });
+  svgs.forEach(function (s) { io.observe(s); });
+})();
+</script>
+<script>
+/* agent_team E97-S43: vision drawings draw themselves in once (pathLength 1 on each stroke), headline highlight sweeps in */
+(function () {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; var t = e.target; t.classList.add("in"); setTimeout(function () { t.classList.add("on"); }, 1600); io.unobserve(t); });
+  }, { threshold: 0.3 });
+  [].slice.call(document.querySelectorAll(".v-pic svg")).forEach(function (svg) {
+    [].slice.call(svg.querySelectorAll(".s")).forEach(function (el) { if (/^(path|line|circle|rect|ellipse|polyline|polygon)$/.test(el.tagName)) el.setAttribute("pathLength", "1"); });
+    svg.classList.add("v-draw"); io.observe(svg);
+  });
+  var head = document.querySelector(".v-head mark") && document.querySelector(".v-head");
+  if (head) { document.documentElement.classList.add("js-hl"); io.observe(head); }
+})();
+</script>
+<!-- page view counter (agent_team E46-S17, E80-S2, E85-S7): our own, no cookie, nothing about the visitor kept. It sends the post id of a link's ?s= and only the host name of the site the visitor came from, keeps ?s= on links to our other pages, and adds both to the sign-up form so an application keeps its source. --><script>(function(){var q=new URLSearchParams(location.search),s=(q.get("s")||"").slice(0,40),r="";try{r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):""}catch(e){}var i=new Image(1,1);i.referrerPolicy="no-referrer";i.src="https://signup.alpha9.io/api/public/pv?p=/team/hero-preview&h="+encodeURIComponent(location.hostname)+(s?"&s="+encodeURIComponent(s):"")+(r?"&r="+encodeURIComponent(r):"");if(s)document.querySelectorAll("a[href]").forEach(function(a){var v=a.getAttribute("href");if(v.charAt(0)==="#")return;try{var h=new URL(v,location.href);if(h.hostname!==location.hostname||h.searchParams.has("s"))return;h.searchParams.set("s",s);a.setAttribute("href",h.pathname+h.search+h.hash)}catch(e){}});document.querySelectorAll("form[action*='signup.alpha9.io']").forEach(function(f){[["s",s],["ref",r],["site",location.hostname]].forEach(function(p){if(!p[1])return;var x=document.createElement("input");x.type="hidden";x.name=p[0];x.value=p[1];f.appendChild(x)});if(location.hostname!=="epicspine.dev")f.querySelectorAll("input[name=back]").forEach(function(b){b.value=location.origin+location.pathname})})})();</script><noscript><img src="https://signup.alpha9.io/api/public/pv?p=/team/hero-preview" alt="" width="1" height="1" style="position:absolute;left:-9999px" referrerpolicy="no-referrer" loading="eager"></noscript>
+<script>
+/* agent_team E48-S314: the fire's glow sits on the fire at any screen size; on scroll each layer moves at its own
+   speed, the ridge comes toward you and the words fade as they lift. Still for reduced motion. */
+(function () {
+  var hero = document.querySelector('.hero--scene');
+  if (!hero) return;
+  var glow = hero.querySelector('.glow'), FX = 0.5, FY = 0.8, AR = 1376 / 768;
+  function place() {
+    var w = hero.clientWidth, h = hero.clientHeight, rw = Math.max(w, h * AR), rh = Math.max(h, w / AR);
+    glow.style.left = (w / 2 + (FX - 0.5) * rw) + 'px';
+    glow.style.top = (h - (1 - FY) * rh) + 'px';
+    glow.style.width = (rw * 0.2) + 'px';
+  }
+  place(); addEventListener('resize', place);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = [].slice.call(hero.querySelectorAll('[data-depth]')), queued = false;
+  function paint() {
+    queued = false;
+    var h = hero.offsetHeight, y = Math.max(0, Math.min(window.scrollY, h)), t = y / h;
+    els.forEach(function (el) {
+      var d = parseFloat(el.dataset.depth), z = parseFloat(el.dataset.zoom || 0);
+      el.style.transform = 'translate3d(0,' + (y * d).toFixed(1) + 'px,0)' + (z ? ' scale(' + (1 + z * t).toFixed(4) + ')' : '');
+      if (el.dataset.fade) el.style.opacity = Math.max(0, 1 - t * 1.8).toFixed(3);
+    });
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+  paint();
+})();
+</script>
+</body>
+</html>
