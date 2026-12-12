@@ -31,14 +31,14 @@ A newly bound agent's FIRST reply includes `Learnings in force:` — at most 5 l
 
 ## Saving a learning
 
-Triggers: the user repeats a correction (same correction twice, or "again" / "I told you"), or states a general preference (`always…`, `never…`, `I prefer…`). The agent writes the learning **immediately, without asking**, in the same turn, then announces it in one line at the end of the reply:
+Triggers: the user repeats a correction (same correction twice, or "again" / "I told you"), or states a general preference (`always…`, `never…`, `I prefer…`). The agent acts on it **immediately, without asking**, in the same turn, then announces it in one line at the end of the reply:
 
 ```
 Saved learning L-<n>: <the rule> (say 'undo' to remove)
 ```
 
-- Scope: the deepest spine the rule applies to (a branch spine for work inside it; the root **Always** for a repo-wide rule, the **Scoped index** with a pointer for a trigger-specific one). `L-<n>` is the next number in that section; replace a `- (none yet)` placeholder. If root **Always** would pass 12 lines, move the least useful row to a child spine or the Scoped index.
-- No spine in the repo: write nothing and offer a spine once (global block rule 3).
+- **Edit, never append (gate D).** Rules do not pile up: a correction changes the design, not the length of a list. (1) Where the repo keeps a requirements table (a blueprint with a plan per requirement), edit the plan section of the requirement it is about, with a check proved before and after. (2) Else reword the standing rule or learning it refines in place, keeping its `L-<n>` and updating `confirmed`. (3) Only when nothing stands to edit, add one line, one in, one out: the same commit merges or retires an older line of that section (an empty section's first line excepted). The announcement names the change: `Saved learning L-3 (edited): …`, `Saved learning L-7 (merged L-2, L-5): …`. A repo may enforce it in its pre-commit hook (agent_team's `sent_back_guard.py` refuses a spine whose live `- L-<n>` count grew).
+- Scope: the deepest spine the rule applies to (a branch spine for work inside it; the root **Always** for a repo-wide rule, the **Scoped index** with a pointer for a trigger-specific one). A new line takes the next `L-<n>` in that section; replace a `- (none yet)` placeholder. If root **Always** would pass 12 lines, merge two rows or move the least useful one to a child spine or the Scoped index. No spine in the repo: write nothing and offer a spine once (global block rule 3).
 - `undo` (or "remove that") deletes the line; no trace. A reversed preference supersedes the old line (`supersedes L-<n>`).
 - Commit it with the next spine update, per `Integration policy:`. Never throttle; one-off task instructions are not learnings.
 

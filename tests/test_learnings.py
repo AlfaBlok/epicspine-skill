@@ -95,6 +95,19 @@ class SaveImmediatelyTests(unittest.TestCase):
         self.assertIn("always/never/I prefer", block)
         self.assertIn("repeats a correction", block)
 
+    def test_rules_never_pile_up_gate_d(self) -> None:
+        """A correction edits its requirement's plan or the rule it refines; a new line is one in, one out (agent_team E105-S377, R9)."""
+        block = (self.SKILL / "assets/global-block.md").read_text()
+        skill = (self.SKILL / "SKILL.md").read_text()
+        ref = (self.SKILL / "references/learnings.md").read_text()
+        for text in (block, skill, ref):
+            self.assertIn("gate D", text)
+            self.assertIn("one in, one out", text)
+        self.assertIn("never append", block)
+        self.assertIn("plan section of its requirement", block)
+        self.assertNotIn("write it now as one line", block)
+        self.assertNotIn("write the learning at once", skill)
+
     def test_installed_empty_section_follows_the_documented_shape(self) -> None:
         import sys
         sys.path.insert(0, str(self.SKILL / "scripts"))

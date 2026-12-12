@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.12.1
+
+- **Changed:** Learn (global block rule 7, SKILL.md, references/learnings.md): rules never pile up (gate D). A correction edits the plan section of its requirement where the repo keeps a requirements table, else rewords the standing rule or learning in place; a new line only when nothing stands to edit, and then one in, one out (it merges or retires an older line in the same commit). The skill no longer tells agents to append a learning line (agent_team E105-S377, blueprint R9, Jordi's yes on E105-S363 12 Dec on vn_544606d3: "are there ones that are very clear-cut that needs to be done, and can we just dispatch them?").
+
 ## 2026.11.19.1
 
 - Packs: the owner's numbers lie over a pack's check params: `pack.py load` reads `{"params": {"<pack>": {"<check>": {…}}}}` from the file `EPICSPINE_PACK_PARAMS` names, else `~/.config/epicspine/pack-params.json` (a map param merges key by key; no file, the pack's own), so the commit check agrees with the posts a day he sets in his console's Settings (agent_team E46-S93, Jordi closing E46-S87 on 19 Nov: change a posting number from Settings itself).
