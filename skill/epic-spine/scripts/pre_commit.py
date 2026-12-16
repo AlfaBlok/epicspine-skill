@@ -66,7 +66,7 @@ def goal_notes(name: str, text: str, cache: dict) -> tuple[bool, str]:
     sup = spines.meta(Path(name), cache)["fields"].get("Superseded by")
     target = spines.link(Path(name).resolve(), sup, cache) if sup else None
     if sup and not (target and target.is_file() and target.is_relative_to(cwd) and spines.is_goal(cwd, target.relative_to(cwd), spines.read(target))):
-        return True, f"{name}: Superseded by {sup!r} is not an existing goal doc"
+        return True, f"{name}: Superseded by {sup!r} is not an existing goal doc. Fix: point `Superseded by:` at the goal doc that replaces it (a link relative to {name}), or remove the line"
     lines = [x for x in v.parse_sections(text).get("Current State", "").splitlines() if x.strip()]
     return False, f"{name}: Current State has {len(lines)} lines; keep Current State lean: history goes to Decisions/git" if len(lines) > 12 else ""
 
@@ -81,7 +81,8 @@ def doctrine_notes(name: str, text: str, new: bool, cache: dict) -> tuple[bool, 
     if size["lines"] > doctrine.MAX_LINES or size["long_cells"]:
         notes.append(f"over the size budget: {size['lines']} lines (max {doctrine.MAX_LINES}), {size['long_cells']} table cells over {doctrine.MAX_CELL} characters: move detail to linked pages")
     blocks = new and bool(found["missing_sections"])
-    return blocks, f"{name}: " + "; ".join(notes) + ("" if blocks else " (advisory)") if notes else ""
+    fix = f". Fix: add {', '.join(found['missing_sections'])} to {name}" if blocks else " (advisory)"
+    return blocks, f"{name}: " + "; ".join(notes) + fix if notes else ""
 
 
 FENCE = ("```", "~~~")
@@ -134,7 +135,7 @@ def row_shape_notes(name: str, staged: str, before: str) -> list[str]:
             old[bare] -= 1
             continue
         row = bare.strip("|").split("|")[0].strip() or f"line {i + 1}"
-        out.append(f"{name} line {i + 1}: row {row} has {n} cells but its header has {header}: escape a literal | as \\|, "
+        out.append(f"{name} line {i + 1}: row {row} has {n} cells but its header has {header}. Fix: escape a literal | as \\|, "
                    "drop the stray cell (an empty `| |`), or write the row by its columns")
     return out
 
@@ -193,7 +194,7 @@ def fold_notes(name: str, staged: str, before: str) -> tuple[list[str], list[str
         if target == rid or not into or not CLOSED_OR_PARKED.match(into):
             continue
         block.append(f"{name}: {rid} folds into {target}, which is closed or parked, so the merged card never reaches him. "
-                     f"A merge keeps both in one card: fold into an open row, or set {target} back to `review` so its card "
+                     f"Fix: a merge keeps both in one card, so fold into an open row, or set {target} back to `review` so its card "
                      f"shows {rid}'s card inside it (agent_team E48-S278)")
     return block, []
 
@@ -253,7 +254,7 @@ def main() -> int:
         result, hint = v.trackable(path), ""
         if not result["trackable"] and (change := spine_fix.fix_text(text)) and change[1] and text.encode() == raw:
             if git("diff", "--quiet", "--", name).returncode:
-                hint = f"; unstaged changes, so not auto-fixed: run `python3 {HERE / 'validate_spine.py'} --fix {name}`, review, then `git add {name}`"
+                hint = f". Fix: it has unstaged changes, so it was not fixed for you: run `python3 {HERE / 'validate_spine.py'} --fix {name}`, review, then `git add {name}`"
             else:
                 path.write_bytes(change[0].encode("utf-8"))
                 git("add", "--", name)
@@ -261,6 +262,7 @@ def main() -> int:
                 result = v.trackable(path)
         if not result["trackable"]:
             blocked = True
+            hint = hint or f". Fix: add what is missing to {name} (`python3 {HERE / 'validate_spine.py'} --trackable {name}` names each part)"
             say(f"{name}: not trackable: " + "; ".join(result["missing"]) + hint)
         for note in advisory(text, path) if kind == "spine" else []:
             say(f"{name}: {note} (advisory)")
@@ -275,9 +277,11 @@ def main() -> int:
         issues = []
     for issue in issues:
         blocked = True
-        say(issue)
+        say(f"{issue}. Fix: change that pack row as the line says (`python3 {HERE / 'pack.py'} validate --staged` checks it again)")
     if blocked:
-        say("commit blocked; fix the above, or bypass once with git commit --no-verify")
+        # agent_team E105-S450 (R12, his "Yes: build them" on E105-S434): a refusal names its own fix; it never teaches
+        # `--no-verify`, which skips every check at once (the audit of his vn_2712f624: "We put ourselves rules that I did not say").
+        say("commit blocked: make the fix named on each line above, then commit again")
     return int(blocked)
 
 
