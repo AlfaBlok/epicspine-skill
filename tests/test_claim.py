@@ -26,6 +26,7 @@ Status: active
 |---|---|---|---|---|---|---|---|---|---|---|
 | E9-S1 | Ticket worker | unassigned | One | ready | none | none | main | none | 2026-11-02 | worker |
 | E9-S2 | Ticket worker | unassigned | Two | done (approved by Jordi 2026-11-02) | none | none | main | none | 2026-11-02 | none |
+| E9-S3 | Ticket worker | run_W (delivered) | Three | review | none | none | main | card | 2026-11-02 | his press |
 """
 
 
@@ -79,6 +80,15 @@ class ClaimCase(unittest.TestCase):
         r = self.claim(self.b, "--claim", "E9-S1", "--by", "run_B", "--release", at="2026-11-02T23:40Z")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("| unassigned | One | ready |", self.row("E9-S1"))
+
+    def test_a_card_waiting_on_him_stays_in_review(self) -> None:
+        # agent_team E10-S125 (R47): a fix worker's claim on a row in review never takes its card out of his inbox
+        r = self.claim(self.a, "--claim", "E9-S3", "--by", "run_F")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("| run_F — claimed 2026-11-02T22:00Z, lease until 2026-11-03T00:00Z | Three | review |", self.row("E9-S3"))
+        r = self.claim(self.a, "--claim", "E9-S3", "--by", "run_F", "--release", at="2026-11-02T22:30Z")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("| run_F (delivered) | Three | review |", self.row("E9-S3"))
 
     def test_closed_or_missing_row_refused(self) -> None:
         self.assertEqual(self.claim(self.a, "--claim", "E9-S2", "--by", "run_A").returncode, 4)

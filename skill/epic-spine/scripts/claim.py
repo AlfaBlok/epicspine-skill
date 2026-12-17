@@ -5,7 +5,9 @@
 
 The claim is written into the row itself, in one commit pushed to the repo's integration branch, so every entry point
 (console wake, T3 thread, desk, subagent, any host) meets the same lock: the git push. The row's Owner / Assignment
-cell becomes ``WHO — claimed <UTC>, lease until <UTC>`` and its Status ``active``. A live claim by someone else is
+cell becomes ``WHO — claimed <UTC>, lease until <UTC>`` and its Status ``active``, except a row in ``review``: its
+card waits on the owner's press, so it keeps ``review`` and stays in his inbox while the worker reworks it, and the
+worker's new card replaces it (agent_team E10-S125, R47 "a new message never pushes a waiting card out"). A live claim by someone else is
 refused (exit 3) and the message names the holder; a closed row (done, superseded, cancelled) is refused (exit 4).
 A row whose cell count differs from its header is refused (exit 6, agent_team E6-S233): repair it first.
 The worker's later commits that name the row renew the lease (the console reads them); ``--renew`` extends it by hand,
@@ -30,6 +32,8 @@ from pathlib import Path
 
 LEASE = re.compile(r"\s*[—-]+\s*claimed (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z), lease until (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z)")
 CLOSED = re.compile(r"^\s*\**\s*(done|superseded|cancell?ed|moved)\b", re.I)
+# agent_team E10-S125 (R47): a card waiting on the owner's press; a claim never takes it out of his inbox
+WAITING = re.compile(r"^\s*\**\s*review\b", re.I)
 SPINE_DIRS = ("docs/spines", "docs")
 
 
@@ -129,7 +133,7 @@ def attempt(clone: Path, a: argparse.Namespace, branch: str) -> tuple[int, str]:
         since = held[1] if held and held[0] == a.by and a.renew else t
         until = t + dt.timedelta(minutes=a.lease_min)
         cells[oo] = f" {a.by} — claimed {stamp(since)}, lease until {stamp(until)} ".replace("|", "/")
-        if not re.match(r"^\s*active\b", status, re.I):
+        if not re.match(r"^\s*active\b", status, re.I) and not WAITING.match(status):
             cells[so] = " active "
         what = f"{'Renew' if a.renew else 'Claim'} {a.row}: {a.by} (lease until {stamp(until)})"
     lines = f.read_text(encoding="utf-8").split("\n")
