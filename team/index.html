@@ -69,6 +69,19 @@
 .band.hero h1 { font-size: clamp(2.25rem, 4.6vw, 4.5rem); max-width: 20ch; }
 .band.hero .say { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 .band.hero .lead { max-width: 40ch; }
+/* agent_team E97-S64: OKRs as the hero, his 19 Dec order; on a wide screen the objective and its key results sit beside the headline, on the first screen */
+@media (min-width: 1100px) {
+  .band.hero .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .band.hero .split h1 { font-size: clamp(2.6rem, 3.9vw, 4rem); }
+}
+/* agent_team E97-S64: the foundation, two pillars in boxes */
+.pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg, 1.5rem); margin-top: var(--space-xl, 2.5rem); }
+.pillar { border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--stage, #efe9dc); display: grid; gap: .75rem; align-content: start; }
+.pillar .pn { font-family: var(--sans, inherit); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.pillar h3 { font-family: var(--serif); font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.1; margin: 0; }
+.pillar p { margin: 0; color: var(--muted); font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; }
+.pillar a { justify-self: start; }
+@media (max-width: 760px) { .pillars { grid-template-columns: minmax(0, 1fr); } }
 .dark-shot { margin: 0; background: #0b0b0c; border-radius: 18px; padding: clamp(10px, 1.6vw, 22px); }
 .light-shot { margin: 0; background: #fff; border: 1px solid var(--line, #d9d3c4); border-radius: 18px; padding: clamp(6px, 1vw, 12px); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -18px rgba(0,0,0,.18); }
 .light-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -441,7 +454,11 @@
       <div class="say">
         <p class="v-kicker">The foundation</p>
         <h2 id="h-foundation">Aligned orchestration. Knowledge that compounds.</h2>
-        <p class="lead">Two ideas hold it all up. Every agent points at your objective. The work fans out to 20 agents and fans back in to your key results. Every agent writes down what it did and learned, so the next one starts further ahead.</p>
+        <p class="lead">Two ideas hold the whole team up.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><p class="pn">1 · Aligned orchestration</p><h3>Every agent works on your objective.</h3><p>The work fans out to 20+ agents and fans back in to your key results. Every task sits under one of them.</p><a class="btn btn--sm" href="#okr">See the objective</a></div>
+        <div class="pillar"><p class="pn">2 · Knowledge that compounds</p><h3>Every day starts further ahead.</h3><p>Every agent writes down what it did and what it learned. The next agent reads it first, so your team gets better each week.</p><a class="btn btn--sm" href="#cycles">See the life cycles</a></div>
       </div>
     </div>
   </section>
