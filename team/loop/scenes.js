@@ -304,7 +304,7 @@
   /* ---------- the scenes ---------- */
   var SCENES = [
     machine({ id: 'machine', headline: 'Unstructured ideas in. Delivered work out.',
-      line: 'Step back, and the whole loop is one machine.',
+      line: 'You talk, the team builds, and you step in only to decide.',
       narration: 'Step back and it is one machine. Ideas go in, become a plan with tickets, get done again and again, and come back to you as finished work and open questions.',
       at: [0.6, 2.7, 4.2, 5.8, 7.4], settle: 8.4, len: 11.5,
       label: 'Four stages stacked: your unstructured ideas, a plan with tickets, agents doing the work again and again, and one channel back to you with delivered jobs and open questions; a dot walks down through them and back up to you.' }),

@@ -7,7 +7,7 @@ This writes a list's groups into its page between its markers: a group's feature
 their own section on the page (`section`) are left to it, the others are listed under the group's title. Public
 words only: a title or text that carries a row code, a file path or brackets is refused.
 A curated list (team, agent_team E97-S63: "a lot of the copy is internal audience") shows only the features that carry
-`landing: {title, text}`, the copy written for people outside the team, and a group's `landing_intro` over its intro;
+`landing: {title, text}`, the copy written for people outside the team, and a group's `landing_title` and `landing_intro` over its title and intro;
 a new feature stays off the public page until someone writes its landing copy.
 
 Usage: feature_list.py --repo agent_team=~/github/agent_team [--check]
@@ -44,7 +44,7 @@ def render(data: dict, band: str = "band", curated: bool = False) -> str:
         items = [f for f in g.get("features", []) if not f.get("section")]
         if curated:
             items = [{"id": f.get("id"), **f["landing"]} for f in items if f.get("landing")]
-            g = {**g, "intro": g.get("landing_intro", g.get("intro"))}
+            g = {**g, "title": g.get("landing_title", g.get("title")), "intro": g.get("landing_intro", g.get("intro"))}
         if not items:
             continue
         for f in items:
