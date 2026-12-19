@@ -31,6 +31,17 @@ class FeatureListTest(unittest.TestCase):
         self.assertNotIn("One usage limit", out)
         self.assertNotIn("E43-S7", out)
 
+    def test_a_curated_list_shows_only_features_with_landing_copy(self):
+        cur = json.loads(json.dumps(LIST))
+        cur["groups"][1]["landing_intro"] = "What needs you, once."
+        cur["groups"][1]["features"][0]["landing"] = {"title": "One card per page", "text": "Several tasks on one page reach you as one card."}
+        out = fl.render(cur, curated=True)
+        self.assertEqual(out.count("<li>"), 1)
+        self.assertIn("One card per page</h3>", out)
+        self.assertNotIn("Snooze what can wait", out)
+        self.assertIn("What needs you, once.", out)
+        self.assertEqual(fl.render(LIST, curated=True), "")
+
     def test_refuses_row_codes_and_paths_in_public_words(self):
         bad = json.loads(json.dumps(LIST))
         bad["groups"][1]["features"][0]["text"] = "Built by E43-S7."

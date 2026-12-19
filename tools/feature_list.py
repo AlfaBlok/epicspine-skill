@@ -6,6 +6,9 @@ epicsocial.json (social/index.html, features:social markers); the console also s
 This writes a list's groups into its page between its markers: a group's features that already have
 their own section on the page (`section`) are left to it, the others are listed under the group's title. Public
 words only: a title or text that carries a row code, a file path or brackets is refused.
+A curated list (team, agent_team E97-S63: "a lot of the copy is internal audience") shows only the features that carry
+`landing: {title, text}`, the copy written for people outside the team, and a group's `landing_intro` over its intro;
+a new feature stays off the public page until someone writes its landing copy.
 
 Usage: feature_list.py --repo agent_team=~/github/agent_team [--check]
        (--check: exit 1 when the page differs from what the list gives, and write nothing)
@@ -21,7 +24,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 LISTS = {
-    "team": {"page": "team/index.html", "repo": "agent_team", "file": "docs/features/epicteam.json"},
+    "team": {"page": "team/index.html", "repo": "agent_team", "file": "docs/features/epicteam.json", "curated": True},
     "social": {"page": "social/index.html", "repo": "agent_team", "file": "docs/features/epicsocial.json", "band": "section"},
 }
 PRIVATE = re.compile(r"\b(E\d+-[A-Z]?\d+|EPIC-\d+|L-\d+)\b|[/;()]")
@@ -35,10 +38,13 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def render(data: dict, band: str = "band") -> str:
+def render(data: dict, band: str = "band", curated: bool = False) -> str:
     out = []
     for g in data.get("groups", []):
         items = [f for f in g.get("features", []) if not f.get("section")]
+        if curated:
+            items = [{"id": f.get("id"), **f["landing"]} for f in items if f.get("landing")]
+            g = {**g, "intro": g.get("landing_intro", g.get("intro"))}
         if not items:
             continue
         for f in items:
@@ -83,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         data = json.loads((Path(repos[spec["repo"]]).expanduser() / spec["file"]).read_text(encoding="utf-8"))
         page = SITE / spec["page"]
         old = page.read_text(encoding="utf-8")
-        new = splice(old, name, render(data, spec.get("band", "band")))
+        new = splice(old, name, render(data, spec.get("band", "band"), spec.get("curated", False)))
         if new == old:
             continue
         differ += 1
