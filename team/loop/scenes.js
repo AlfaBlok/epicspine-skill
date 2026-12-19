@@ -373,9 +373,9 @@
         set(s.stT, { fill: mix(C.muted, C.onAccent, r) });
       } }),
 
-    frameScene({ id: 'work', headline: 'Everybody wakes and works, in order.', line: 'The wheel turns. Things get executed.',
-      narration: 'Everybody wakes up and works, in order.', settle: 2.5, meta: 'Agent at work · 20:46',
-      label: 'Agents work lit; below, one agent after another wakes, and a progress bar fills on this very video.',
+    frameScene({ id: 'work', headline: 'Everybody gets to work, in order.', line: 'The wheel turns. Things get executed.',
+      narration: 'Everybody gets to work, in order.', settle: 2.5, meta: 'Agent at work · 20:46',
+      label: 'Agents work lit; below, one agent after another starts, and a progress bar fills on this very video.',
       build: function (g) {
         var s = { who: [] };
         ['Manager', 'Agent', 'Agent', 'Tester'].forEach(function (n, i) {
