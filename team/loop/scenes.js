@@ -83,12 +83,12 @@
   /* ---------- the loop of the agreed frames: seven stops on an oval, Jordi's day ---------- */
   var STOPS = [
     { id: 'say', label: 'You say it', me: 1 },
-    { id: 'keep', label: 'Memory\nkeeps it' },
-    { id: 'hear', label: 'Your team\nhears it' },
+    { id: 'keep', label: 'Saved to\nyour notes' },
+    { id: 'hear', label: 'Your team\nreads it' },
     { id: 'tickets', label: 'It becomes\ntickets' },
     { id: 'work', label: 'Agents\nwork' },
-    { id: 'ready', label: 'WhatsApp:\nready', me: 1 },
-    { id: 'unblock', label: 'One tap\nto unblock', me: 1 }];
+    { id: 'ready', label: 'You get\na WhatsApp', me: 1 },
+    { id: 'unblock', label: 'One tap\nto answer', me: 1 }];
   var LX = 500, LY = 310, RX = 330, RY = 250, BW = 236, BH = 96;
   function ang(i) { return (-90 + i * 360 / 7) * Math.PI / 180; }
   function onOval(a) { return [LX + RX * Math.cos(a), LY + RY * Math.sin(a)]; }
@@ -204,7 +204,7 @@
       build: function (svg) {
         var s = { st: [] };
         var words = [['Your unstructured ideas', 'voice notes, whenever you think'], ['A plan with tickets', 'structured, ready to start'],
-          ['A delivery engine', 'it works, again and again'], ['One channel back to you', '']];
+          ['Agents do the work', 'again and again'], ['One channel back to you', '']];
         ST.forEach(function (b, i) {
           var g = el(svg, 'g', {});
           var r = el(g, 'rect', { x: BX, y: b.y, width: BWW, height: b.h, rx: 18, fill: i === 0 || i === 3 ? C.warm : mix(C.bg, WHITE, 0.5), stroke: C.ink, 'stroke-width': 3 });
@@ -304,13 +304,13 @@
   /* ---------- the scenes ---------- */
   var SCENES = [
     machine({ id: 'machine', headline: 'Unstructured ideas in. Delivered work out.',
-      line: 'Zoom out from the wheel and it is one machine.',
-      narration: 'Zoom out: one machine. Unstructured ideas go in, become a plan with tickets, get delivered again and again, and come back as jobs done and open questions.',
+      line: 'Step back, and the whole loop is one machine.',
+      narration: 'Step back and it is one machine. Ideas go in, become a plan with tickets, get done again and again, and come back to you as finished work and open questions.',
       at: [0.6, 2.7, 4.2, 5.8, 7.4], settle: 8.4, len: 11.5,
-      label: 'Four stages stacked: your unstructured ideas, a plan with tickets, a delivery engine that keeps turning, and one channel back to you with delivered jobs and open questions; a dot walks down through them and back up to you.' }),
+      label: 'Four stages stacked: your unstructured ideas, a plan with tickets, agents doing the work again and again, and one channel back to you with delivered jobs and open questions; a dot walks down through them and back up to you.' }),
 
-    frameScene({ id: 'say', headline: 'You say it once.', line: 'Pure voice. You just talk your mind.',
-      narration: 'You just talk your mind, in one voice note.', settle: 2.4, meta: 'WhatsApp · today 20:15',
+    frameScene({ id: 'say', headline: 'You say it once.', line: 'Just talk. A voice note is enough.',
+      narration: 'Just talk, in one voice note.', settle: 2.4, meta: 'WhatsApp · today 20:15',
       label: 'The loop of seven stops, You say it lit; below, a voice note on WhatsApp at 20:15 with moving sound bars and your words.',
       build: function (g) {
         var s = {};
@@ -323,9 +323,9 @@
       },
       draw: function (s, t) { s.bars(t, lerp(1, 0.25, p(t, 2.0, 0.6))); show(s.q, out(p(t, 1.3, 0.5)), 10); } }),
 
-    frameScene({ id: 'keep', headline: 'Memory keeps every word.', line: 'Your team’s shared memory files it.',
-      narration: 'Shared memory keeps every word.', settle: 2.4, meta: 'Shared memory · 20:25',
-      label: 'Memory keeps it lit; below, a page in shared memory filed under your notes, the words typing themselves.',
+    frameScene({ id: 'keep', headline: 'Every word is saved.', line: 'It goes into your team’s shared notes.',
+      narration: 'Your team’s shared notes keep every word.', settle: 2.4, meta: 'Shared memory · 20:25',
+      label: 'Saved to your notes lit; below, a page of shared notes filed under your notes, the words typing themselves.',
       build: function (g) {
         var s = {};
         txt(g, 84, PY + 130, 'Filed under your notes', 52, { serif: true, anchor: 'start' });
@@ -343,16 +343,16 @@
         show(s.chip, out(p(t, 2.0, 0.35)), 8);
       } }),
 
-    phoneScene({ id: 'hear', headline: 'Then it tells whoever is listening.', line: 'Your team is subscribed. Its front desk reads the note.',
-      narration: 'Your team is listening, so its front desk reads the note.', settle: 3.0, tag: 'Front desk', img: 'loop/shots/desk.jpg', imgH: 2339,
-      label: 'Your team hears it lit, then a phone rises with the real front desk: a 20:15 voice note, word for word, scrolling to the desk’s answer.',
+    phoneScene({ id: 'hear', headline: 'Your team picks it up.', line: 'The front desk agent reads the note and replies.',
+      narration: 'The front desk agent reads your note.', settle: 3.0, tag: 'Front desk', img: 'loop/shots/desk.jpg', imgH: 2339,
+      label: 'Your team reads it lit, then a phone rises with the real front desk: a 20:15 voice note, word for word, scrolling to its answer.',
       draw: function (q, t, s) {                                     // hold on the voice note, then scroll to the desk's answer
         var maxY = 2339 * s.k - (VH - PHY - 70);
         set(s.img, { transform: 'translate(0 ' + (-maxY * io(p(t, 2.0, 0.9))) + ')' });
       } }),
 
-    frameScene({ id: 'tickets', headline: 'Your talk becomes tickets by itself.', line: 'Voice turns into a ticketing system.',
-      narration: 'Your talk turns into tickets, by itself.', settle: 2.5, meta: 'New ticket · from your voice note',
+    frameScene({ id: 'tickets', headline: 'Your words become tickets.', line: 'Each request becomes a ticket, with no forms to fill.',
+      narration: 'Your words become tickets, with no forms to fill.', settle: 2.5, meta: 'New ticket · from your voice note',
       label: 'It becomes tickets lit; below, a new ticket drops in: explain the whole loop, very simply, and its status turns to ready.',
       build: function (g) {
         var s = {};
@@ -373,8 +373,8 @@
         set(s.stT, { fill: mix(C.muted, C.onAccent, r) });
       } }),
 
-    frameScene({ id: 'work', headline: 'Everybody gets to work, in order.', line: 'The wheel turns. Things get executed.',
-      narration: 'Everybody gets to work, in order.', settle: 2.5, meta: 'Agent at work · 20:46',
+    frameScene({ id: 'work', headline: 'Agents get to work, most important first.', line: 'Each ticket goes to an agent, and the work gets done.',
+      narration: 'Agents get to work, most important first.', settle: 2.5, meta: 'Agent at work · 20:46',
       label: 'Agents work lit; below, one agent after another starts, and a progress bar fills on this very video.',
       build: function (g) {
         var s = { who: [] };
@@ -400,12 +400,12 @@
 
     frameScene({ id: 'ready', headline: 'WhatsApp tells you it is ready.', line: 'One message when there is something to check.',
       narration: 'Then WhatsApp tells you: it is ready to review.', settle: 2.3, meta: 'WhatsApp · from your team',
-      label: 'WhatsApp ready lit; below, the phone buzzes and a green message slides in: this is there for you to review.',
+      label: 'You get a WhatsApp lit; below, the phone buzzes and a green message slides in: ready for you to review.',
       build: function (g) {
         var s = {};
         s.b = el(g, 'g', {});
         el(s.b, 'rect', { x: 84, y: PY + 110, width: 760, height: 200, rx: 26, fill: C.soft, stroke: C.accent, 'stroke-width': 3 });
-        txt(s.b, 124, PY + 210, 'This is there for you to review:\nthe whole loop, explained simply.', 40, { anchor: 'start', fill: C.ink, lh: 1.3 });
+        txt(s.b, 124, PY + 210, 'Ready for you to review:\nthe whole loop, explained simply.', 40, { anchor: 'start', fill: C.ink, lh: 1.3 });
         s.ts = txt(g, 840, PY + 350, '✓✓ 21:02', 32, { anchor: 'end', fill: C.muted });
         return s;
       },
@@ -415,9 +415,9 @@
         set(s.ts, { opacity: out(p(t, 1.6, 0.3)) });
       } }),
 
-    phoneScene({ id: 'unblock', headline: 'One inbox. One tap to unblock.', line: 'You leave a voice note. The wheel turns again.',
-      narration: 'One inbox, one tap, one voice note. Unblocked.', settle: 3.0, tag: 'Your inbox', img: 'loop/shots/inbox.jpg', imgH: 1130,
-      label: 'One tap to unblock lit, then a phone rises with the real inbox, waiting on you; a finger taps Answer and a voice note goes in.',
+    phoneScene({ id: 'unblock', headline: 'Answer in one tap.', line: 'Or leave a voice note, and the loop starts again.',
+      narration: 'Answer in one tap or a voice note, and the work moves on.', settle: 3.0, tag: 'Your inbox', img: 'loop/shots/inbox.jpg', imgH: 1130,
+      label: 'One tap to answer lit, then a phone rises with the real inbox, waiting on you; a finger taps Answer and a voice note goes in.',
       build: function (svg, s) {
         var q = {}, k = s.k, X = PHX + SCR, Y = PHY + 70;
         q.ax = X + 614 * k; q.ay = Y + 470 * k;                          // the Answer button on the real screen
@@ -438,7 +438,7 @@
       } }),
 
     machine({ id: 'again', headline: 'Unstructured ideas in. Delivered work out.',
-      line: 'Every day, the machine turns once more.',
+      line: 'Every day, the loop runs again.',
       narration: 'Unstructured ideas in. Delivered work out.',
       at: [0, 0.35, 0.7, 1.05, 1.5], settle: 2.5, len: 7,
       label: 'The landing view again, quickly: ideas in, a plan with tickets, the delivery engine turning, and back to you.' })
