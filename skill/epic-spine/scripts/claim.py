@@ -149,6 +149,27 @@ def attempt(clone: Path, a: argparse.Namespace, branch: str) -> tuple[int, str]:
     return 0, f"{what}: {rel} @ {git(clone, 'rev-parse', '--short', 'HEAD').stdout.strip()}"
 
 
+def thin_clone(url: str, branch: str, clone: Path) -> subprocess.CompletedProcess:
+    """A clone with only the markdown checked out; a local origin's history is borrowed, not copied (a full copy of a
+    repo with pictures was 1 GB per claim, infra-vps E15-S18). By hand: git ignores --shared for a shallow source."""
+    local = Path(url.removeprefix("file://"))
+    if not local.is_dir():
+        c = subprocess.run(["git", "clone", "-q", "--no-checkout", "--filter=blob:none", "--branch", branch, url, str(clone)], capture_output=True, text=True)
+        if c.returncode == 0:
+            git(clone, "sparse-checkout", "set", "--no-cone", "*.md")
+            c = git(clone, "checkout", "-q", branch, check=False)
+        return c
+    common = local / git(local, "rev-parse", "--git-common-dir").stdout.strip()
+    subprocess.run(["git", "init", "-q", str(clone)], capture_output=True, check=True)
+    (clone / ".git/objects/info/alternates").write_text(f"{(common / 'objects').resolve()}\n", encoding="utf-8")
+    if (common / "shallow").is_file():
+        (clone / ".git/shallow").write_bytes((common / "shallow").read_bytes())
+    git(clone, "remote", "add", "origin", str(local))
+    git(clone, "sparse-checkout", "set", "--no-cone", "*.md")
+    c = git(clone, "fetch", "-q", "origin", branch, check=False)
+    return c if c.returncode else git(clone, "checkout", "-q", "-B", branch, "--track", f"origin/{branch}", check=False)
+
+
 def claim(a: argparse.Namespace) -> int:
     repo = Path(a.repo).resolve()
     url = git(repo, "remote", "get-url", "origin", check=False).stdout.strip()
@@ -165,7 +186,7 @@ def claim(a: argparse.Namespace) -> int:
                 git(clone, "fetch", "-q", "origin", branch)
                 git(clone, "reset", "-q", "--hard", f"origin/{branch}")
             else:
-                c = subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--branch", branch, url, str(clone)], capture_output=True, text=True)
+                c = thin_clone(url, branch, clone)
                 if c.returncode != 0:
                     print(f"claim: clone of {url} failed: {c.stderr.strip()}", file=sys.stderr)
                     return 2
