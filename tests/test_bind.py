@@ -103,5 +103,23 @@ class BindTests(unittest.TestCase):
         self.assertIn("docs/EPIC-1-LEAF.md: - L-1 | any | rule 1", every)
         self.assertNotIn("L-0", every)
 
+    def test_lean_view_leaves_out_what_the_readers_job_does_not_need(self):
+        """agent_team E105-S572: check/before/after sublines, a long run log, a parent's long next step and done asks; stops stay whole."""
+        stop = "FULL STOP (2026-12-16): " + "every agent stops until he says so. " * 20
+        for f, code in (("docs/EPIC-0-ROOT.md", "0"), ("docs/EPIC-1-LEAF.md", "1")):
+            p = self.repo / f
+            p.write_text(p.read_text().replace(f"Next action: act-{code}", f"Next action: act-{code} " + "word " * 200 + f"end-{code}\nResult: res " + "word " * 200 + f"tail-{code}\n{stop}").replace(
+                f"- L-{code} | any | rule {code}", f"- L-{code} | any | rule {code}\n  - check: script-{code}.py\n  - before: b\n  - after: a").replace("- [answered", "- [done E1-A0 2026-10-01 @J] shut\n- [answered"))
+        out = bind(self.repo, "EPIC-1")
+        for gone in ("check: script", "- before:", "- after:", "tail-0", "tail-1", "end-0", "shut"):
+            self.assertNotIn(gone, out)
+        self.assertIn("end-1", out)  # the bound epic's own next action stays whole
+        self.assertEqual(out.count(stop.strip()), 2)
+        self.assertIn("open one", out)
+        full = bind(self.repo, "EPIC-1", "--full")
+        for kept in ("check: script-0.py", "tail-0", "end-0"):
+            self.assertIn(kept, full)
+
+
 if __name__ == "__main__":
     unittest.main()

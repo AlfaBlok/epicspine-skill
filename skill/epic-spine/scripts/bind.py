@@ -2,7 +2,9 @@
 
 Lean by default (agent_team E6-S119 iteration 2, folded E6-S120): each Operating Learning prints as one line (its id, date
 or `applies when`, and its rule cut to about 240 characters) and `Last attempted:` keeps only its newest entry, because every
-wake reads this before it works. Nothing is dropped from the spine: `spines.py --learning L-n [--bind EPIC]` prints a
+wake reads this before it works. An agent reads only what its job needs (agent_team E105-S572): a learning's `check:`,
+`before:` and `after:` lines, the run log (Last attempted, Result, Evidence, Verified at) past about 300 characters, a parent's
+long Next action and Waiting on, and closed asks stay in the spine. Nothing is dropped from the spine: `spines.py --learning L-n [--bind EPIC]` prints a
 learning's full text, `spines.py --bind EPIC --full` the whole view as before."""
 from __future__ import annotations
 
@@ -61,6 +63,21 @@ def learning_line(line: str) -> str:
     return m.group(1) + short(m.group(2)) if m else short(line)
 
 
+RUN_LOG = ("Last attempted:", "Result:", "Evidence:", "Verified at:")  # what a past run did: its start is enough to go on from
+PARENT_ONLY = ("Next action:", "Waiting on:", "Monitoring:")  # a parent's own next step is its manager's job, not the reader's
+LOG_MAX = 300
+SUBLINE = re.compile(r"^\s+[-*]\s*(?:check|before|after)\s*:", re.IGNORECASE)
+
+
+def state_line(line: str, parent: bool) -> str:
+    """One Current State line in the lean view: run log (and a parent's next step) cut; goals, pauses, stops and red lines whole."""
+    line = last_attempted(line) if line.startswith("Last attempted:") else line
+    if line.startswith(RUN_LOG + (PARENT_ONLY if parent else ())) and len(line) > LOG_MAX:
+        more = re.search(r" ; \(\+\d+ earlier: --full\)$", line)
+        return short(line, LOG_MAX) + (more.group(0) if more else " (--full)")
+    return line
+
+
 def last_attempted(line: str) -> str:
     """`Last attempted:` with only its newest entry (the older ones stay in the spine and the Issue Ledger)."""
     parts = re.split(r"\s;\s*before:\s|\s;\s(?=\d{4}-\d\d-\d\d[T ])", line)
@@ -104,11 +121,11 @@ def bind(repo: Path, epic: str | None = None, full: bool = False) -> str:
         if deck:  # agent_team E47-S4 r4: an agent working inside an epic reads its deck first
             out.append("Deck (read it first): " + deck.replace("{code}", deck_code(path, title)))
         for name in ("Current State", "Operating Learnings", "Waiting on"):
-            lines = [l for l in m["sections"].get(name, "").splitlines() if l.strip() and not (name == "Waiting on" and re.search(r"\[(answered|feedback|superseded)\b|^none\b", l.lstrip("- ")))]
+            lines = [l for l in m["sections"].get(name, "").splitlines() if l.strip() and not (name == "Waiting on" and re.search(r"\[(answered|feedback|superseded|done)\b|^none\b", l.lstrip("- ")))]
             if lines and not full and name == "Operating Learnings" and any(LEARNING.match(l) for l in lines):
-                lines = [f"(one line each, all in force; full text: spines.py --learning L-n --bind {os.path.relpath(path, cache[None])})", *(learning_line(l) for l in lines)]
+                lines = [f"(one line each, all in force; full text: spines.py --learning L-n --bind {os.path.relpath(path, cache[None])})", *(learning_line(l) for l in lines if not SUBLINE.match(l))]
             elif not full and name == "Current State":
-                lines = [last_attempted(l) if l.startswith("Last attempted:") else l for l in lines]
+                lines = [state_line(l, parent=len(cache["seen"]) > 1) for l in lines]
             out += [f"## {name}", *lines] if lines else []
         path = parent_file(path, cache)
     return "\n".join(out) or "no spine found: bind from the README's first screen"
