@@ -296,8 +296,42 @@ class StaleTests(unittest.TestCase):
             real = subprocess.Popen
             with mock.patch.object(git_stamps.subprocess, "Popen", side_effect=real) as popen:
                 self.assertEqual([{"path": "old.md", "title": "old.md", "days": 40}], epic_log.stale(repo, nodes, now=now))
-            self.assertEqual(1, popen.call_count)
+            self.assertEqual(1, sum("log" in c.args[0] for c in popen.call_args_list))
             self.assertEqual({"old.md": now - 40 * 86400, "both.md": now - 2 * 86400}, git_stamps.last_commits(repo, ["old.md", "both.md"]))
+
+
+    def test_a_second_read_walks_only_newer_commits_and_still_agrees(self) -> None:
+        """infra-vps E15-S26: the history already read is kept in the git dir; rewritten history is read again."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, now = Path(tmp), 1_800_000_000
+
+            def git(*args: str, days_ago: int = 0) -> None:
+                when = f"@{now - days_ago * 86400} +0000"
+                env = {"GIT_COMMITTER_DATE": when, "GIT_AUTHOR_DATE": when, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                       "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "PATH": "/usr/bin:/bin"}
+                subprocess.run(["git", *args], cwd=repo, check=True, env=env, capture_output=True)
+
+            def commit(name: str, days_ago: int) -> None:
+                (repo / name).write_text(f"{name} {days_ago}\n", encoding="utf-8")
+                git("add", name)
+                git("commit", "-q", "-m", name, days_ago=days_ago)
+
+            git("init", "-q")
+            commit("a.md", 40)
+            commit("b.md", 30)
+            want = ["a.md", "b.md", "new.md"]
+            first = {"a.md": now - 40 * 86400, "b.md": now - 30 * 86400}
+            self.assertEqual(first, git_stamps.last_commits(repo, want))
+            real = subprocess.Popen
+            with mock.patch.object(git_stamps.subprocess, "Popen", side_effect=real) as popen:
+                self.assertEqual(first, git_stamps.last_commits(repo, want))
+                self.assertFalse([c for c in popen.call_args_list if "log" in c.args[0]], "same commit: no walk")
+            commit("new.md", 3)
+            commit("a.md", 2)
+            after = {"a.md": now - 2 * 86400, "b.md": now - 30 * 86400, "new.md": now - 3 * 86400}
+            self.assertEqual(after, git_stamps.last_commits(repo, want))
+            git("reset", "-q", "--hard", "HEAD~2")
+            self.assertEqual(first, git_stamps.last_commits(repo, want))
 
 
 class PreCommitTreeTests(EpicLogCase):

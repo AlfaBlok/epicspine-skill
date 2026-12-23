@@ -16,9 +16,10 @@ import datetime
 import hashlib
 import math
 import re
-import subprocess
 from pathlib import Path
 from typing import Iterable, Mapping, Sequence
+
+from git_stamps import days_since
 
 HALF_LIFE_DAYS = 14
 HORIZON_DAYS = 120  # events older than this add nothing (0.5 ** (120 / 14) ≈ 0.003 anyway)
@@ -160,17 +161,9 @@ def commit_days(repo: Path, paths: Sequence[str], today: str, horizon: int = HOR
     if not paths:
         return out
     since = (datetime.date.fromisoformat(today) - datetime.timedelta(days=horizon)).isoformat()
-    try:
-        r = subprocess.run(["git", "-c", "core.quotePath=false", "log", f"--since={since}", "--format=\x01%cs", "--name-only", "--relative", "--", *paths],
-                           cwd=repo, capture_output=True, text=True, timeout=10)
-    except (subprocess.TimeoutExpired, OSError):
-        return out
-    day = None
-    for line in r.stdout.splitlines():
-        if line.startswith("\x01"):
-            day = line[1:].strip()
-        elif line.strip() in out and day:
-            out[line.strip()].add(day)
+
+    for p, days in days_since(repo, list(paths), since).items():
+        out[p] = days
     return out
 
 
