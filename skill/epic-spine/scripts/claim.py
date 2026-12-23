@@ -15,8 +15,9 @@ The worker's later commits that name the row renew the lease (the console reads 
 moved on (review, monitoring, waiting, blocked) keeps its status.
 
 It works on a fresh partial clone of the checkout's ``origin`` (never the caller's working tree, which may be dirty or
-on a worktree branch). A push rejected as non-fast-forward re-fetches, re-reads the row and re-checks the claim, up to
-three times, so two claims racing from two hosts end with exactly one holder.
+on a worktree branch). When somebody else pushed first, it fetches, re-reads the row, re-checks the claim and pushes again at
+once, for up to ``GIVE_UP_S`` seconds, so two claims racing from two hosts end with exactly one holder and others writing
+in the same repo never lose one. A push refused for another reason is said with git's own words, after three tries.
 """
 
 from __future__ import annotations
@@ -24,10 +25,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import os
+import random
 import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 LEASE = re.compile(r"\s*[—-]+\s*claimed (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z), lease until (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z)")
@@ -35,6 +38,9 @@ CLOSED = re.compile(r"^\s*\**\s*(done|superseded|cancell?ed|moved)\b", re.I)
 # agent_team E10-S125 (R47): a card waiting on the owner's press; a claim never takes it out of his inbox
 WAITING = re.compile(r"^\s*\**\s*review\b", re.I)
 SPINE_DIRS = ("docs/spines", "docs")
+GIVE_UP_S = float(os.environ.get("EPICSPINE_CLAIM_GIVE_UP_S", "90"))
+# somebody else's push landed between our fetch and our push (git's words, the server's, a hook's that compares with main)
+RACE = re.compile(r"fetch first|non-fast-forward|cannot lock ref|failed to update ref|incorrect old value|reference already exists|main holds work", re.I)
 
 
 def now() -> dt.datetime:
@@ -149,12 +155,13 @@ def attempt(clone: Path, a: argparse.Namespace, branch: str) -> tuple[int, str]:
     return 0, f"{what}: {rel} @ {git(clone, 'rev-parse', '--short', 'HEAD').stdout.strip()}"
 
 
-def thin_clone(url: str, branch: str, clone: Path) -> subprocess.CompletedProcess:
+def thin_clone(url: str, branch: str, clone: Path, near: Path) -> subprocess.CompletedProcess:
     """A clone with only the markdown checked out; a local origin's history is borrowed, not copied (a full copy of a
-    repo with pictures was 1 GB per claim, infra-vps E15-S18). By hand: git ignores --shared for a shallow source."""
+    repo with pictures was 1 GB per claim, infra-vps E15-S18). By hand: git ignores --shared for a shallow source. From a remote, what the caller's checkout
+    (``near``) already has is borrowed too, so little is fetched, now or later."""
     local = Path(url.removeprefix("file://"))
     if not local.is_dir():
-        c = subprocess.run(["git", "clone", "-q", "--no-checkout", "--filter=blob:none", "--branch", branch, url, str(clone)], capture_output=True, text=True)
+        c = subprocess.run(["git", "clone", "-q", "--no-checkout", "--filter=blob:none", "--reference-if-able", str(near), "--branch", branch, url, str(clone)], capture_output=True, text=True)
         if c.returncode == 0:
             git(clone, "sparse-checkout", "set", "--no-cone", "*.md")
             c = git(clone, "checkout", "-q", branch, check=False)
@@ -177,28 +184,36 @@ def claim(a: argparse.Namespace) -> int:
         print(f"claim: {repo} has no origin remote", file=sys.stderr)
         return 2
     branch = a.branch or "main"
+    near = (repo / git(repo, "rev-parse", "--git-common-dir").stdout.strip()).resolve()
     name = git(repo, "config", "user.name", check=False).stdout.strip() or "EpicSpine claim"
     mail = git(repo, "config", "user.email", check=False).stdout.strip() or "claim@epicspine.local"
     with tempfile.TemporaryDirectory(prefix="epicspine-claim-") as tmp:
         clone = Path(tmp) / "repo"
-        for n in range(3):
+        end, tries, others = time.monotonic() + GIVE_UP_S, 0, 0
+        while True:
             if clone.exists():
-                git(clone, "fetch", "-q", "origin", branch)
-                git(clone, "reset", "-q", "--hard", f"origin/{branch}")
+                got = git(clone, "fetch", "-q", "origin", branch, check=False)
+                if got.returncode == 0:
+                    git(clone, "reset", "-q", "--hard", f"origin/{branch}")
             else:
-                c = thin_clone(url, branch, clone)
-                if c.returncode != 0:
-                    print(f"claim: clone of {url} failed: {c.stderr.strip()}", file=sys.stderr)
+                got = thin_clone(url, branch, clone, near)
+                if got.returncode != 0:
+                    print(f"claim: clone of {url} failed: {got.stderr.strip()}", file=sys.stderr)
                     return 2
                 git(clone, "config", "user.name", name)
                 git(clone, "config", "user.email", mail)
-            code, msg = attempt(clone, a, branch)
+            code, msg = attempt(clone, a, branch) if got.returncode == 0 else (75, got.stderr.strip())
             if code != 75:
                 print(msg, file=sys.stderr if code else sys.stdout)
                 if code == 0 and not a.no_pull:
                     git(repo, "pull", "-q", "--ff-only", check=False)  # the caller's checkout sees it too (best effort)
                 return code
-        print(f"claim: row {a.row}: the push was rejected three times (others writing); try again", file=sys.stderr)
+            tries += 1
+            others += not RACE.search(msg)
+            if others >= 3 or time.monotonic() > end:
+                break
+            time.sleep(random.uniform(0.1, 0.5))  # two claims that met do not meet again
+        print(f"claim: row {a.row}: not claimed after {tries} tries; the last push said: {msg[-600:]}", file=sys.stderr)
         return 75
 
 

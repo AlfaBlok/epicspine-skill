@@ -7,6 +7,8 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -111,6 +113,64 @@ class ClaimCase(unittest.TestCase):
         r = self.claim(self.b, "--claim", "E9-S1", "--by", "run_B", "--no-pull")
         self.assertEqual(r.returncode, 3)
         self.assertEqual(git(self.origin, "rev-list", "--count", "main"), "2")  # seed + A's claim only
+
+    def test_others_writing_never_lose_a_claim(self) -> None:
+        # agent_team E10-S229: a claim gave up after three tries while others wrote in the same repo, and the worker stood
+        # still for minutes. Every push here takes a second to be checked, as a real one does.
+        rows = [f"E9-S{n}" for n in (1, 4, 5, 6, 7)]
+        f = self.a / "docs/spines/epic-9.md"
+        f.write_text(f.read_text() + "".join(f"| {r} | Ticket worker | unassigned | More | ready | none | none | main | none | 2026-11-02 | worker |\n" for r in rows[1:]))
+        git(self.a, "commit", "-qam", "more rows")
+        git(self.a, "push", "-q", "origin", "HEAD:main")
+        hooks = self.tmp / "hooks"
+        hooks.mkdir()
+        (hooks / "pre-push").write_text("#!/bin/sh\nsleep 1\n")
+        (hooks / "pre-push").chmod(0o755)
+        (self.tmp / "gitconfig").write_text(f"[core]\n\thooksPath = {hooks}\n")
+        env = {**ENV, "GIT_CONFIG_GLOBAL": str(self.tmp / "gitconfig"), "EPICSPINE_CLAIM_NOW": "2026-11-02T22:00Z"}
+        stop, written = threading.Event(), []
+
+        def writer() -> None:
+            while not stop.is_set():
+                git(self.b, "fetch", "-q", "origin")
+                git(self.b, "reset", "-q", "--hard", "origin/main")
+                (self.b / "notes.md").write_text(f"note {len(written)}\n")
+                git(self.b, "add", "-A")
+                git(self.b, "commit", "-q", "-m", f"note {len(written)}")
+                written.append(subprocess.run(["git", "-C", str(self.b), "push", "-q", "origin", "HEAD:main"], env=ENV, capture_output=True).returncode)
+                stop.wait(5)
+
+        got: dict = {}
+
+        def claims(row: str) -> None:
+            t = time.monotonic()
+            r = subprocess.run([sys.executable, str(SCRIPTS / "spines.py"), "--repo", str(self.a), "--claim", row, "--by", f"run_{row}", "--no-pull"], capture_output=True, text=True, env=env)
+            got[row] = (r.returncode, r.stderr, time.monotonic() - t)
+
+        w = threading.Thread(target=writer)
+        w.start()
+        all_ = [threading.Thread(target=claims, args=(r,)) for r in rows]
+        for t in all_:
+            t.start()
+        for t in all_:
+            t.join()
+        stop.set()
+        w.join()
+        self.assertIn(0, written)
+        text = git(self.origin, "show", "main:docs/spines/epic-9.md")
+        for r in rows:
+            self.assertEqual(got[r][0], 0, got[r][1])
+            self.assertLess(got[r][2], 15)
+            self.assertIn(f"run_{r} — claimed", text)
+
+    def test_a_push_refused_for_another_reason_says_it(self) -> None:
+        hook = self.origin / "hooks" / "pre-receive"
+        hook.parent.mkdir(exist_ok=True)
+        hook.write_text("#!/bin/sh\necho 'this server is read only today' >&2\nexit 1\n")
+        hook.chmod(0o755)
+        r = self.claim(self.a, "--claim", "E9-S1", "--by", "run_A")
+        self.assertEqual(r.returncode, 75)
+        self.assertIn("this server is read only today", r.stderr)
 
 
 if __name__ == "__main__":
